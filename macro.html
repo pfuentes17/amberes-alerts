@@ -130,6 +130,8 @@ footer{border-top:1px solid var(--br);padding:12px 44px;background:var(--nv2);di
 .pu-p b{font-weight:500;color:var(--wh);}
 .pu-man{font-size:9px;color:var(--gd);letter-spacing:1px;text-transform:uppercase;margin-top:8px;}
 .pu-g{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:20px;}
+.pu-g.g6{grid-template-columns:repeat(3,minmax(0,1fr));}
+.pu-c.nolink{cursor:default;}
 .pu-c{background:var(--nv3);border:1px solid var(--br);padding:16px 16px 14px;display:flex;flex-direction:column;cursor:pointer;transition:border-color .2s;}
 .pu-c:hover{border-color:var(--gd);}
 .pu-t{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:var(--dm);}
@@ -496,6 +498,8 @@ br:{
   trade:{l:["Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26"],v:[7673,7613,6999,5691,6822,9633,6200,5800,7100]},
   // PIM-PF (Pesquisa Industrial Mensal — Produção Física) — IBGE · Agg 8888 · Jul 2026
   // Var 11601 = MoM dessaz · Var 11602 = YoY · Var 12606 = índice (2022=100)
+  // Fiscal BCB (12m % PIB, + = déficit; deuda bruta DBGG): respaldo si no carga el seed (update_macro_paises.py lo actualiza)
+  fiscal:{"l":["Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26"],"prim":[0.27,0.3,0.36,0.43,0.43,0.41,1.06,0.97,1.14,1.19,0.67,0.62,0.52],"int":[7.86,7.84,7.76,7.91,8.05,8.06,8.33,8.4,8.48,8.8,8.68,8.87,8.99],"nom":[8.13,8.14,8.12,8.34,8.48,8.47,9.39,9.37,9.61,9.99,9.35,9.48,9.52],"deuda":[77.84,78.29,78.95,78.64,78.69,79.12,79.88,80.1,81.04,81.95,82.55,82.93,82.95]},
   pim:{
     l:["Ene 26","Feb 26","Mar 26","Abr 26","May 26"],
     mom:[2.2,1.1,0.3,0.7,-0.2],
@@ -763,10 +767,16 @@ function erHeat(id,key,dec,lo,mid,hi){
 // (después de 'hasta' vuelve solo al texto automático).
 var PULSO_MANUAL={};
 var PULSO_CFG={
-  us:{pais:'EE.UU.',cal:'EE.UU.',meta:2.0,pot:2.0,banco:'la Fed',infl:'pce',inflN:'PCE',core:'pceCore',mom:'pceMoM',tasa:'fed',tasaN:'tasa Fed efectiva',mon:'US$',
-      tabs:{crec:[1,'GDP'],inf:[3,'PCE'],emp:[5,'Laboral'],pm:[11,'FOMC'],ext:[6,'Comercio']}}
+  us:{pais:'EE.UU.',cal:'EE.UU.',meta:2.0,pot:2.0,banco:'la Fed',infl:'pce',inflN:'PCE',core:'pceCore',mom:'pceMoM',tasa:'fed',tasaN:'tasa Fed efectiva',mon:'US$',tu:'mil MM',
+      gdpM:'saar',empM:'nfp',infDir:'mom',rn:0,
+      tabs:{crec:[1,'GDP'],inf:[3,'PCE'],emp:[5,'Laboral'],pm:[11,'FOMC'],ext:[6,'Comercio']}},
+  // Brasil: PIB interanual (IBGE), sin dato de creación de empleo ni IPCA núcleo en el seed. IPCA mensual sin desestacionalizar
+  // => la dirección sale del cambio del interanual en 3 meses. Tasa real ex-post (SELIC − IPCA 12m) vs neutral ~5% (BCB).
+  br:{pais:'Brasil',cal:'Brasil',meta:3.0,techo:4.5,pot:2.0,banco:'el BCB',infl:'cpi',inflN:'IPCA',core:null,mom:'cpiMoM',tasa:'selic',tasaN:'SELIC',mon:'US$',
+      gdpM:'yoy',empM:'ur',infDir:'yoy',rn:5.0,idec:2,fis:'fiscal',fisSrc:'BCB &middot; sector p&uacute;blico consolidado',ind:'pim',indN:'producci&oacute;n industrial (PIM)',
+      tabs:{crec:[5,'PIB'],inf:[1,'IPCA'],emp:[3,'Laboral'],pm:[2,'SELIC'],ext:[4,'Comercio'],ind:[6,'PIM']}}
 };
-function pu_f(x,d){d=d==null?1:d;return Number(x).toFixed(d).replace('.',',');}
+function pu_f(x,d){d=d==null?1:d;var s=Number(x).toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return s.join(',');}
 function pu_s(x,d){return (x>0?'+':x<0?'&minus;':'')+pu_f(Math.abs(x),d);}
 function pu_avg(a){return a.reduce(function(t,x){return t+x;},0)/a.length;}
 function pu_lastN(a,n){return a.slice(-n);}
@@ -795,24 +805,45 @@ function pulsoCalc(cc){
   var K=PULSO_CFG[cc],d=Object.assign({},D[cc]),P={};
   ['gdp',K.infl,'ur','nfp','claims',K.tasa,'trade'].forEach(function(k){var x=pu_ser(cc,k);if(x)d[k]=x;});
   P._d=d;
-  // Crecimiento: PIB real (anualizado) vs ritmo potencial y vs promedio del último año
-  (function(){var v=d.gdp.v,l=d.gdp.l,x=v[v.length-1],ref=pu_avg(v.slice(-5,-1));
+  // Indicador mensual de actividad (Brasil: PIM a/a), más fresco que el PIB trimestral
+  P.ind=null;
+  if(K.ind&&d[K.ind]&&d[K.ind].yoy&&d[K.ind].yoy.length>=3){var I=d[K.ind],iy=I.yoy,il=I.l;
+    P.ind={x:iy[iy.length-1],a3:pu_avg(pu_lastN(iy,3)),lbl:il[il.length-1],neg:0};
+    for(var j=iy.length-1;j>=0&&iy[j]<0;j--)P.ind.neg++;}
+  // Crecimiento: PIB real (anualizado o interanual, según el país) vs ritmo potencial y vs promedio del último año
+  (function(){var v=d.gdp.v,l=d.gdp.l,x=v[v.length-1],ref=pu_avg(v.slice(-5,-1)),un=K.gdpM==='yoy'?'a/a':'anualizado';
     var s=x>=K.pot+1?['Fuerte','g']:x>=K.pot-0.5?['Moderado','g']:x>=0?['D&eacute;bil','a']:['En contracci&oacute;n','r'];
     var dir=x-ref>0.5?'&uarr; acelera':x-ref<-0.5?'&darr; desacelera':'&rarr; estable';
+    var frena=P.ind&&P.ind.a3<0;
+    if(frena&&dir.indexOf('acelera')<0){dir='&darr; pierde impulso';if(s[1]==='g')s=[s[0],'a'];}
     var vs=x>=K.pot+1?'Muy por encima de':x>=K.pot?'Por encima de':x>=K.pot-1?'Algo debajo de':'Muy por debajo de';
-    P.crec={t:'Crecimiento',s:s[0],c:s[1],dir:dir,n:pu_s(x)+'%',nl:'PIB '+l[l.length-1]+' anualizado',sp:pu_spark(v,s[1],K.pot),old:pu_old(l[l.length-1],5),
-      x:vs+' su ritmo normal (~'+pu_f(K.pot)+'%) y '+(x>=ref?'arriba':'abajo')+' del promedio del &uacute;ltimo a&ntilde;o ('+pu_s(ref)+'%).',val:x,ref:ref,lbl:l[l.length-1]};})();
+    var ix=P.ind?' Dato m&aacute;s nuevo: la '+K.indN+' de '+P.ind.lbl+' da <b>'+pu_s(P.ind.x)+'% a/a</b>'+(P.ind.neg>=2?' ('+P.ind.neg+' meses seguidos en baja).':'.'):'';
+    P.crec={t:'Crecimiento',s:s[0],c:s[1],dir:dir,n:pu_s(x)+'%',nl:'PIB '+l[l.length-1]+' '+un,sp:pu_spark(v,s[1],K.pot),old:pu_old(l[l.length-1],5),
+      x:vs+' su ritmo normal (~'+pu_f(K.pot)+'%) y '+(x>=ref?'arriba':'abajo')+' del promedio del &uacute;ltimo a&ntilde;o ('+pu_s(ref)+'%).'+ix,val:x,ref:ref,lbl:l[l.length-1],un:un,frena:frena};})();
   // Inflación: a/a vs meta + ritmo de 3 meses anualizado
   (function(){var S=d[K.infl],v=S.v,l=S.l,x=v[v.length-1],core=d[K.core]?d[K.core][d[K.core].length-1]:null;
     var mm=pu_lastN(d[K.mom]||[],3),an=mm.length===3?(Math.pow(mm.reduce(function(t,m){return t*(1+m/100);},1),4)-1)*100:x;
     var gap=x-K.meta;
     var s=gap>=1.5?['Alta','r']:gap>=0.5?['Por encima de la meta','a']:gap>-0.5?['En la meta','g']:['Por debajo de la meta','a'];
-    var up=an-x>0.4,dn=an-x<-0.4,dir=up?'&uarr; se acelera':dn?'&darr; cede':'&rarr; estable';
-    P.inf={t:'Inflaci&oacute;n',s:s[0],c:s[1],dir:dir,n:pu_f(x)+'%',nl:K.inflN+' '+l[l.length-1]+' a/a',sp:pu_spark(pu_lastN(v,18),s[1],K.meta),old:pu_old(l[l.length-1],3),
-      x:(gap>=0?pu_f(gap)+' pp arriba':pu_f(-gap)+' pp abajo')+' de la meta ('+pu_f(K.meta)+'%). Los &uacute;ltimos 3 meses anualizados dan <b>'+pu_f(an)+'%</b>: '+(up?'sigue empujando para arriba.':dn?'viene cediendo.':'en l&iacute;nea con el dato anual.')+(core!=null?' N&uacute;cleo '+pu_f(core)+'%.':''),
-      val:x,an:an,core:core,up:up,dn:dn,lbl:l[l.length-1]};})();
+    var up,dn,how,x3=v.length>=4?v[v.length-4]:x,l3=l.length>=4?l[l.length-4]:'';
+    if(K.infDir==='yoy'){up=x-x3>=0.3;dn=x-x3<=-0.3;
+      how=' Hace 3 meses ('+l3+') estaba en <b>'+pu_f(x3)+'%</b>: '+(up?'volvi&oacute; a subir.':dn?'viene bajando.':'se mantiene en ese nivel.');}
+    else{up=an-x>0.4;dn=an-x<-0.4;
+      how=' Los &uacute;ltimos 3 meses anualizados dan <b>'+pu_f(an)+'%</b>: '+(up?'sigue empujando para arriba.':dn?'viene cediendo.':'en l&iacute;nea con el dato anual.');}
+    var dir=up?'&uarr; se acelera':dn?'&darr; cede':'&rarr; estable';
+    var tch=K.techo!=null?(x>K.techo?' Est&aacute; <b>fuera del techo</b> de tolerancia ('+pu_f(K.techo)+'%).':x>K.meta?' Dentro de la banda (techo '+pu_f(K.techo)+'%).':''):'';
+    P.inf={t:'Inflaci&oacute;n',s:s[0],c:s[1],dir:dir,n:pu_f(x,K.idec||1)+'%',nl:K.inflN+' '+l[l.length-1]+' a/a',sp:pu_spark(pu_lastN(v,18),s[1],K.meta),old:pu_old(l[l.length-1],3),
+      x:(gap>=0?pu_f(gap)+' pp arriba':pu_f(-gap)+' pp abajo')+' de la meta ('+pu_f(K.meta)+'%).'+tch+how+(core!=null?' N&uacute;cleo '+pu_f(core)+'%.':''),
+      val:x,an:an,x3:x3,l3:l3,core:core,up:up,dn:dn,techo:K.techo!=null&&x>K.techo,lbl:l[l.length-1]};})();
   // Empleo: desempleo vs mínimo de 12 meses + creación de empleo (prom. 3 meses)
-  (function(){var u=d.ur.v,x=u[u.length-1],mn=Math.min.apply(null,pu_lastN(u,12)),n=d.nfp.v,nl=d.nfp.l,n3=pu_avg(pu_lastN(n,3)),n3p=pu_avg(n.slice(-6,-3));
+  if(K.empM==='ur')(function(){var u=d.ur.v,ul=d.ur.l,x=u[u.length-1],mn=Math.min.apply(null,pu_lastN(u,12)),gap=x-mn,
+      y=u.length>=13?u[u.length-13]:null,ch3=u.length>=4?x-u[u.length-4]:0;
+    var s=gap>=0.5?['Debilit&aacute;ndose','r']:gap>=0.3?['Se enfr&iacute;a','a']:['Firme','g'];
+    var dir=ch3<=-0.2?'&uarr; mejora':ch3>=0.2?'&darr; empeora':'&rarr; estable';
+    P.emp={t:'Empleo',s:s[0],c:s[1],dir:dir,n:pu_f(x)+'%',nl:'desempleo '+ul[ul.length-1],sp:pu_spark(pu_lastN(u,24),s[1]),old:pu_old(ul[ul.length-1],3),
+      x:'Desempleo '+pu_f(x)+'% (trimestre m&oacute;vil)'+(y!=null?', contra '+pu_f(y)+'% un a&ntilde;o atr&aacute;s':'')+'.'+(gap>=0.3?' Subi&oacute; '+pu_f(gap)+' pp desde el m&iacute;nimo del a&ntilde;o.':x<=mn?' Es el m&iacute;nimo de los &uacute;ltimos 12 meses.':' Cerca del m&iacute;nimo del a&ntilde;o ('+pu_f(mn)+'%).'),
+      st:s[0],lbl:ul[ul.length-1]};})();
+  else (function(){var u=d.ur.v,x=u[u.length-1],mn=Math.min.apply(null,pu_lastN(u,12)),n=d.nfp.v,nl=d.nfp.l,n3=pu_avg(pu_lastN(n,3)),n3p=pu_avg(n.slice(-6,-3));
     var gap=x-mn,s=(gap>=0.5||n3<0)?['Debilit&aacute;ndose','r']:(n3<100||gap>=0.3)?['Se enfr&iacute;a','a']:['Firme','g'];
     var dir=n3-n3p>40?'&uarr; mejora':n3-n3p<-40?'&darr; empeora':'&rarr; estable';
     var cl='';if(d.claims&&d.claims.v&&d.claims.v.length>=6){var cv=d.claims.v,c=cv[cv.length-1],cmn=Math.min.apply(null,pu_lastN(cv,12)),cav=pu_avg(pu_lastN(cv,12));
@@ -822,21 +853,32 @@ function pulsoCalc(cc){
       st:s[0],lbl:nl[nl.length-1]};})();
   // Política monetaria: tasa real (tasa − núcleo) y cambio en 3 meses
   (function(){var S=d[K.tasa],v=S.v,l=S.l,x=v[v.length-1],ch=x-v[v.length-4],ch6=v.length>=7?v[v.length-4]-v[v.length-7]:0;
-    var core=P.inf.core!=null?P.inf.core:P.inf.val,real=x-core;
-    var s=real>=1.5?'Restrictiva':real>=0.5?'Apenas restrictiva':real>-0.5?'Neutral':'Expansiva';
-    var sube=ch>=0.15,baja=ch<=-0.15,dir=sube?'&uarr; sube tasas':baja?'&darr; baja tasas':'&rarr; en pausa';
+    var core=P.inf.core!=null?P.inf.core:P.inf.val,real=x-core,rel=real-(K.rn||0);
+    var s=rel>=1.5?'Restrictiva':rel>=0.5?'Apenas restrictiva':rel>-0.5?'Neutral':'Expansiva';
+    var sube=ch>=0.15,baja=ch<=-0.15,pausa=(sube||baja)&&v.length>=3&&v[v.length-1]===v[v.length-3];
+    var dir=pausa?'&rarr; pausa tras '+(baja?'recortes':'subas'):sube?'&uarr; sube tasas':baja?'&darr; baja tasas':'&rarr; en pausa';
+    var desc=P.inf.core!=null?'Descontado el n&uacute;cleo de inflaci&oacute;n':'Descontada la inflaci&oacute;n de 12 meses';
     P.pm={t:'Pol&iacute;tica monetaria',s:s,c:'a',dir:dir,n:pu_f(x,2)+'%',nl:K.tasaN+' '+l[l.length-1],sp:pu_spark(pu_lastN(v,18),'a'),old:pu_old(l[l.length-1],3),
-      x:(sube?'Subi&oacute; '+Math.round(ch*100)+' pb en 3 meses.':baja?'Baj&oacute; '+Math.round(-ch*100)+' pb en 3 meses.':'Sin cambios en 3 meses.')+' Descontado el n&uacute;cleo de inflaci&oacute;n, la tasa real es <b>'+pu_s(real)+' pp</b>: '+(real>=1.5?'frena con fuerza.':real>=0.5?'frena, pero poco.':real>-0.5?'no frena ni empuja.':'todav&iacute;a empuja la econom&iacute;a.'),
-      sube:sube,baja:baja,nuevo:Math.abs(ch6)<0.1,ch:ch,real:real,lbl:l[l.length-1]};})();
+      x:(sube?'Subi&oacute; '+Math.round(ch*100)+' pb en 3 meses':baja?'Baj&oacute; '+Math.round(-ch*100)+' pb en 3 meses':'Sin cambios en 3 meses')+(pausa?', pero no se movi&oacute; en los &uacute;ltimos 2 meses.':'.')+' '+desc+', la tasa real es <b>'+pu_s(real)+' pp</b>'+(K.rn?' (neutral estimada ~'+pu_f(K.rn)+'%)':'')+': '+(rel>=1.5?'frena con fuerza.':rel>=0.5?'frena, pero poco.':rel>-0.5?'no frena ni empuja.':'todav&iacute;a empuja la econom&iacute;a.'),
+      sube:sube,baja:baja,pausa:pausa,nuevo:Math.abs(ch6)<0.1,ch:ch,real:real,rel:rel,desc:desc,lbl:l[l.length-1]};})();
   // Sector externo: saldo comercial (prom. 3 meses) vs un año atrás
   (function(){var v=d.trade.v,l=d.trade.l,x=v[v.length-1],t3=pu_avg(pu_lastN(v,3)),t3y=v.length>=15?pu_avg(v.slice(-15,-12)):pu_avg(v.slice(0,3)),dd=t3-t3y,th=Math.abs(t3y)*0.1;
     var s,c;if(t3<0){if(dd<-th){s='D&eacute;ficit en aumento';c='r';}else if(dd>th){s='D&eacute;ficit en baja';c='g';}else{s='D&eacute;ficit estable';c='a';}}
     else{if(dd>th){s='Super&aacute;vit en aumento';c='g';}else if(dd<-th){s='Super&aacute;vit en baja';c='a';}else{s='Super&aacute;vit estable';c='g';}}
     var dir=dd>th?'&uarr; mejora':dd<-th?'&darr; empeora':'&rarr; estable';
     var pc=t3y?Math.round((Math.abs(t3)/Math.abs(t3y)-1)*100):0;
-    P.ext={t:'Sector externo',s:s,c:c,dir:dir,n:pu_s(x,0),nl:'MM '+K.mon+' &middot; saldo '+l[l.length-1],sp:pu_spark(v,c,0),old:pu_old(l[l.length-1],3),
-      x:'Promedio de los &uacute;ltimos 3 meses: '+K.mon+' '+pu_f(Math.abs(t3),0)+' MM por mes de '+(t3<0?'d&eacute;ficit':'super&aacute;vit')+', contra '+pu_f(Math.abs(t3y),0)+' MM un a&ntilde;o atr&aacute;s.',
+    P.ext={t:'Sector externo',s:s,c:c,dir:dir,n:pu_s(x,0),nl:(K.tu||'MM')+' '+K.mon+' &middot; saldo '+l[l.length-1],sp:pu_spark(v,c,0),old:pu_old(l[l.length-1],3),
+      x:'Promedio de los &uacute;ltimos 3 meses: '+K.mon+' '+pu_f(Math.abs(t3),0)+' '+(K.tu||'MM')+' por mes de '+(t3<0?'d&eacute;ficit':'super&aacute;vit')+', contra '+pu_f(Math.abs(t3y),0)+' '+(K.tu||'MM')+' un a&ntilde;o atr&aacute;s.',
       t3:t3,pc:pc,lbl:l[l.length-1]};})();
+  // Fiscal (si el país tiene la serie): resultado primario e intereses 12m % PIB (+ = déficit) y deuda bruta % PIB
+  P.fis=null;
+  if(K.fis&&d[K.fis]&&d[K.fis].deuda&&d[K.fis].deuda.length>=13)(function(){var F=d[K.fis],l=F.l,n=l.length,pr=F.prim[n-1],pr3=F.prim[n-4],it=F.int[n-1],nm=F.nom[n-1],db=F.deuda[n-1],dd=db-F.deuda[n-13],dp=pr-pr3;
+    var s=dd>=2?['Deuda en alza','r']:pr>0?['D&eacute;ficit primario','a']:['Ordenada','g'];
+    var dir=dp<=-0.2?'&uarr; mejora el primario':dp>=0.2?'&darr; empeora el primario':'&rarr; primario estable';
+    var prt=pr>0?'D&eacute;ficit primario de <b>'+pu_f(pr,2)+'%</b> del PIB':'Super&aacute;vit primario de <b>'+pu_f(-pr,2)+'%</b> del PIB';
+    P.fis={t:'Fiscal',s:s[0],c:s[1],dir:dir,n:pu_f(db)+'%',nl:'deuda bruta % PIB '+l[n-1],sp:pu_spark(pu_lastN(F.deuda,24),s[1]),old:pu_old(l[n-1],3),
+      x:prt+' en 12 meses ('+(pr3>0?'d&eacute;ficit ':'super&aacute;vit ')+pu_f(Math.abs(pr3),2)+'% en '+l[n-4]+'). Con intereses de '+pu_f(it,1)+'% del PIB, el d&eacute;ficit nominal llega a <b>'+pu_f(nm,1)+'%</b>. La deuda bruta '+(dd>=0?'subi&oacute; ':'baj&oacute; ')+pu_f(Math.abs(dd))+' pp en un a&ntilde;o.',
+      pr:pr,dp:dp,it:it,nm:nm,db:db,dd:dd,lbl:l[n-1]};})();
   return P;
 }
 function pulsoText(cc,P){
@@ -847,18 +889,24 @@ function pulsoText(cc,P){
   else if(i.s.indexOf('encima')>=0)inf=i.up?'la inflaci&oacute;n se acelera por encima de la meta':i.dn?'la inflaci&oacute;n baja hacia la meta':'la inflaci&oacute;n sigue por encima de la meta';
   else if(i.s==='En la meta')inf='la inflaci&oacute;n est&aacute; en la meta';
   else inf='la inflaci&oacute;n est&aacute; por debajo de la meta';
-  var pol=K.banco+(m.sube?(m.nuevo?' empez&oacute; a subir tasas':' sigue subiendo tasas'):m.baja?(m.nuevo?' empez&oacute; a bajar tasas':' sigue bajando tasas'):' mantiene la tasa');
-  var tit=pu_cap(g)+', '+inf+' y '+pol+'.';
-  var p1=(c.val<0?'La econom&iacute;a se contrae <b>'+pu_s(c.val)+'% anualizado</b>':'La econom&iacute;a avanza al <b>'+pu_s(c.val)+'% anualizado</b>')+' ('+c.lbl+')'+
-    (e.st==='Firme'?' con el empleo firme.':e.st.indexOf('enfr')>=0?', aunque el empleo se enfr&iacute;a.':' y el empleo se debilita.');
-  var p2=' La inflaci&oacute;n '+K.inflN+' est&aacute; en <b>'+pu_f(i.val)+'%</b> (meta '+pu_f(K.meta)+'%) y el ritmo de los &uacute;ltimos 3 meses anualizado es <b>'+pu_f(i.an)+'%</b>'+
-    (i.up?': todav&iacute;a no toc&oacute; techo.':i.dn?': viene cediendo.':', en l&iacute;nea con el dato anual.');
-  var p3=' '+pu_cap(K.banco)+(m.sube?' subi&oacute; '+Math.round(m.ch*100)+' pb en tres meses':m.baja?' baj&oacute; '+Math.round(-m.ch*100)+' pb en tres meses':' no movi&oacute; la tasa en tres meses')+
-    '; descontado el n&uacute;cleo, la tasa real es <b>'+pu_s(m.real)+' pp</b>'+(m.real>=1.5?', claramente restrictiva.':m.real>=0.5?': frena, pero poco.':m.real>-0.5?': pr&aacute;cticamente neutral.':': todav&iacute;a estimula.');
-  var p4=x.pc?' El '+(x.t3<0?'d&eacute;ficit':'super&aacute;vit')+' comercial promedia '+K.mon+' '+pu_f(Math.abs(x.t3),0)+' MM por mes, '+Math.abs(x.pc)+'% '+(x.pc>0?'m&aacute;s':'menos')+' que hace un a&ntilde;o.':'';
-  var hot=c.val>=K.pot,inf2=i.val-K.meta>=0.5;
+  var pol=K.banco+(m.pausa?(m.baja?' paus&oacute; los recortes de tasa':' paus&oacute; las subas de tasa'):m.sube?(m.nuevo?' empez&oacute; a subir tasas':' sigue subiendo tasas'):m.baja?(m.nuevo?' empez&oacute; a bajar tasas':' sigue bajando tasas'):' mantiene la tasa');
+  var tit=c.frena&&c.val>=0?pu_cap(g)+' pero pierde impulso; '+inf+' y '+pol+'.':pu_cap(g)+', '+inf+' y '+pol+'.';
+  var p1=(c.val<0?'La econom&iacute;a se contrae <b>'+pu_s(c.val)+'% '+c.un+'</b>':'La econom&iacute;a avanza al <b>'+pu_s(c.val)+'% '+c.un+'</b>')+' ('+c.lbl+')'+
+    (e.st==='Firme'?' con el empleo firme.':e.st.indexOf('enfr')>=0?', aunque el empleo se enfr&iacute;a.':' y el empleo se debilita.')+
+    (P.ind?' El dato m&aacute;s nuevo es la '+K.indN+': <b>'+pu_s(P.ind.x)+'% a/a</b> en '+P.ind.lbl+(P.ind.neg>=2?', '+P.ind.neg+' meses seguidos en baja.':'.'):'');
+  var p2=' La inflaci&oacute;n '+K.inflN+' est&aacute; en <b>'+pu_f(i.val,K.idec||1)+'%</b> (meta '+pu_f(K.meta)+'%'+(K.techo!=null?', techo '+pu_f(K.techo)+'%':'')+')'+
+    (K.infDir==='yoy'?', contra '+pu_f(i.x3,K.idec||1)+'% hace tres meses'+(i.up?': volvi&oacute; a subir.':i.dn?': viene bajando.':'.'):
+      ' y el ritmo de los &uacute;ltimos 3 meses anualizado es <b>'+pu_f(i.an)+'%</b>'+(i.up?': todav&iacute;a no toc&oacute; techo.':i.dn?': viene cediendo.':', en l&iacute;nea con el dato anual.'));
+  var p3=' '+pu_cap(K.banco)+(m.sube?' subi&oacute; '+Math.round(m.ch*100)+' pb en tres meses':m.baja?' baj&oacute; '+Math.round(-m.ch*100)+' pb en tres meses':' no movi&oacute; la tasa en tres meses')+(m.pausa?' y despu&eacute;s fren&oacute;':'')+
+    '; '+m.desc.toLowerCase()+', la tasa real es <b>'+pu_s(m.real)+' pp</b>'+(K.rn?' (neutral ~'+pu_f(K.rn)+'%)':'')+(m.rel>=1.5?', claramente restrictiva.':m.rel>=0.5?': frena, pero poco.':m.rel>-0.5?': pr&aacute;cticamente neutral.':': todav&iacute;a estimula.');
+  var p4=x.pc?' El '+(x.t3<0?'d&eacute;ficit':'super&aacute;vit')+' comercial promedia '+K.mon+' '+pu_f(Math.abs(x.t3),0)+' '+(K.tu||'MM')+' por mes, '+Math.abs(x.pc)+'% '+(x.pc>0?'m&aacute;s':'menos')+' que hace un a&ntilde;o.':'';
+  var f=P.fis,p5='';
+  if(f){p5=' En lo fiscal, '+(f.pr>0?'el d&eacute;ficit primario '+(f.dp<=-0.2?'baj&oacute; a ':f.dp>=0.2?'subi&oacute; a ':'est&aacute; en ')+'<b>'+pu_f(f.pr,2)+'% del PIB</b>':'hay super&aacute;vit primario de <b>'+pu_f(-f.pr,2)+'% del PIB</b>')+
+    ', pero con intereses de '+pu_f(f.it,1)+'% el d&eacute;ficit nominal es <b>'+pu_f(f.nm,1)+'%</b>'+(f.dd>=1?' y la deuda bruta subi&oacute; '+pu_f(f.dd)+' pp en un a&ntilde;o, a '+pu_f(f.db)+'% del PIB.':', con la deuda bruta en '+pu_f(f.db)+'% del PIB.');
+    if(f.dd>=2)tit=tit.replace(' y '+pol+'.',', '+pol+' y la deuda p&uacute;blica sigue subiendo.');}
+  var hot=c.val>=K.pot&&!c.frena,inf2=i.val-K.meta>=0.5;
   var reg=hot&&inf2?['Recalentamiento','r']:hot?['Crecimiento sano','g']:inf2?(c.val<1?['Estanflaci&oacute;n','r']:['Inflaci&oacute;n sin impulso','a']):['Enfriamiento','a'];
-  return {tit:tit,par:p1+p2+p3+p4,reg:reg};
+  return {tit:tit,par:p1+p2+p3+p4+p5,reg:reg};
 }
 function pulsoHTML(cc){
   var K=PULSO_CFG[cc],d,P,T;
@@ -867,22 +915,24 @@ function pulsoHTML(cc){
   var tit=manual&&man.tit?man.tit:T.tit,par=manual&&man.par?man.par:T.par;
   var h='<div class="pu-dx"><div class="pu-top"><span class="pu-k">Diagn&oacute;stico &middot; '+K.pais+'</span><span class="pu-chip '+T.reg[1]+'">'+T.reg[0]+'</span>'+
     '<span class="pu-k" style="margin-left:auto">al '+hs.slice(8)+'/'+hs.slice(5,7)+'/'+hs.slice(0,4)+'</span></div>'+
-    '<div class="pu-h">'+tit+'</div><div class="pu-p">'+par+'</div>'+(manual?'<div class="pu-man">Texto revisado a mano &middot; vigente hasta '+man.hasta.split('-').reverse().join('/')+'</div>':'')+'</div><div class="pu-g">';
-  ['crec','inf','emp','pm','ext'].forEach(function(k){var p=P[k],tb=K.tabs[k];
-    h+='<div class="pu-c" onclick="showTab('+tb[0]+',\''+cc+'\')"><div class="pu-t">'+p.t+'</div><div class="pu-s '+p.c+'">'+p.s+'</div><div class="pu-d '+p.c+'">'+p.dir+'</div>'+
-      '<div class="pu-v"><span class="pu-n">'+p.n+'</span><span class="pu-nl">'+p.nl+'</span></div>'+p.sp+'<div class="pu-x">'+p.x+'</div>'+p.old+'<div class="pu-f">Ver '+tb[1]+' &rarr;</div></div>';});
+    '<div class="pu-h">'+tit+'</div><div class="pu-p">'+par+'</div>'+(manual?'<div class="pu-man">Texto revisado a mano &middot; vigente hasta '+man.hasta.split('-').reverse().join('/')+'</div>':'')+'</div><div class="pu-g'+(P.fis?' g6':'')+'">';
+  ['crec','inf','emp','pm','ext'].concat(P.fis?['fis']:[]).forEach(function(k){var p=P[k],tb=K.tabs[k];
+    h+='<div class="pu-c'+(tb?'':' nolink')+'"'+(tb?' onclick="showTab('+tb[0]+',\''+cc+'\')"':'')+'><div class="pu-t">'+p.t+'</div><div class="pu-s '+p.c+'">'+p.s+'</div><div class="pu-d '+p.c+'">'+p.dir+'</div>'+
+      '<div class="pu-v"><span class="pu-n">'+p.n+'</span><span class="pu-nl">'+p.nl+'</span></div>'+p.sp+'<div class="pu-x">'+p.x+'</div>'+p.old+(tb?'<div class="pu-f">Ver '+tb[1]+' &rarr;</div>':'<div class="pu-f" style="opacity:.6">Fuente: '+(K.fisSrc||'')+'</div>')+'</div>';});
   h+='</div>';
-  function row(n,S,arr,unit,dec,bad){var v=arr||S.v,l=S.l;if(!v||v.length<2||!l||l.length!==v.length)return '';var a=v[v.length-1],b=v[v.length-2],dd=a-b;
+  function row(n,S,arr,unit,dec,bad){if(!S)return '';var v=arr||S.v,l=S.l;if(!v||v.length<2||!l||l.length!==v.length)return '';var a=v[v.length-1],b=v[v.length-2],dd=a-b;
     var cls=Math.abs(dd)<1e-9?'a':((dd>0)===bad?'r':'g');
     return '<div class="pu-row"><span>'+n+' <span class="m">'+l[l.length-2]+' &rarr; '+l[l.length-1]+'</span></span><span>'+pu_f(b,dec)+unit+' &rarr; <b>'+pu_f(a,dec)+unit+'</b></span><span class="'+cls+'">'+pu_s(dd,dec)+'</span></div>';}
   var S=d[K.infl];
-  var cam=row('Inflaci&oacute;n '+K.inflN,S,null,'%',1,true)+row(K.inflN+' n&uacute;cleo',D[cc][K.infl],d[K.core],'%',1,true)+row('Tasa',d[K.tasa],null,'%',2,true)+
-    row('Empleos creados (mil)',d.nfp,null,'',0,false)+row('Desempleo',d.ur,null,'%',1,true)+(d.ppi?row('Inflaci&oacute;n mayorista',d.ppi,null,'%',1,true):'');
+  var cam=row('Inflaci&oacute;n '+K.inflN,S,null,'%',K.idec||1,true)+(K.core&&d[K.core]?row(K.inflN+' n&uacute;cleo',D[cc][K.infl],d[K.core],'%',1,true):'')+row('Tasa '+K.tasaN,d[K.tasa],null,'%',2,true)+
+    (K.empM==='nfp'?row('Empleos creados (mil)',d.nfp,null,'',0,false):'')+row('Desempleo',d.ur,null,'%',1,true)+
+    (K.ind&&d[K.ind]?row('Industria (PIM) a/a',d[K.ind],d[K.ind].yoy,'%',1,false):'')+
+    (P.fis?row('Primario 12m % PIB (+ = d&eacute;ficit)',d[K.fis],d[K.fis].prim,'%',2,true)+row('Deuda bruta % PIB',d[K.fis],d[K.fis].deuda,'%',2,true):'')+(d.ppi?row('Inflaci&oacute;n mayorista',d.ppi,null,'%',1,true):'');
   var prox=(typeof CAL_EVENTS!=='undefined'?CAL_EVENTS:[]).filter(function(e){return e.c===K.cal&&e.d>=hs;}).sort(function(a,b){return a.d>b.d?1:-1;}).slice(0,5);
   var ph=prox.length?prox.map(function(e){return '<div class="pu-ev"><span class="dt">'+e.d.slice(8)+'/'+e.d.slice(5,7)+'</span><div><div>'+e.n.replace(/&#9733;\s*/,'')+'</div><div class="w">'+e.det+'</div></div></div>';}).join(''):
     '<div class="pu-ev"><div class="w">Sin fechas cargadas: sumar al calendario (CAL_EVENTS).</div></div>';
   h+='<div class="pu-b"><div class="pu-bx"><h3>Qu&eacute; cambi&oacute; con el &uacute;ltimo dato</h3>'+cam+'</div><div class="pu-bx"><h3>Qu&eacute; mirar</h3>'+ph+'</div></div>';
-  h+='<div class="pu-foot">C&oacute;mo se calcula: <b>crecimiento</b> = PIB real trimestral anualizado vs ritmo normal (~'+pu_f(K.pot)+'%) y vs promedio del &uacute;ltimo a&ntilde;o. <b>Inflaci&oacute;n</b> = '+K.inflN+' a/a vs meta '+pu_f(K.meta)+'%; la direcci&oacute;n sale del ritmo de 3 meses anualizado. <b>Empleo</b> = desempleo vs m&iacute;nimo de 12 meses y creaci&oacute;n de empleo promedio de 3 meses. <b>Pol&iacute;tica</b> = '+K.tasaN+' menos inflaci&oacute;n n&uacute;cleo (tasa real) y cambio en 3 meses. <b>Externo</b> = saldo comercial promedio de 3 meses vs un a&ntilde;o atr&aacute;s. L&iacute;nea punteada = meta o referencia. &laquo;Dato viejo&raquo; = la serie no se actualiz&oacute; en el plazo normal. Se recalcula solo con cada dato nuevo.</div>';
+  h+='<div class="pu-foot">C&oacute;mo se calcula: <b>crecimiento</b> = PIB real '+(K.gdpM==='yoy'?'interanual':'trimestral anualizado')+' vs ritmo normal (~'+pu_f(K.pot)+'%) y vs promedio del &uacute;ltimo a&ntilde;o'+(K.ind?'; si la '+K.indN+' promedia ca&iacute;das en los &uacute;ltimos 3 meses, se marca &laquo;pierde impulso&raquo;':'')+'. <b>Inflaci&oacute;n</b> = '+K.inflN+' a/a vs meta '+pu_f(K.meta)+'%'+(K.techo!=null?' (techo '+pu_f(K.techo)+'%)':'')+'; la direcci&oacute;n sale '+(K.infDir==='yoy'?'del cambio del dato anual en 3 meses (el dato mensual no viene desestacionalizado)':'del ritmo de 3 meses anualizado')+'. <b>Empleo</b> = '+(K.empM==='ur'?'desempleo vs m&iacute;nimo de 12 meses y vs un a&ntilde;o atr&aacute;s':'desempleo vs m&iacute;nimo de 12 meses y creaci&oacute;n de empleo promedio de 3 meses')+'. <b>Pol&iacute;tica</b> = '+K.tasaN+' menos '+(K.core?'inflaci&oacute;n n&uacute;cleo':K.inflN+' 12 meses')+' (tasa real)'+(K.rn?' comparada con una tasa real neutral de ~'+pu_f(K.rn)+'%':'')+' y cambio en 3 meses.'+(K.fis?' <b>Fiscal</b> = resultado primario de 12 meses en % del PIB (y su cambio en 3 meses), intereses, d&eacute;ficit nominal y deuda bruta del gobierno general; &laquo;Deuda en alza&raquo; = +2 pp o m&aacute;s en un a&ntilde;o.':'')+' <b>Externo</b> = saldo comercial promedio de 3 meses vs un a&ntilde;o atr&aacute;s. L&iacute;nea punteada = meta o referencia. &laquo;Dato viejo&raquo; = la serie no se actualiz&oacute; en el plazo normal. Se recalcula solo con cada dato nuevo.</div>';
   return h;
 }
 
@@ -1033,26 +1083,19 @@ function buildUS(){
 function buildBR(){
   var d=D.br;
   $('kstrip').innerHTML=kpis([
-    {l:'IPCA Jun 2026 YoY',v:L(d.cpi.v)+'%',c:'r'},
+    {l:'IPCA '+L(d.cpi.l)+' a/a',v:L(d.cpi.v)+'%',c:'r'},
     {l:'IPCA MoM',v:(L(d.cpiMoM)>=0?'+':'')+L(d.cpiMoM)+'%',c:'a'},
     {l:'SELIC',v:L(d.selic.v)+'%',c:'r'},
     {l:'Desempleo '+L(d.ur.l),v:L(d.ur.v)+'%',c:'a'},
     {l:'PIB '+L(d.gdp.l)+' YoY',v:(L(d.gdp.v)>=0?'+':'')+L(d.gdp.v)+'%',c:L(d.gdp.v)>=0?'g':'r'},
     {l:'Bal. Com. '+L(d.trade.l),v:(L(d.trade.v)>=0?'+':'')+'$'+(L(d.trade.v)/1000).toFixed(1)+'B',c:L(d.trade.v)>=0?'g':'r'},
-    {l:'PIM May 26 YoY',v:(L(d.pim.yoy)>0?'+':'')+L(d.pim.yoy)+'%',c:L(d.pim.yoy)>0?'g':'r'},
-    {l:'Tasa real',v:'+'+(L(d.selic.v)-L(d.cpi.v)).toFixed(1)+'pp',c:'g'}
+    {l:'PIM '+L(d.pim.l)+' a/a',v:(L(d.pim.yoy)>0?'+':'')+L(d.pim.yoy)+'%',c:L(d.pim.yoy)>0?'g':'r'},
+    {l:'Tasa real ex-post',v:((L(d.selic.v)-L(d.cpi.v))>=0?'+':'')+(L(d.selic.v)-L(d.cpi.v)).toFixed(1)+'pp',c:'a'}
   ]);
   $('tabrow').innerHTML=tabs(['Resumen','IPCA','SELIC','Laboral','Comercio','PIB','PIM'],'br');
   var cal=makeCalendar(d.cal.year,d.cal.month,d.cal.events);
   $('main').innerHTML=
-    panelFull('br-p0','<div class="og">'+
-      ocard('bm1','IPCA &middot; Inflaci&#243;n','&#205;ndice Precios Consumidor','Variaci&#243;n interanual',L(d.cpi.v)+'%','r',L(d.cpi.l),'Meta: 3.0%<br>Tol: &plusmn;1.5pp',"showTab(1,'br')")+
-      ocard('bm2','SELIC &middot; Tasa','Tasa Pol&#237;tica Monetaria','Banco Central do Brasil',L(d.selic.v)+'%','r',L(d.selic.l),'COPOM 5 jul<br>&#8595; baja esperada',"showTab(2,'br')")+
-      ocard('bm3','Mercado Laboral','Tasa de Desempleo','PNAD Cont&#237;nua &mdash; IBGE',L(d.ur.v)+'%',L(d.ur.v)<6?'g':'a',L(d.ur.l),'Cerca m&#237;nimo<br>hist&#243;rico',"showTab(3,'br')")+
-      ocard('bm4','Balanza Comercial','Saldo Exportaciones','MM USD','+$7.1B','g','Mar 2026','Super&#225;vit<br>sostenido',"showTab(4,'br')")+
-      ocard('bm5','PIB','Producto Interno Bruto','Variaci&#243;n interanual','+'+L(d.gdp.v)+'%','g',L(d.gdp.l),'4 trim. al alza<br>Moderaci&#243;n 2026',"showTab(5,'br')")+
-      ocard('bm6','PIM &middot; Industria','Prod. Industrial F&#237;sica','YoY &middot; IBGE Mayo 2026',(L(d.pim.yoy)>0?'+':'')+L(d.pim.yoy)+'%',L(d.pim.yoy)>0?'g':'a','May 2026','MoM dessaz<br>'+L(d.pim.mom)+'%',"showTab(6,'br')")+
-    '</div>')+
+    panelFull('br-p0',pulsoHTML('br'))+
     panel('br-p1',
       shdr('IPCA &middot; Inflaci&#243;n Brasil','IBGE &mdash; Jun 2026: 4.64% YoY',L(d.cpi.v)+'%',L(d.cpi.l)+' &middot; YoY','r')+
       sr4([{l:'IPCA YoY',v:L(d.cpi.v)+'%',c:'r',n:L(d.cpi.l)},{l:'MoM',v:'+0.16%',c:'a',n:'Jun 2026 &middot; baja vs may (+0.58%)'},{l:'Meta BCB',v:'3.0%',c:'a',n:'&plusmn;1.5pp tolerancia'},{l:'Focus 2026',v:'5.30%',c:'r',n:'Expectativas mercado'}])+
@@ -1457,6 +1500,25 @@ var CAL_EVENTS=[
   {d:'2027-07-15',f:'&#127482;&#127480;',c:'EE.UU.',n:'PPI',det:'Jun 2027',auto:true,col:'a'},
   {d:'2027-07-28',f:'&#127482;&#127480;',c:'EE.UU.',n:'&#9733; FOMC / Fed Rate',det:'Decisi&#243;n de tasa',auto:true,col:'g'},
   {d:'2027-07-29',f:'&#127482;&#127480;',c:'EE.UU.',n:'&#9733; PCE + GDP',det:'PCE Jun 2027 &middot; GDP Q2 27 (avance)',auto:true,col:'g'},
+  // BRASIL dic-26 → 2027: IBGE (calendario oficial de indicadores coyunturales, publicado hasta feb-27) y COPOM 2027 (BCB, 8 reuniones; decisión el 2do día 18:30)
+  {d:'2026-12-02',f:'&#127463;&#127479;',c:'Brasil',n:'&#9733; PIB 3T26',det:'IBGE &middot; Q3 2026',auto:false,col:'g'},
+  {d:'2026-12-03',f:'&#127463;&#127479;',c:'Brasil',n:'Producci&#243;n Industrial PIM',det:'Octubre 2026',auto:true,col:'a'},
+  {d:'2026-12-11',f:'&#127463;&#127479;',c:'Brasil',n:'IPCA',det:'Noviembre 2026',auto:true,col:'a'},
+  {d:'2026-12-23',f:'&#127463;&#127479;',c:'Brasil',n:'IPCA-15',det:'Diciembre 2026',auto:true,col:'a'},
+  {d:'2026-12-29',f:'&#127463;&#127479;',c:'Brasil',n:'Desempleo PNAD',det:'Noviembre 2026',auto:true,col:'a'},
+  {d:'2027-01-07',f:'&#127463;&#127479;',c:'Brasil',n:'Producci&#243;n Industrial PIM',det:'Noviembre 2026',auto:true,col:'a'},
+  {d:'2027-01-12',f:'&#127463;&#127479;',c:'Brasil',n:'IPCA',det:'Diciembre 2026',auto:true,col:'a'},
+  {d:'2027-01-27',f:'&#127463;&#127479;',c:'Brasil',n:'&#9733; COPOM / SELIC',det:'Decisi&#243;n de tasa (26-27 ene)',auto:false,col:'g'},
+  {d:'2027-01-29',f:'&#127463;&#127479;',c:'Brasil',n:'Desempleo PNAD',det:'Diciembre 2026',auto:true,col:'a'},
+  {d:'2027-02-03',f:'&#127463;&#127479;',c:'Brasil',n:'Producci&#243;n Industrial PIM',det:'Diciembre 2026',auto:true,col:'a'},
+  {d:'2027-03-02',f:'&#127463;&#127479;',c:'Brasil',n:'&#9733; PIB 4T26',det:'IBGE &middot; Q4 2026',auto:false,col:'g'},
+  {d:'2027-03-17',f:'&#127463;&#127479;',c:'Brasil',n:'&#9733; COPOM / SELIC',det:'Decisi&#243;n de tasa (16-17 mar)',auto:false,col:'g'},
+  {d:'2027-04-28',f:'&#127463;&#127479;',c:'Brasil',n:'&#9733; COPOM / SELIC',det:'Decisi&#243;n de tasa (27-28 abr)',auto:false,col:'g'},
+  {d:'2027-06-16',f:'&#127463;&#127479;',c:'Brasil',n:'&#9733; COPOM / SELIC',det:'Decisi&#243;n de tasa (15-16 jun)',auto:false,col:'g'},
+  {d:'2027-08-04',f:'&#127463;&#127479;',c:'Brasil',n:'&#9733; COPOM / SELIC',det:'Decisi&#243;n de tasa (3-4 ago)',auto:false,col:'g'},
+  {d:'2027-09-22',f:'&#127463;&#127479;',c:'Brasil',n:'&#9733; COPOM / SELIC',det:'Decisi&#243;n de tasa (21-22 sep)',auto:false,col:'g'},
+  {d:'2027-10-27',f:'&#127463;&#127479;',c:'Brasil',n:'&#9733; COPOM / SELIC',det:'Decisi&#243;n de tasa (26-27 oct)',auto:false,col:'g'},
+  {d:'2027-12-08',f:'&#127463;&#127479;',c:'Brasil',n:'&#9733; COPOM / SELIC',det:'Decisi&#243;n de tasa (7-8 dic)',auto:false,col:'g'},
   // ARGENTINA — INDEC (fechas oficiales calendario INDEC 2026)
   // Junio
   {d:'2026-06-11',f:'&#127462;&#127479;',c:'Argentina',n:'&#9733; IPC',det:'Mayo 2026',auto:false,col:'g'},
