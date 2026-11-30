@@ -1,31 +1,31 @@
 {
   "meta": {
-    "fecha": "26/11/2026",
-    "fecha_iso": "20261126",
-    "instrumentos": 170,
-    "ccl": 1783,
+    "fecha": "30/11/2026",
+    "fecha_iso": "20261130",
+    "instrumentos": 171,
+    "ccl": 1774,
     "ccl_fuente": "GGAL.BA × 10 / GGAL (Yahoo Finance)",
     "fuente_bonos": "amberes-alerts.vercel.app/bonos.html (Playwright)",
     "fuente_equity": "Yahoo Finance 252 días"
   },
   "b1_renta_fija": {
-    "ytm_ponderada": 0.096,
+    "ytm_ponderada": 0.0854,
     "duration_mod": 2.01,
-    "bonds_pct": 0.2886,
-    "dv01_pct": 5.8e-05,
-    "pl_100bp_pct": -0.005818,
-    "pl_400bp_pct": -0.023271
+    "bonds_pct": 0.5131,
+    "dv01_pct": 0.000103,
+    "pl_100bp_pct": -0.010294,
+    "pl_400bp_pct": -0.041174
   },
   "b2_estadistico": {
-    "beta_sp500": 0.73,
+    "beta_sp500": 0.76,
     "beta_merval": 0.3,
-    "vol_portfolio": 0.1242,
-    "vol_equity": 0.2309,
-    "sharpe": 0.3,
-    "sortino": 0.37,
-    "retorno_usd_est": 0.0771,
-    "equity_pct": 0.5238,
-    "cash_pct": 0.1876,
+    "vol_portfolio": 0.093,
+    "vol_equity": 0.2349,
+    "sharpe": 0.4,
+    "sortino": 0.51,
+    "retorno_usd_est": 0.0775,
+    "equity_pct": 0.3559,
+    "cash_pct": 0.131,
     "correlation_matrix": {
       "labels": [
         "Equity",
@@ -35,11 +35,11 @@
       "values": [
         [
           1.0,
-          0.445,
+          0.452,
           null
         ],
         [
-          0.445,
+          0.452,
           1.0,
           null
         ],
@@ -57,74 +57,74 @@
         "Cash"
       ],
       "pct": [
-        0.9625,
-        0.0375,
+        0.8393,
+        0.1607,
         0.0
       ],
       "vol": [
-        0.2309,
+        0.2349,
         0.065,
         0.0
       ],
       "weight": [
-        0.5238,
-        0.2886,
-        0.1876
+        0.3559,
+        0.5131,
+        0.131
       ]
     }
   },
   "b3_tail_risk": {
-    "var95_param": -0.1273,
-    "var99_param": -0.2119,
-    "cvar95": -0.1792,
-    "var95_hist": 0.1098,
-    "var99_hist": -0.0079,
-    "cvar95_hist": 0.0331,
-    "worst_year": -0.0351,
-    "best_year": 0.3277,
-    "p25_year": 0.1488,
-    "p75_year": 0.2156,
+    "var95_param": -0.0755,
+    "var99_param": -0.1389,
+    "cvar95": -0.1144,
+    "var95_hist": 0.0764,
+    "var99_hist": -0.011,
+    "cvar95_hist": 0.0207,
+    "worst_year": -0.0247,
+    "best_year": 0.2335,
+    "p25_year": 0.1074,
+    "p75_year": 0.156,
     "n_windows": 521,
     "hist_days": 772,
-    "stress_rp400_pct": -0.07,
-    "stress_ccl20_pct": 0.1419,
-    "stress_rv10_pct": -0.0524,
-    "stress_deval30_pct": -0.0158,
-    "max_drawdown": -0.132,
+    "stress_rp400_pct": -0.0729,
+    "stress_ccl20_pct": 0.1599,
+    "stress_rv10_pct": -0.0356,
+    "stress_deval30_pct": -0.0107,
+    "max_drawdown": -0.095,
     "max_drawdown_peak_date": "29/01/2026",
     "max_drawdown_trough_date": "20/11/2026"
   },
   "b4_concentracion": {
-    "hhi": 0.0522,
-    "eff_n": 19.2,
-    "top1_ticker": "TZX28",
-    "top1_pct": 0.1024,
+    "hhi": 0.1245,
+    "eff_n": 8.0,
+    "top1_ticker": "M10Y7",
+    "top1_pct": 0.3157,
     "liq_a_pct": 1.0,
-    "usd_exposure_pct": 0.784,
+    "usd_exposure_pct": 0.853,
     "por_tipo": [
       {
-        "tipo": "CEDEARs",
-        "pct": 0.421
+        "tipo": "Bonos",
+        "pct": 0.5131
       },
       {
-        "tipo": "Bonos",
-        "pct": 0.2886
+        "tipo": "CEDEARs",
+        "pct": 0.2864
       },
       {
         "tipo": "Fondos",
-        "pct": 0.1127
+        "pct": 0.0771
       },
       {
         "tipo": "Acciones",
-        "pct": 0.1028
+        "pct": 0.0695
       },
       {
         "tipo": "Divisas",
-        "pct": 0.0746
+        "pct": 0.0537
       },
       {
         "tipo": "Fideicomisos",
-        "pct": 0.0003
+        "pct": 0.0002
       },
       {
         "tipo": "ETF",
@@ -137,136 +137,136 @@
     ],
     "top5": [
       {
+        "ticker": "M10Y7",
+        "nombre": "ARS LETRA TESORO NACIONAL A TASA TAMAR VTO. 10/05/2027",
+        "pct": 0.3157
+      },
+      {
         "ticker": "TZX28",
         "nombre": "BONO REP ARG AJ CER V30/06/28",
-        "pct": 0.1024
+        "pct": 0.0706
       },
       {
         "ticker": "Balanceado A",
         "nombre": "MEGA QM Balanceado A",
-        "pct": 0.0983
+        "pct": 0.0673
       },
       {
         "ticker": "EWZ",
         "nombre": "CEDEAR ISHARES MSCI BRAZIL CAP",
-        "pct": 0.0942
-      },
-      {
-        "ticker": "GLD",
-        "nombre": "ETF SPDR GOLD TRUST",
-        "pct": 0.0714
+        "pct": 0.0665
       },
       {
         "ticker": "SLV",
         "nombre": "ETF ISHARES SILVER TRUST",
-        "pct": 0.069
+        "pct": 0.0481
       }
     ],
     "top15": [
       {
+        "ticker": "M10Y7",
+        "nombre": "ARS LETRA TESORO NACIONAL A TASA TAMAR VTO. 10/05/2027",
+        "tipo": "Bonos",
+        "pct": 0.3157,
+        "incidencia": 0.03157
+      },
+      {
         "ticker": "SLV",
         "nombre": "ETF ISHARES SILVER TRUST",
         "tipo": "Cedears",
-        "pct": 0.069,
-        "incidencia": 0.0438
+        "pct": 0.0481,
+        "incidencia": 0.03064
       },
       {
         "ticker": "EWZ",
         "nombre": "CEDEAR ISHARES MSCI BRAZIL CAP",
         "tipo": "Cedears",
-        "pct": 0.0942,
-        "incidencia": 0.03337
+        "pct": 0.0665,
+        "incidencia": 0.02445
       },
       {
         "ticker": "GLD",
         "nombre": "ETF SPDR GOLD TRUST",
         "tipo": "Cedears",
-        "pct": 0.0714,
-        "incidencia": 0.02101
+        "pct": 0.0481,
+        "incidencia": 0.01419
       },
       {
         "ticker": "YPFD",
         "nombre": "YPF S.A.",
         "tipo": "Acciones",
-        "pct": 0.0509,
-        "incidencia": 0.01951
+        "pct": 0.034,
+        "incidencia": 0.01303
       },
       {
         "ticker": "VIST",
         "nombre": "CEDEAR VISTA OIL & GAS",
         "tipo": "Cedears",
-        "pct": 0.028,
-        "incidencia": 0.01259
+        "pct": 0.0197,
+        "incidencia": 0.00878
       },
       {
         "ticker": "JPM",
         "nombre": "CEDEAR JPMORGAN CHASE & CO",
         "tipo": "Cedears",
-        "pct": 0.055,
-        "incidencia": 0.01258
+        "pct": 0.0371,
+        "incidencia": 0.0085
       },
       {
         "ticker": "TZX28",
         "nombre": "BONO REP ARG AJ CER V30/06/28",
         "tipo": "Bonos",
-        "pct": 0.1024,
-        "incidencia": 0.01024
+        "pct": 0.0706,
+        "incidencia": 0.00706
       },
       {
         "ticker": "Balanceado A",
         "nombre": "MEGA QM Balanceado A",
         "tipo": "Fondos",
-        "pct": 0.0983,
-        "incidencia": 0.00983
+        "pct": 0.0673,
+        "incidencia": 0.00673
       },
       {
         "ticker": "NVDA",
         "nombre": "CEDEAR NVIDIA CORPORATION",
         "tipo": "Cedears",
-        "pct": 0.0349,
-        "incidencia": 0.00767
+        "pct": 0.023,
+        "incidencia": 0.00505
       },
       {
         "ticker": "USD",
         "nombre": "US_DOLLARS",
         "tipo": "Divisas",
-        "pct": 0.0496,
-        "incidencia": 0.00496
+        "pct": 0.037,
+        "incidencia": 0.0037
       },
       {
         "ticker": "TGSU2",
         "nombre": "Transportadora de Gas Del Sur",
         "tipo": "Acciones",
-        "pct": 0.0121,
-        "incidencia": 0.00444
+        "pct": 0.0083,
+        "incidencia": 0.00305
       },
       {
         "ticker": "MELI",
         "nombre": "CEDEAR MERCADOLIBRE INC",
         "tipo": "Cedears",
-        "pct": 0.01,
-        "incidencia": 0.00412
+        "pct": 0.007,
+        "incidencia": 0.0029
       },
       {
         "ticker": "NU",
         "nombre": "NU Holdings Ltd",
         "tipo": "Cedears",
-        "pct": 0.0081,
-        "incidencia": 0.00386
+        "pct": 0.0055,
+        "incidencia": 0.00265
       },
       {
         "ticker": "CRES",
         "nombre": "CRESUD S.A. ORDS. 1 VOTO ESCRITURALES",
         "tipo": "Acciones",
-        "pct": 0.0092,
-        "incidencia": 0.00356
-      },
-      {
-        "ticker": "PAMP",
-        "nombre": "Pampa Energia SA",
-        "tipo": "Acciones",
-        "pct": 0.0108,
-        "incidencia": 0.00326
+        "pct": 0.0064,
+        "incidencia": 0.00249
       }
     ]
   },
@@ -275,245 +275,235 @@
       "ticker": "EWZ",
       "nombre": "CEDEAR ISHARES MSCI BRAZIL CAP",
       "tipo": "Cedears",
-      "pct": 0.0942,
-      "vol": 0.3543,
-      "beta_sp": 0.84,
+      "pct": 0.0665,
+      "vol": 0.3676,
+      "beta_sp": 0.9,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0334
-    },
-    {
-      "ticker": "GLD",
-      "nombre": "ETF SPDR GOLD TRUST",
-      "tipo": "Cedears",
-      "pct": 0.0714,
-      "vol": 0.2944,
-      "beta_sp": 0.81,
-      "beta_mrv": 0.3,
-      "contrib_riesgo": 0.021
+      "contrib_riesgo": 0.0244
     },
     {
       "ticker": "SLV",
       "nombre": "ETF ISHARES SILVER TRUST",
       "tipo": "Cedears",
-      "pct": 0.069,
-      "vol": 0.6345,
-      "beta_sp": 1.85,
+      "pct": 0.0481,
+      "vol": 0.6376,
+      "beta_sp": 1.87,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0438
+      "contrib_riesgo": 0.0306
+    },
+    {
+      "ticker": "GLD",
+      "nombre": "ETF SPDR GOLD TRUST",
+      "tipo": "Cedears",
+      "pct": 0.0481,
+      "vol": 0.2952,
+      "beta_sp": 0.82,
+      "beta_mrv": 0.3,
+      "contrib_riesgo": 0.0142
     },
     {
       "ticker": "JPM",
       "nombre": "CEDEAR JPMORGAN CHASE & CO",
       "tipo": "Cedears",
-      "pct": 0.055,
-      "vol": 0.229,
+      "pct": 0.0371,
+      "vol": 0.2294,
       "beta_sp": 0.75,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0126
+      "contrib_riesgo": 0.0085
     },
     {
       "ticker": "YPFD",
       "nombre": "YPF S.A.",
       "tipo": "Acciones",
-      "pct": 0.0509,
-      "vol": 0.3834,
-      "beta_sp": -0.06,
+      "pct": 0.034,
+      "vol": 0.3827,
+      "beta_sp": -0.08,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0195
+      "contrib_riesgo": 0.013
     },
     {
       "ticker": "NVDA",
       "nombre": "CEDEAR NVIDIA CORPORATION",
       "tipo": "Cedears",
-      "pct": 0.0349,
+      "pct": 0.023,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0077
+      "contrib_riesgo": 0.0051
     },
     {
       "ticker": "VIST",
       "nombre": "CEDEAR VISTA OIL & GAS",
       "tipo": "Cedears",
-      "pct": 0.028,
-      "vol": 0.4497,
-      "beta_sp": -0.09,
+      "pct": 0.0197,
+      "vol": 0.446,
+      "beta_sp": -0.07,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0126
+      "contrib_riesgo": 0.0088
     },
     {
       "ticker": "TGSU2",
       "nombre": "Transportadora de Gas Del Sur",
       "tipo": "Acciones",
-      "pct": 0.0121,
-      "vol": 0.3674,
-      "beta_sp": 0.2,
+      "pct": 0.0083,
+      "vol": 0.3679,
+      "beta_sp": 0.19,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0044
+      "contrib_riesgo": 0.0031
     },
     {
       "ticker": "PAMP",
       "nombre": "Pampa Energia SA",
       "tipo": "Acciones",
-      "pct": 0.0108,
-      "vol": 0.3028,
-      "beta_sp": 0.17,
+      "pct": 0.0072,
+      "vol": 0.3017,
+      "beta_sp": 0.15,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0033
+      "contrib_riesgo": 0.0022
     },
     {
       "ticker": "MELI",
       "nombre": "CEDEAR MERCADOLIBRE INC",
       "tipo": "Cedears",
-      "pct": 0.01,
-      "vol": 0.4139,
-      "beta_sp": 1.11,
+      "pct": 0.007,
+      "vol": 0.4164,
+      "beta_sp": 1.13,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0041
+      "contrib_riesgo": 0.0029
     },
     {
       "ticker": "CRES",
       "nombre": "CRESUD S.A. ORDS. 1 VOTO ESCRITURALES",
       "tipo": "Acciones",
-      "pct": 0.0092,
-      "vol": 0.3876,
-      "beta_sp": 0.48,
+      "pct": 0.0064,
+      "vol": 0.3903,
+      "beta_sp": 0.46,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0036
+      "contrib_riesgo": 0.0025
     },
     {
       "ticker": "NU",
       "nombre": "NU Holdings Ltd",
       "tipo": "Cedears",
-      "pct": 0.0081,
-      "vol": 0.478,
-      "beta_sp": 1.32,
+      "pct": 0.0055,
+      "vol": 0.4801,
+      "beta_sp": 1.34,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0039
-    },
-    {
-      "ticker": "SH",
-      "nombre": "PROSHARES SHORT S&P500",
-      "tipo": "Cedears",
-      "pct": 0.008,
-      "vol": 0.1477,
-      "beta_sp": -0.99,
-      "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0012
-    },
-    {
-      "ticker": "TGNO4",
-      "nombre": "Transportadora de Gas del Norte",
-      "tipo": "Acciones",
-      "pct": 0.0068,
-      "vol": 0.4117,
-      "beta_sp": 0.46,
-      "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0028
+      "contrib_riesgo": 0.0026
     },
     {
       "ticker": "GGAL",
       "nombre": "Grupo Financiero Galicia",
       "tipo": "Acciones",
-      "pct": 0.0067,
-      "vol": 0.4226,
+      "pct": 0.0047,
+      "vol": 0.4222,
       "beta_sp": 0.98,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0028
+      "contrib_riesgo": 0.002
+    },
+    {
+      "ticker": "TGNO4",
+      "nombre": "Transportadora de Gas del Norte",
+      "tipo": "Acciones",
+      "pct": 0.0045,
+      "vol": 0.4106,
+      "beta_sp": 0.42,
+      "beta_mrv": 0.3,
+      "contrib_riesgo": 0.0019
     },
     {
       "ticker": "FXI",
       "nombre": "ISHARES TRUST FTSE CHINA 25 IF (FXI)",
       "tipo": "Cedears",
-      "pct": 0.0061,
-      "vol": 0.1929,
-      "beta_sp": 0.52,
+      "pct": 0.0043,
+      "vol": 0.1942,
+      "beta_sp": 0.53,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0012
+      "contrib_riesgo": 0.0008
     },
     {
       "ticker": "SUPV",
       "nombre": "Grupo Supervielle",
       "tipo": "Acciones",
-      "pct": 0.0057,
-      "vol": 0.5477,
-      "beta_sp": 1.35,
+      "pct": 0.0039,
+      "vol": 0.5441,
+      "beta_sp": 1.33,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0031
+      "contrib_riesgo": 0.0021
     },
     {
       "ticker": "ACWI",
       "nombre": "ISHARES MSCI ACWI ETF",
       "tipo": "Cedears",
-      "pct": 0.0046,
-      "vol": 0.1584,
+      "pct": 0.0031,
+      "vol": 0.1593,
       "beta_sp": 1.03,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0007
+      "contrib_riesgo": 0.0005
+    },
+    {
+      "ticker": "SH",
+      "nombre": "PROSHARES SHORT S&P500",
+      "tipo": "Cedears",
+      "pct": 0.0025,
+      "vol": 0.1485,
+      "beta_sp": -0.99,
+      "beta_mrv": 0.3,
+      "contrib_riesgo": 0.0004
     },
     {
       "ticker": "SMH",
       "nombre": "CEDEAR VAN ECK VECTORS ETF TRUST",
       "tipo": "Cedears",
-      "pct": 0.0033,
+      "pct": 0.0022,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0007
+      "contrib_riesgo": 0.0005
     },
     {
       "ticker": "GOOGL",
       "nombre": "CEDEAR GOOGLE INC.",
       "tipo": "Cedears",
-      "pct": 0.0031,
+      "pct": 0.0021,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0007
+      "contrib_riesgo": 0.0005
     },
     {
       "ticker": "MSFT",
       "nombre": "CEDEAR MICROSOFT CORP.",
       "tipo": "Cedears",
-      "pct": 0.0028,
+      "pct": 0.0019,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0006
-    },
-    {
-      "ticker": "QQQ",
-      "nombre": "CEDEAR INVESCO QQQ TRUST",
-      "tipo": "Cedears",
-      "pct": 0.0026,
-      "vol": 0.22,
-      "beta_sp": 0.5,
-      "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0006
-    },
-    {
-      "ticker": "DIA",
-      "nombre": "SPDR Dow Jones Industrial",
-      "tipo": "Cedears",
-      "pct": 0.0025,
-      "vol": 0.22,
-      "beta_sp": 0.5,
-      "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0006
+      "contrib_riesgo": 0.0004
     },
     {
       "ticker": "IBM",
       "nombre": "CEDEAR IBM CORP",
       "tipo": "Cedears",
-      "pct": 0.0025,
-      "vol": 0.4847,
+      "pct": 0.0018,
+      "vol": 0.4851,
       "beta_sp": 0.76,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0012
+      "contrib_riesgo": 0.0009
     },
     {
-      "ticker": "ANT",
-      "nombre": "CEDEAR ANTHROPIC PBC",
+      "ticker": "QQQ",
+      "nombre": "CEDEAR INVESCO QQQ TRUST",
+      "tipo": "Cedears",
+      "pct": 0.0018,
+      "vol": 0.22,
+      "beta_sp": 0.5,
+      "beta_mrv": 0.3,
+      "contrib_riesgo": 0.0004
+    },
+    {
+      "ticker": "DIA",
+      "nombre": "SPDR Dow Jones Industrial",
       "tipo": "Cedears",
       "pct": 0.0017,
       "vol": 0.22,
@@ -522,11 +512,21 @@
       "contrib_riesgo": 0.0004
     },
     {
+      "ticker": "ANT",
+      "nombre": "CEDEAR ANTHROPIC PBC",
+      "tipo": "Cedears",
+      "pct": 0.0012,
+      "vol": 0.22,
+      "beta_sp": 0.5,
+      "beta_mrv": 0.3,
+      "contrib_riesgo": 0.0003
+    },
+    {
       "ticker": "XLF",
       "nombre": "The Select Sector Financial",
       "tipo": "Cedears",
-      "pct": 0.0015,
-      "vol": 0.1548,
+      "pct": 0.001,
+      "vol": 0.1546,
       "beta_sp": 0.57,
       "beta_mrv": 0.3,
       "contrib_riesgo": 0.0002
@@ -535,55 +535,45 @@
       "ticker": "BIDU",
       "nombre": "BAIDU INC.",
       "tipo": "Cedears",
-      "pct": 0.0015,
+      "pct": 0.001,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0003
+      "contrib_riesgo": 0.0002
     },
     {
       "ticker": "EEM",
       "nombre": "iShares MSCI Emerging Market",
       "tipo": "Cedears",
-      "pct": 0.0014,
+      "pct": 0.001,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0003
+      "contrib_riesgo": 0.0002
     },
     {
       "ticker": "SPY",
       "nombre": "SPDR S&P 500",
       "tipo": "Cedears",
-      "pct": 0.0013,
+      "pct": 0.0009,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0003
-    },
-    {
-      "ticker": "PSQ",
-      "nombre": "ETF PROSHARES SHORT QQQ",
-      "tipo": "Cedears",
-      "pct": 0.0013,
-      "vol": 0.22,
-      "beta_sp": 0.5,
-      "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0003
+      "contrib_riesgo": 0.0002
     },
     {
       "ticker": "MCD",
       "nombre": "McDonalds Corp",
       "tipo": "Cedears",
-      "pct": 0.0012,
-      "vol": 0.2052,
-      "beta_sp": 0.05,
+      "pct": 0.0008,
+      "vol": 0.2039,
+      "beta_sp": 0.04,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0003
+      "contrib_riesgo": 0.0002
     },
     {
-      "ticker": "PAAS",
-      "nombre": "Pan American Silver Corp",
+      "ticker": "PSQ",
+      "nombre": "ETF PROSHARES SHORT QQQ",
       "tipo": "Cedears",
       "pct": 0.0008,
       "vol": 0.22,
@@ -592,8 +582,8 @@
       "contrib_riesgo": 0.0002
     },
     {
-      "ticker": "MU",
-      "nombre": "CEDEAR MICRON TECHNOLOGY",
+      "ticker": "PAAS",
+      "nombre": "Pan American Silver Corp",
       "tipo": "Cedears",
       "pct": 0.0006,
       "vol": 0.22,
@@ -602,10 +592,10 @@
       "contrib_riesgo": 0.0001
     },
     {
-      "ticker": "IBIT",
-      "nombre": "ISHARES BITCOIN TR (IBIT)",
+      "ticker": "MU",
+      "nombre": "CEDEAR MICRON TECHNOLOGY",
       "tipo": "Cedears",
-      "pct": 0.0006,
+      "pct": 0.0004,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
@@ -615,7 +605,17 @@
       "ticker": "AVGO",
       "nombre": "Broadcom Inc",
       "tipo": "Cedears",
-      "pct": 0.0005,
+      "pct": 0.0004,
+      "vol": 0.22,
+      "beta_sp": 0.5,
+      "beta_mrv": 0.3,
+      "contrib_riesgo": 0.0001
+    },
+    {
+      "ticker": "IBIT",
+      "nombre": "ISHARES BITCOIN TR (IBIT)",
+      "tipo": "Cedears",
+      "pct": 0.0004,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
@@ -625,7 +625,7 @@
       "ticker": "PAGS",
       "nombre": "Pagseguro Digital Ltd",
       "tipo": "Cedears",
-      "pct": 0.0004,
+      "pct": 0.0003,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
@@ -635,7 +635,7 @@
       "ticker": "URA",
       "nombre": "CEDEAR GLOBAL X URANIUM ETF",
       "tipo": "Cedears",
-      "pct": 0.0004,
+      "pct": 0.0003,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
@@ -645,7 +645,7 @@
       "ticker": "UBER",
       "nombre": "Uber Technologies Inc",
       "tipo": "Cedears",
-      "pct": 0.0004,
+      "pct": 0.0003,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
@@ -665,37 +665,37 @@
       "ticker": "DISN",
       "nombre": "CEDEAR THE WALT DISNEY COMPANY",
       "tipo": "Cedears",
-      "pct": 0.0003,
+      "pct": 0.0002,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0001
+      "contrib_riesgo": 0.0
     },
     {
       "ticker": "BMA",
       "nombre": "Banco Macro",
       "tipo": "Acciones",
-      "pct": 0.0003,
+      "pct": 0.0002,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0001
+      "contrib_riesgo": 0.0
     },
     {
       "ticker": "IRSA",
       "nombre": "IRSA ESCRIT. ORD. 1 V",
       "tipo": "Acciones",
-      "pct": 0.0003,
+      "pct": 0.0002,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0001
+      "contrib_riesgo": 0.0
     },
     {
       "ticker": "ILF",
       "nombre": "CEDEAR ISHARES LATIN AMERICA 40 ETF",
       "tipo": "Cedears",
-      "pct": 0.0002,
+      "pct": 0.0001,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
@@ -716,7 +716,7 @@
       "nombre": "Berkshire Hathaway Inc.",
       "tipo": "Cedears",
       "pct": 0.0001,
-      "vol": 0.1506,
+      "vol": 0.1505,
       "beta_sp": 0.08,
       "beta_mrv": 0.3,
       "contrib_riesgo": 0.0
@@ -745,7 +745,7 @@
       "ticker": "IBB",
       "nombre": "IShares NASDAQ BIOTECHNOLOGY ETF",
       "tipo": "Cedears",
-      "pct": 0.0001,
+      "pct": 0.0,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
@@ -755,7 +755,7 @@
       "ticker": "CVS",
       "nombre": "CVS Health Corp",
       "tipo": "Cedears",
-      "pct": 0.0001,
+      "pct": 0.0,
       "vol": 0.22,
       "beta_sp": 0.5,
       "beta_mrv": 0.3,
@@ -766,7 +766,7 @@
       "nombre": "CEDEAR APPLE INC",
       "tipo": "Cedears",
       "pct": 0.0,
-      "vol": 0.2484,
+      "vol": 0.2483,
       "beta_sp": 0.59,
       "beta_mrv": 0.3,
       "contrib_riesgo": 0.0
@@ -776,7 +776,7 @@
       "nombre": "American Airlines Group Inc.",
       "tipo": "Cedears",
       "pct": 0.0,
-      "vol": 0.4758,
+      "vol": 0.4757,
       "beta_sp": 1.8,
       "beta_mrv": 0.3,
       "contrib_riesgo": 0.0
@@ -786,8 +786,8 @@
       "nombre": "Applied Materials Inc",
       "tipo": "Cedears",
       "pct": 0.0,
-      "vol": 0.6618,
-      "beta_sp": 2.89,
+      "vol": 0.6625,
+      "beta_sp": 2.88,
       "beta_mrv": 0.3,
       "contrib_riesgo": 0.0
     },
@@ -856,8 +856,8 @@
       "nombre": "CEDEAR AMAZON INC",
       "tipo": "Cedears",
       "pct": 0.0,
-      "vol": 0.3439,
-      "beta_sp": 1.25,
+      "vol": 0.346,
+      "beta_sp": 1.27,
       "beta_mrv": 0.3,
       "contrib_riesgo": 0.0
     },
@@ -886,8 +886,8 @@
       "nombre": "Abbvie Inc",
       "tipo": "Cedears",
       "pct": 0.0,
-      "vol": 0.252,
-      "beta_sp": 0.01,
+      "vol": 0.251,
+      "beta_sp": -0.0,
       "beta_mrv": 0.3,
       "contrib_riesgo": 0.0
     },
@@ -902,22 +902,22 @@
       "contrib_riesgo": 0.0
     },
     {
-      "ticker": "ANET",
-      "nombre": "ARISTA NETWORKS INC",
-      "tipo": "Cedears",
-      "pct": 0.0,
-      "vol": 0.5865,
-      "beta_sp": 2.32,
-      "beta_mrv": 0.3,
-      "contrib_riesgo": 0.0
-    },
-    {
       "ticker": "BNY",
       "nombre": "BANK OF NEW YORK MELLON",
       "tipo": "Cedears",
       "pct": 0.0,
       "vol": 0.22,
       "beta_sp": 0.5,
+      "beta_mrv": 0.3,
+      "contrib_riesgo": 0.0
+    },
+    {
+      "ticker": "ANET",
+      "nombre": "ARISTA NETWORKS INC",
+      "tipo": "Cedears",
+      "pct": 0.0,
+      "vol": 0.59,
+      "beta_sp": 2.34,
       "beta_mrv": 0.3,
       "contrib_riesgo": 0.0
     },
@@ -936,8 +936,8 @@
       "nombre": "Aluar",
       "tipo": "Acciones",
       "pct": 0.0,
-      "vol": 0.3802,
-      "beta_sp": 0.25,
+      "vol": 0.3803,
+      "beta_sp": 0.26,
       "beta_mrv": 0.3,
       "contrib_riesgo": 0.0
     },
@@ -1064,18 +1064,18 @@
   ],
   "benchmarks": {
     "sp500": {
-      "vol": 0.1591,
-      "var95_p": -0.0843,
-      "var99_p": -0.1927,
-      "cvar95_p": -0.1507,
-      "var95_h": 0.1018,
+      "vol": 0.1594,
+      "var95_p": -0.0796,
+      "var99_p": -0.1882,
+      "cvar95_p": -0.1461,
+      "var95_h": 0.0973,
       "var99_h": 0.0476,
-      "cvar95_h": 0.0632,
+      "cvar95_h": 0.0628,
       "worst": -0.0302,
       "best": 0.3999,
-      "p25": 0.1432,
-      "p75": 0.2245,
-      "sharpe": 0.86,
+      "p25": 0.143,
+      "p75": 0.2243,
+      "sharpe": 0.89,
       "n_windows": 501
     },
     "merval": null
