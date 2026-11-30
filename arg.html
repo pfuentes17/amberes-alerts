@@ -1306,45 +1306,45 @@ var D_FUT_BCRA = {l:['Ene 21','Feb 21','Mar 21','Abr 21','May 21','Jun 21','Jul 
 // ── Datos del Balance Cambiario (actualización mensual desde PDF) ──
 // Fuente: Evolución del Mercado de Cambios y Balance Cambiario | BCRA
 var D_BAL_CAM = {
-  fecha: 'Septiembre 2026',
+  fecha: 'Octubre 2026',
   // Personas humanas
-  compra_billetes_ph: 2471,   // MM USD compras netas billetes personas humanas
-  compra_divisas_ph: 426,     // MM USD giros divisas sin fines específicos
-  compra_bruta_ph: 3410,      // MM USD compras netas totales
-  venta_bruta_ph: 425,        // MM USD ventas brutas de billetes PH (unos 758 mil vendedores; 1,6M compradores con compras brutas por USD 2.896M)
-  fae_ph: 800,                 // MM USD formación activos externos (incremento posición activos externos)
-  dep_bancos_ph: 800,          // MM USD depositados en bancos locales
-  tarjetas_ph: 800,           // MM USD usados para gastos con tarjeta
+  compra_billetes_ph: 2548,   // MM USD compras netas billetes personas humanas
+  compra_divisas_ph: 784,     // MM USD giros divisas sin fines específicos
+  compra_bruta_ph: 3505,      // MM USD compras netas totales
+  venta_bruta_ph: 472,        // MM USD ventas brutas de billetes PH (unos 812 mil vendedores; 1,7M compradores con compras brutas por USD 3.020M)
+  personas_ph: '1,7M',        // compradores de billetes en el mes
+  fae_ph: 1100,               // MM USD formación activos externos (incremento posición activos externos)
+  dep_bancos_ph: 500,         // MM USD depositados en bancos locales
+  tarjetas_ph: 1100,          // MM USD usados para gastos con tarjeta
   // Personas Jurídicas
-  venta_billetes_pj: 237,     // MM USD ventas netas de billetes personas jurídicas (resumen ejecutivo sep-26)
-  venta_divisas_pj: 122,      // MM USD ingresos netos por transferencias de divisas sin fines específicos (PJ)
+  venta_billetes_pj: 158,     // MM USD ventas netas de billetes personas jurídicas (resumen ejecutivo oct-26)
+  venta_divisas_pj: 103,      // MM USD ingresos netos por transferencias de divisas sin fines específicos (PJ)
   // Dividendos
-  dividendos_total: 205,      // MM USD neto utilidades/dividendos (|Ing.Primario -721,95 - Intereses -516,70| = 205,25, anexo oficial BCRA; egresos brutos por utilidades y dividendos USD 200M según el texto)
-  dividendos_oleag: null,
-  dividendos_energia: 40,     // MM USD Energía
+  dividendos_total: 214,      // MM USD neto utilidades/dividendos y otras rentas (|Ing.Primario -609,29 - Intereses -395,40| = 213,89, anexo oficial BCRA); egresos brutos por utilidades y dividendos USD 211M según el texto
+  dividendos_oleag: 82,       // MM USD Oleaginosos y Cerealeros
+  dividendos_energia: null,   // no mencionado en oct-26 (destacados: Oleaginosos y Cerealeros 82, Construcción 41)
   dividendos_metales: null,
-  dividendos_alimentos: null, // no mencionado entre los principales en sep-26 (Química 63, Energía 40, Industria Automotriz 24)
+  dividendos_alimentos: null,
   dividendos_entfin: null,
-  dividendos_quimica: 63,     // MM USD Industria Química, Caucho y Plástico
-  dividendos_transporte: null, // no mencionado en sep-26
+  dividendos_quimica: null,
+  dividendos_construccion: 41, // MM USD Construcción
+  dividendos_transporte: null,
   // Cuenta Corriente Cambiaria
-  cc_cam_saldo: 1521,           // MM USD superávit cuenta corriente cambiaria
-  cc_bienes: 3317,             // MM USD ingresos netos bienes
-  cc_servicios: -1061,          // MM USD egresos netos servicios
-  cc_ingr_primario: -722,     // MM USD (intereses 1175 + utilidades/dividendos 469 + otras rentas)
-  cc_ingr_secundario: -14,      // MM USD
+  cc_cam_saldo: 2200,         // MM USD superávit cuenta corriente cambiaria
+  cc_bienes: 3704,            // MM USD ingresos netos bienes
+  cc_servicios: -884,         // MM USD egresos netos servicios
+  cc_ingr_primario: -609,     // MM USD (intereses 395 + utilidades, dividendos y otras rentas 214)
+  cc_ingr_secundario: -11,    // MM USD
   // Reservas
-  reservas_fin_mes: 46092,    // MM USD fin de septiembre
-  compras_bcra_mes: 474,      // MM USD compras BCRA en el mes
+  reservas_fin_mes: 48565,    // MM USD fin de octubre
+  compras_bcra_mes: 1396,     // MM USD compras BCRA en el mes
   // Histórico compras personas humanas (billetes, MM USD)
-  hist_labels: ['Ene 26','Feb 26','Mar 26','Abr 26','May 26','Jun 26','Jul 26','Ago 26','Sep 26'],
-  hist_ph_billetes: [1420, 1954, 2100, 2292, 1804, 2015, 2916, 2463, 2471],
+  hist_labels: ['Ene 26','Feb 26','Mar 26','Abr 26','May 26','Jun 26','Jul 26','Ago 26','Sep 26','Oct 26'],
+  hist_ph_billetes: [1420, 1954, 2100, 2292, 1804, 2015, 2916, 2463, 2471, 2548],
   // Fuente: Inf. Mercado Cambios BCRA
-  // Ene 26: 1420, Feb 26: 1954, Mar 26: 2100, Abr 26: 2292, May 26: 1804, Jun 26: 2015, Jul 26: 2916, Ago 26: 2463
-  hist_dividendos:  [195,  260,  310,  365,  484,  1023, 463, 475, 205],
-  hist_cc_cam:      [1706, 1139, 2523, 1333, 1877, 857, 413, 806, 1521]
-  // Fuente: Inf. Mercado de Cambios BCRA
-  // Ene 26: +1706, Feb 26: +1139, Mar 26: +2523, Abr 26: +1333, May 26: +1877, Jun 26: +857, Jul 26: +413, Ago 26: +806
+  hist_dividendos:  [195,  260,  310,  365,  484,  1023, 463, 475, 205, 214],
+  hist_cc_cam:      [1706, 1139, 2523, 1333, 1877, 857, 413, 806, 1521, 2200]
+  // Fuente: Inf. Mercado de Cambios BCRA (cuenta corriente cambiaria, anexo estadístico)
 };
 
 // Cache local para esta sesión (evita re-fetch al cambiar de tab)
@@ -1908,7 +1908,7 @@ async function buildBCRA(){
       shdr('Balance Cambiario \u00b7 Mercado de Cambios','BCRA \u2014 PDF mensual \u00b7 \u00daltimo dato: '+D_BAL_CAM.fecha,'$'+D_BAL_CAM.cc_cam_saldo+'M','CC Cambiaria '+D_BAL_CAM.fecha,'g')+
       src('BCRA \u00b7 Evoluci\u00f3n del Mercado de Cambios y Balance Cambiario \u00b7 '+D_BAL_CAM.fecha)+
       '<div class="sr4">'+
-        '<div class="sc"><div class="sl">Compra billetes PH</div><div class="sv r">$'+D_BAL_CAM.compra_billetes_ph+'M</div><div class="sn">'+D_BAL_CAM.fecha+' \u00b7 1,6M personas</div></div>'+
+        '<div class="sc"><div class="sl">Compra billetes PH</div><div class="sv r">$'+D_BAL_CAM.compra_billetes_ph+'M</div><div class="sn">'+D_BAL_CAM.fecha+' \u00b7 '+(D_BAL_CAM.personas_ph||'')+' personas</div></div>'+
         '<div class="sc"><div class="sl">FAE (atesoramiento)</div><div class="sv r">$'+D_BAL_CAM.fae_ph+'M</div><div class="sn">De billetes sin fines espec.</div></div>'+
         '<div class="sc"><div class="sl">Dividendos remitidos</div><div class="sv r">$'+D_BAL_CAM.dividendos_total+'M</div><div class="sn">Oleag. '+(D_BAL_CAM.dividendos_oleag!=null?'$'+D_BAL_CAM.dividendos_oleag+'M':'—')+'</div></div>'+
         '<div class="sc"><div class="sl">CC Cambiaria saldo</div><div class="sv g">$'+D_BAL_CAM.cc_cam_saldo+'M</div><div class="sn">Super\u00e1vit '+D_BAL_CAM.fecha+'</div></div>'+
