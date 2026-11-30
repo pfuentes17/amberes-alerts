@@ -4,80 +4,48 @@
  "prev": "2026-11-26",
  "n_inst": 171,
  "fx": {
-  "USD": 1657.8,
-  "USDC": 1750.8
+  "USD": 1.0,
+  "USDC": 1.0
  },
  "cambios": {
   "sube": [
-   {
-    "t": "M10Y7",
-    "n": "ARS LETRA TESORO NACIONAL A TASA TAMAR VTO. 10/05/2027",
-    "tipo": "Bonos y ONs",
-    "prev": 0.0,
-    "pct": 23.67,
-    "d": 23.67,
-    "mot": "entró",
-    "dq": null
-   }
-  ],
-  "baja": [
-   {
-    "t": "Parakeet LatamB",
-    "n": "PARAKEET Parakeet LatamB",
-    "tipo": "Fondos (FCI)",
-    "prev": 8.39,
-    "pct": 6.38,
-    "d": -2.02,
-    "mot": "precio",
-    "dq": 0.0
-   },
-   {
-    "t": "Retorno Total 4",
-    "n": "SCHRODERS Retorno Total 4",
-    "tipo": "Fondos (FCI)",
-    "prev": 6.83,
-    "pct": 5.18,
-    "d": -1.65,
-    "mot": "precio",
-    "dq": 0.0
-   },
    {
     "t": "TZX28",
     "n": "BONO REP ARG AJ CER V30/06/28",
     "tipo": "Bonos y ONs",
     "prev": 6.87,
-    "pct": 5.29,
-    "d": -1.58,
+    "pct": 10.3,
+    "d": 3.43,
     "mot": "precio",
     "dq": -0.0
-   },
-   {
-    "t": "Balanceado A",
-    "n": "MEGA QM Balanceado A",
-    "tipo": "Fondos (FCI)",
-    "prev": 6.59,
-    "pct": 5.04,
-    "d": -1.55,
-    "mot": "precio",
-    "dq": 0.0
-   },
-   {
-    "t": "Ret Total 4 B",
-    "n": "SCHRODERS Ret Total 4 B",
-    "tipo": "Fondos (FCI)",
-    "prev": 6.3,
-    "pct": 4.78,
-    "d": -1.52,
-    "mot": "precio",
-    "dq": 0.0
    },
    {
     "t": "EWZ",
     "n": "CEDEAR ISHARES MSCI BRAZIL CAP",
     "tipo": "CEDEARs",
     "prev": 6.32,
-    "pct": 4.99,
-    "d": -1.33,
+    "pct": 9.71,
+    "d": 3.39,
+    "mot": "precio",
+    "dq": 0.0
+   },
+   {
+    "t": "Balanceado A",
+    "n": "MEGA QM Balanceado A",
+    "tipo": "Fondos (FCI)",
+    "prev": 6.59,
+    "pct": 9.82,
+    "d": 3.23,
+    "mot": "precio",
+    "dq": 0.0
+   },
+   {
+    "t": "SLV",
+    "n": "ETF ISHARES SILVER TRUST",
+    "tipo": "CEDEARs",
+    "prev": 4.63,
+    "pct": 7.02,
+    "d": 2.39,
     "mot": "precio",
     "dq": 0.0
    },
@@ -86,8 +54,70 @@
     "n": "ETF SPDR GOLD TRUST",
     "tipo": "CEDEARs",
     "prev": 4.79,
-    "pct": 3.6,
-    "d": -1.18,
+    "pct": 7.02,
+    "d": 2.23,
+    "mot": "precio",
+    "dq": 0.0
+   },
+   {
+    "t": "USD",
+    "n": "US_DOLLARS",
+    "tipo": "Efectivo",
+    "prev": 3.33,
+    "pct": 5.4,
+    "d": 2.07,
+    "mot": "compras netas",
+    "dq": 9.9
+   },
+   {
+    "t": "JPM",
+    "n": "CEDEAR JPMORGAN CHASE & CO",
+    "tipo": "CEDEARs",
+    "prev": 3.69,
+    "pct": 5.41,
+    "d": 1.72,
+    "mot": "precio",
+    "dq": 0.0
+   },
+   {
+    "t": "YPFD",
+    "n": "YPF S.A.",
+    "tipo": "Acciones",
+    "prev": 3.41,
+    "pct": 4.97,
+    "d": 1.56,
+    "mot": "precio",
+    "dq": 0.0
+   }
+  ],
+  "baja": [
+   {
+    "t": "Parakeet LatamB",
+    "n": "PARAKEET Parakeet LatamB",
+    "tipo": "Fondos (FCI)",
+    "prev": 8.39,
+    "pct": 0.01,
+    "d": -8.39,
+    "mot": "precio",
+    "dq": 0.0
+   },
+   {
+    "t": "Retorno Total 4",
+    "n": "SCHRODERS Retorno Total 4",
+    "tipo": "Fondos (FCI)",
+    "prev": 6.83,
+    "pct": 0.01,
+    "d": -6.82,
+    "mot": "precio",
+    "dq": 0.0
+   },
+   {
+    "t": "Ret Total 4 B",
+    "n": "SCHRODERS Ret Total 4 B",
+    "tipo": "Fondos (FCI)",
+    "prev": 6.3,
+    "pct": 0.01,
+    "d": -6.3,
     "mot": "precio",
     "dq": 0.0
    },
@@ -96,221 +126,234 @@
     "n": "PARAKEET Parakeet LatamA",
     "tipo": "Fondos (FCI)",
     "prev": 4.8,
-    "pct": 3.65,
-    "d": -1.15,
+    "pct": 0.0,
+    "d": -4.8,
     "mot": "precio",
     "dq": 0.1
+   },
+   {
+    "t": "Liquidez usd B",
+    "n": "MEGAINVER Liquidez usd B",
+    "tipo": "Fondos (FCI)",
+    "prev": 2.34,
+    "pct": 0.0,
+    "d": -2.34,
+    "mot": "precio",
+    "dq": 0.0
+   },
+   {
+    "t": "Liquidez usd A",
+    "n": "MEGAINVER Liquidez usd A",
+    "tipo": "Fondos (FCI)",
+    "prev": 1.91,
+    "pct": 0.0,
+    "d": -1.91,
+    "mot": "precio",
+    "dq": -0.7
+   },
+   {
+    "t": "Caución al 19/03",
+    "n": "Plazo 119 días",
+    "tipo": "Cauciones",
+    "prev": 0.92,
+    "pct": 0.0,
+    "d": -0.92,
+    "mot": "precio",
+    "dq": 0.0
+   },
+   {
+    "t": "Estra I A",
+    "n": "BALANZ Estra I A",
+    "tipo": "Fondos (FCI)",
+    "prev": 0.75,
+    "pct": 0.0,
+    "d": -0.75,
+    "mot": "precio",
+    "dq": -0.0
    }
   ],
-  "compras": 3,
+  "compras": 2,
   "ventas": 3
  },
  "por_tipo": [
   {
+   "k": "CEDEARs",
+   "pct": 41.82,
+   "prev": 28.31
+  },
+  {
    "k": "Bonos y ONs",
-   "pct": 38.48,
+   "pct": 28.87,
    "prev": 19.36
   },
   {
    "k": "Fondos (FCI)",
-   "pct": 29.82,
+   "pct": 11.25,
    "prev": 39.23
   },
   {
-   "k": "CEDEARs",
-   "pct": 21.53,
-   "prev": 28.31
-  },
-  {
    "k": "Acciones",
-   "pct": 5.29,
+   "pct": 10.14,
    "prev": 7.0
   },
   {
    "k": "Efectivo",
-   "pct": 4.05,
+   "pct": 7.88,
    "prev": 5.01
   },
   {
-   "k": "Cauciones",
-   "pct": 0.82,
-   "prev": 1.08
+   "k": "Otros",
+   "pct": 0.03,
+   "prev": 0.02
   },
   {
-   "k": "Otros",
-   "pct": 0.01,
-   "prev": 0.02
+   "k": "Cauciones",
+   "pct": 0.0,
+   "prev": 1.08
   }
  ],
  "por_moneda": [
   {
    "k": "Pesos",
-   "pct": 43.37,
+   "pct": 38.4,
    "prev": 25.8
   },
   {
    "k": "Dólares",
-   "pct": 56.13,
+   "pct": 60.64,
    "prev": 73.55
   },
   {
    "k": "Dólar linked",
-   "pct": 0.49,
+   "pct": 0.96,
    "prev": 0.65
   }
  ],
  "por_exp": [
   {
    "mon": "Pesos",
-   "k": "Bonos TAMAR",
-   "pct": 23.67,
-   "prev": 0.0
-  },
-  {
-   "mon": "Pesos",
    "k": "Bonos CER",
-   "pct": 5.76,
+   "pct": 11.21,
    "prev": 7.48
   },
   {
    "mon": "Pesos",
    "k": "Fondos en pesos (renta fija y mixtos)",
-   "pct": 5.23,
+   "pct": 10.18,
    "prev": 6.84
   },
   {
    "mon": "Pesos",
    "k": "Acciones argentinas",
-   "pct": 5.21,
+   "pct": 10.14,
    "prev": 6.89
   },
   {
    "mon": "Pesos",
    "k": "Tasa fija (Lecap / Boncap)",
-   "pct": 1.49,
+   "pct": 2.9,
    "prev": 1.95
   },
   {
    "mon": "Pesos",
    "k": "Pesos en efectivo",
-   "pct": 1.06,
+   "pct": 2.07,
    "prev": 1.4
   },
   {
    "mon": "Pesos",
    "k": "Fondos money market",
-   "pct": 0.54,
+   "pct": 1.04,
    "prev": 0.7
   },
   {
    "mon": "Pesos",
    "k": "ONs en pesos",
-   "pct": 0.29,
+   "pct": 0.57,
    "prev": 0.39
   },
   {
    "mon": "Pesos",
    "k": "Duales tasa fija / TAMAR",
-   "pct": 0.11,
+   "pct": 0.2,
    "prev": 0.14
   },
   {
    "mon": "Pesos",
+   "k": "Bonos TAMAR",
+   "pct": 0.05,
+   "prev": 0.0
+  },
+  {
+   "mon": "Pesos",
    "k": "Otros",
-   "pct": 0.01,
+   "pct": 0.03,
    "prev": 0.02
   },
   {
    "mon": "Dólares",
-   "k": "Fondos en dólares",
-   "pct": 24.05,
-   "prev": 31.69
-  },
-  {
-   "mon": "Dólares",
    "k": "CEDEARs y ETFs",
-   "pct": 21.53,
+   "pct": 41.82,
    "prev": 28.31
   },
   {
    "mon": "Dólares",
    "k": "ONs en dólares",
-   "pct": 5.85,
+   "pct": 11.39,
    "prev": 7.69
   },
   {
    "mon": "Dólares",
    "k": "Dólares en efectivo",
-   "pct": 2.99,
+   "pct": 5.81,
    "prev": 3.61
   },
   {
    "mon": "Dólares",
-   "k": "Cauciones",
-   "pct": 0.82,
-   "prev": 1.08
-  },
-  {
-   "mon": "Dólares",
    "k": "Soberanos, provinciales y BOPREAL",
-   "pct": 0.81,
+   "pct": 1.59,
    "prev": 1.07
   },
   {
    "mon": "Dólares",
+   "k": "Fondos en dólares",
+   "pct": 0.03,
+   "prev": 31.69
+  },
+  {
+   "mon": "Dólares",
    "k": "Acciones del exterior",
-   "pct": 0.08,
+   "pct": 0.0,
    "prev": 0.1
+  },
+  {
+   "mon": "Dólares",
+   "k": "Cauciones",
+   "pct": 0.0,
+   "prev": 1.08
   },
   {
    "mon": "Dólar linked",
    "k": "Letras y bonos dollar linked",
-   "pct": 0.32,
+   "pct": 0.63,
    "prev": 0.43
   },
   {
    "mon": "Dólar linked",
    "k": "Duales TAMAR / dollar linked",
-   "pct": 0.17,
+   "pct": 0.33,
    "prev": 0.22
   }
  ],
  "inst": [
-  {
-   "t": "M10Y7",
-   "n": "ARS LETRA TESORO NACIONAL A TASA TAMAR VTO. 10/05/2027",
-   "tipo": "Bonos y ONs",
-   "mon": "Pesos",
-   "exp": "Bonos TAMAR",
-   "pct": 23.671,
-   "prev": 0.0
-  },
-  {
-   "t": "Parakeet LatamB",
-   "n": "PARAKEET Parakeet LatamB",
-   "tipo": "Fondos (FCI)",
-   "mon": "Dólares",
-   "exp": "Fondos en dólares",
-   "pct": 6.376,
-   "prev": 8.393
-  },
   {
    "t": "TZX28",
    "n": "BONO REP ARG AJ CER V30/06/28",
    "tipo": "Bonos y ONs",
    "mon": "Pesos",
    "exp": "Bonos CER",
-   "pct": 5.292,
+   "pct": 10.303,
    "prev": 6.869
-  },
-  {
-   "t": "Retorno Total 4",
-   "n": "SCHRODERS Retorno Total 4",
-   "tipo": "Fondos (FCI)",
-   "mon": "Dólares",
-   "exp": "Fondos en dólares",
-   "pct": 5.181,
-   "prev": 6.828
   },
   {
    "t": "Balanceado A",
@@ -318,7 +361,7 @@
    "tipo": "Fondos (FCI)",
    "mon": "Pesos",
    "exp": "Fondos en pesos (renta fija y mixtos)",
-   "pct": 5.045,
+   "pct": 9.822,
    "prev": 6.593
   },
   {
@@ -327,26 +370,8 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 4.987,
+   "pct": 9.71,
    "prev": 6.319
-  },
-  {
-   "t": "Ret Total 4 B",
-   "n": "SCHRODERS Ret Total 4 B",
-   "tipo": "Fondos (FCI)",
-   "mon": "Dólares",
-   "exp": "Fondos en dólares",
-   "pct": 4.783,
-   "prev": 6.304
-  },
-  {
-   "t": "Parakeet LatamA",
-   "n": "PARAKEET Parakeet LatamA",
-   "tipo": "Fondos (FCI)",
-   "mon": "Dólares",
-   "exp": "Fondos en dólares",
-   "pct": 3.654,
-   "prev": 4.804
   },
   {
    "t": "SLV",
@@ -354,7 +379,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 3.604,
+   "pct": 7.017,
    "prev": 4.63
   },
   {
@@ -363,7 +388,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 3.604,
+   "pct": 7.017,
    "prev": 4.788
   },
   {
@@ -372,7 +397,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 2.779,
+   "pct": 5.41,
    "prev": 3.687
   },
   {
@@ -381,7 +406,7 @@
    "tipo": "Efectivo",
    "mon": "Dólares",
    "exp": "Dólares en efectivo",
-   "pct": 2.773,
+   "pct": 5.399,
    "prev": 3.326
   },
   {
@@ -390,17 +415,8 @@
    "tipo": "Acciones",
    "mon": "Pesos",
    "exp": "Acciones argentinas",
-   "pct": 2.552,
+   "pct": 4.969,
    "prev": 3.414
-  },
-  {
-   "t": "Liquidez usd B",
-   "n": "MEGAINVER Liquidez usd B",
-   "tipo": "Fondos (FCI)",
-   "mon": "Dólares",
-   "exp": "Fondos en dólares",
-   "pct": 1.779,
-   "prev": 2.344
   },
   {
    "t": "NVDA",
@@ -408,7 +424,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 1.722,
+   "pct": 3.353,
    "prev": 2.339
   },
   {
@@ -417,17 +433,8 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 1.477,
+   "pct": 2.875,
    "prev": 1.878
-  },
-  {
-   "t": "Liquidez usd A",
-   "n": "MEGAINVER Liquidez usd A",
-   "tipo": "Fondos (FCI)",
-   "mon": "Dólares",
-   "exp": "Fondos en dólares",
-   "pct": 1.44,
-   "prev": 1.912
   },
   {
    "t": "MGCVO",
@@ -435,7 +442,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 1.152,
+   "pct": 2.242,
    "prev": 1.505
   },
   {
@@ -444,7 +451,7 @@
    "tipo": "Efectivo",
    "mon": "Pesos",
    "exp": "Pesos en efectivo",
-   "pct": 1.063,
+   "pct": 2.07,
    "prev": 1.4
   },
   {
@@ -453,7 +460,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.775,
+   "pct": 1.508,
    "prev": 1.017
   },
   {
@@ -462,7 +469,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.741,
+   "pct": 1.444,
    "prev": 0.981
   },
   {
@@ -471,17 +478,8 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.731,
+   "pct": 1.423,
    "prev": 0.987
-  },
-  {
-   "t": "Caución al 19/03",
-   "n": "Plazo 119 días",
-   "tipo": "Cauciones",
-   "mon": "Dólares",
-   "exp": "Cauciones",
-   "pct": 0.699,
-   "prev": 0.921
   },
   {
    "t": "TGSU2",
@@ -489,17 +487,8 @@
    "tipo": "Acciones",
    "mon": "Pesos",
    "exp": "Acciones argentinas",
-   "pct": 0.622,
+   "pct": 1.211,
    "prev": 0.81
-  },
-  {
-   "t": "Estra I A",
-   "n": "BALANZ Estra I A",
-   "tipo": "Fondos (FCI)",
-   "mon": "Dólares",
-   "exp": "Fondos en dólares",
-   "pct": 0.57,
-   "prev": 0.75
   },
   {
    "t": "CS51O",
@@ -507,7 +496,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.544,
+   "pct": 1.06,
    "prev": 0.713
   },
   {
@@ -516,7 +505,7 @@
    "tipo": "Acciones",
    "mon": "Pesos",
    "exp": "Acciones argentinas",
-   "pct": 0.54,
+   "pct": 1.052,
    "prev": 0.723
   },
   {
@@ -525,7 +514,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.522,
+   "pct": 1.017,
    "prev": 0.668
   },
   {
@@ -534,7 +523,7 @@
    "tipo": "Acciones",
    "mon": "Pesos",
    "exp": "Acciones argentinas",
-   "pct": 0.479,
+   "pct": 0.932,
    "prev": 0.616
   },
   {
@@ -543,7 +532,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Pesos",
    "exp": "Tasa fija (Lecap / Boncap)",
-   "pct": 0.473,
+   "pct": 0.921,
    "prev": 0.618
   },
   {
@@ -552,7 +541,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Pesos",
    "exp": "Tasa fija (Lecap / Boncap)",
-   "pct": 0.467,
+   "pct": 0.91,
    "prev": 0.61
   },
   {
@@ -561,7 +550,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Pesos",
    "exp": "Tasa fija (Lecap / Boncap)",
-   "pct": 0.466,
+   "pct": 0.908,
    "prev": 0.608
   },
   {
@@ -570,7 +559,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.457,
+   "pct": 0.89,
    "prev": 0.595
   },
   {
@@ -579,7 +568,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.414,
+   "pct": 0.806,
    "prev": 0.542
   },
   {
@@ -588,7 +577,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.391,
+   "pct": 0.761,
    "prev": 0.501
   },
   {
@@ -597,7 +586,7 @@
    "tipo": "Acciones",
    "mon": "Pesos",
    "exp": "Acciones argentinas",
-   "pct": 0.349,
+   "pct": 0.68,
    "prev": 0.45
   },
   {
@@ -606,7 +595,7 @@
    "tipo": "Acciones",
    "mon": "Pesos",
    "exp": "Acciones argentinas",
-   "pct": 0.339,
+   "pct": 0.659,
    "prev": 0.455
   },
   {
@@ -615,7 +604,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "Soberanos, provinciales y BOPREAL",
-   "pct": 0.337,
+   "pct": 0.657,
    "prev": 0.446
   },
   {
@@ -624,7 +613,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "Soberanos, provinciales y BOPREAL",
-   "pct": 0.333,
+   "pct": 0.649,
    "prev": 0.439
   },
   {
@@ -633,7 +622,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.321,
+   "pct": 0.624,
    "prev": 0.412
   },
   {
@@ -642,7 +631,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Pesos",
    "exp": "ONs en pesos",
-   "pct": 0.295,
+   "pct": 0.574,
    "prev": 0.389
   },
   {
@@ -651,7 +640,7 @@
    "tipo": "Acciones",
    "mon": "Pesos",
    "exp": "Acciones argentinas",
-   "pct": 0.292,
+   "pct": 0.568,
    "prev": 0.379
   },
   {
@@ -660,7 +649,7 @@
    "tipo": "Fondos (FCI)",
    "mon": "Pesos",
    "exp": "Fondos money market",
-   "pct": 0.277,
+   "pct": 0.54,
    "prev": 0.364
   },
   {
@@ -669,7 +658,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólar linked",
    "exp": "Letras y bonos dollar linked",
-   "pct": 0.275,
+   "pct": 0.536,
    "prev": 0.361
   },
   {
@@ -678,7 +667,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.232,
+   "pct": 0.452,
    "prev": 0.309
   },
   {
@@ -687,7 +676,7 @@
    "tipo": "Fondos (FCI)",
    "mon": "Pesos",
    "exp": "Fondos money market",
-   "pct": 0.217,
+   "pct": 0.423,
    "prev": 0.285
   },
   {
@@ -696,7 +685,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Pesos",
    "exp": "Bonos CER",
-   "pct": 0.213,
+   "pct": 0.414,
    "prev": 0.276
   },
   {
@@ -705,7 +694,7 @@
    "tipo": "Efectivo",
    "mon": "Dólares",
    "exp": "Dólares en efectivo",
-   "pct": 0.212,
+   "pct": 0.414,
    "prev": 0.28
   },
   {
@@ -714,7 +703,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.197,
+   "pct": 0.383,
    "prev": 0.263
   },
   {
@@ -723,7 +712,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.188,
+   "pct": 0.366,
    "prev": 0.533
   },
   {
@@ -732,7 +721,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.176,
+   "pct": 0.343,
    "prev": 0.231
   },
   {
@@ -741,7 +730,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Pesos",
    "exp": "Bonos CER",
-   "pct": 0.172,
+   "pct": 0.334,
    "prev": 0.225
   },
   {
@@ -750,7 +739,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólar linked",
    "exp": "Duales TAMAR / dollar linked",
-   "pct": 0.17,
+   "pct": 0.331,
    "prev": 0.221
   },
   {
@@ -759,7 +748,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.162,
+   "pct": 0.315,
    "prev": 0.22
   },
   {
@@ -768,7 +757,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.157,
+   "pct": 0.305,
    "prev": 0.207
   },
   {
@@ -777,7 +766,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.155,
+   "pct": 0.302,
    "prev": 0.203
   },
   {
@@ -786,7 +775,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.154,
+   "pct": 0.3,
    "prev": 0.207
   },
   {
@@ -795,7 +784,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.14,
+   "pct": 0.273,
    "prev": 0.185
   },
   {
@@ -804,7 +793,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.133,
+   "pct": 0.259,
    "prev": 0.167
   },
   {
@@ -813,7 +802,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.131,
+   "pct": 0.256,
    "prev": 0.173
   },
   {
@@ -822,26 +811,8 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.128,
+   "pct": 0.25,
    "prev": 0.17
-  },
-  {
-   "t": "Caución al 20/01",
-   "n": "Plazo 120 días",
-   "tipo": "Cauciones",
-   "mon": "Dólares",
-   "exp": "Cauciones",
-   "pct": 0.123,
-   "prev": 0.162
-  },
-  {
-   "t": "schr ret tot a",
-   "n": "SCHRODERS schr ret tot a",
-   "tipo": "Fondos (FCI)",
-   "mon": "Dólares",
-   "exp": "Fondos en dólares",
-   "pct": 0.114,
-   "prev": 0.15
   },
   {
    "t": "TTD26",
@@ -849,7 +820,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Pesos",
    "exp": "Duales tasa fija / TAMAR",
-   "pct": 0.105,
+   "pct": 0.205,
    "prev": 0.138
   },
   {
@@ -858,7 +829,7 @@
    "tipo": "Fondos (FCI)",
    "mon": "Pesos",
    "exp": "Fondos en pesos (renta fija y mixtos)",
-   "pct": 0.093,
+   "pct": 0.182,
    "prev": 0.128
   },
   {
@@ -867,7 +838,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.092,
+   "pct": 0.179,
    "prev": 0.12
   },
   {
@@ -876,7 +847,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.089,
+   "pct": 0.173,
    "prev": 0.111
   },
   {
@@ -885,17 +856,8 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "Soberanos, provinciales y BOPREAL",
-   "pct": 0.084,
+   "pct": 0.163,
    "prev": 0.109
-  },
-  {
-   "t": "Global I",
-   "n": "STONEX Global I",
-   "tipo": "Fondos (FCI)",
-   "mon": "Dólares",
-   "exp": "Fondos en dólares",
-   "pct": 0.077,
-   "prev": 0.102
   },
   {
    "t": "VSCTO",
@@ -903,7 +865,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.077,
+   "pct": 0.149,
    "prev": 0.099
   },
   {
@@ -912,7 +874,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.074,
+   "pct": 0.143,
    "prev": 0.098
   },
   {
@@ -921,7 +883,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.073,
+   "pct": 0.143,
    "prev": 0.097
   },
   {
@@ -930,7 +892,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.072,
+   "pct": 0.141,
    "prev": 0.093
   },
   {
@@ -939,7 +901,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Pesos",
    "exp": "Tasa fija (Lecap / Boncap)",
-   "pct": 0.068,
+   "pct": 0.133,
    "prev": 0.09
   },
   {
@@ -948,7 +910,7 @@
    "tipo": "Fondos (FCI)",
    "mon": "Pesos",
    "exp": "Fondos en pesos (renta fija y mixtos)",
-   "pct": 0.068,
+   "pct": 0.132,
    "prev": 0.089
   },
   {
@@ -957,7 +919,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.066,
+   "pct": 0.129,
    "prev": 0.086
   },
   {
@@ -966,7 +928,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.063,
+   "pct": 0.123,
    "prev": 0.084
   },
   {
@@ -975,17 +937,8 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.061,
+   "pct": 0.119,
    "prev": 0.085
-  },
-  {
-   "t": "TTWO_E",
-   "n": "Take-Two Interactive Software Inc.",
-   "tipo": "Acciones",
-   "mon": "Dólares",
-   "exp": "Acciones del exterior",
-   "pct": 0.061,
-   "prev": 0.079
   },
   {
    "t": "VSCXO",
@@ -993,17 +946,8 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.059,
+   "pct": 0.115,
    "prev": 0.077
-  },
-  {
-   "t": "Income.",
-   "n": "GALILEO Income.",
-   "tipo": "Fondos (FCI)",
-   "mon": "Dólares",
-   "exp": "Fondos en dólares",
-   "pct": 0.056,
-   "prev": 0.074
   },
   {
    "t": "YM38O",
@@ -1011,7 +955,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.05,
+   "pct": 0.097,
    "prev": 0.066
   },
   {
@@ -1020,7 +964,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólar linked",
    "exp": "Letras y bonos dollar linked",
-   "pct": 0.049,
+   "pct": 0.096,
    "prev": 0.065
   },
   {
@@ -1029,7 +973,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Pesos",
    "exp": "Bonos CER",
-   "pct": 0.049,
+   "pct": 0.096,
    "prev": 0.065
   },
   {
@@ -1038,7 +982,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.046,
+   "pct": 0.089,
    "prev": 0.06
   },
   {
@@ -1047,7 +991,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.043,
+   "pct": 0.084,
    "prev": 0.053
   },
   {
@@ -1056,17 +1000,8 @@
    "tipo": "Fondos (FCI)",
    "mon": "Pesos",
    "exp": "Fondos money market",
-   "pct": 0.037,
+   "pct": 0.072,
    "prev": 0.049
-  },
-  {
-   "t": "URA_E",
-   "n": "Global X Uranium ETF",
-   "tipo": "CEDEARs",
-   "mon": "Dólares",
-   "exp": "CEDEARs y ETFs",
-   "pct": 0.032,
-   "prev": 0.04
   },
   {
    "t": "MU",
@@ -1074,7 +1009,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.03,
+   "pct": 0.059,
    "prev": 0.038
   },
   {
@@ -1083,7 +1018,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.027,
+   "pct": 0.052,
    "prev": 0.035
   },
   {
@@ -1092,7 +1027,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.027,
+   "pct": 0.052,
    "prev": 0.037
   },
   {
@@ -1101,8 +1036,17 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.027,
+   "pct": 0.052,
    "prev": 0.035
+  },
+  {
+   "t": "M10Y7",
+   "n": "ARS LETRA TESORO NACIONAL A TASA TAMAR VTO. 10/05/2027",
+   "tipo": "Bonos y ONs",
+   "mon": "Pesos",
+   "exp": "Bonos TAMAR",
+   "pct": 0.046,
+   "prev": 0.0
   },
   {
    "t": "PAGS",
@@ -1110,7 +1054,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.023,
+   "pct": 0.044,
    "prev": 0.029
   },
   {
@@ -1119,17 +1063,8 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.022,
+   "pct": 0.044,
    "prev": 0.028
-  },
-  {
-   "t": "Multi Strategy",
-   "n": "GALILEO Multi Strategy",
-   "tipo": "Fondos (FCI)",
-   "mon": "Dólares",
-   "exp": "Fondos en dólares",
-   "pct": 0.022,
-   "prev": 0.029
   },
   {
    "t": "AO29",
@@ -1137,17 +1072,8 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "Soberanos, provinciales y BOPREAL",
-   "pct": 0.022,
+   "pct": 0.042,
    "prev": 0.029
-  },
-  {
-   "t": "EWZ_E",
-   "n": "Ishares Msci Brazil ETF",
-   "tipo": "CEDEARs",
-   "mon": "Dólares",
-   "exp": "CEDEARs y ETFs",
-   "pct": 0.021,
-   "prev": 0.025
   },
   {
    "t": "UBER",
@@ -1155,7 +1081,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.021,
+   "pct": 0.041,
    "prev": 0.028
   },
   {
@@ -1164,7 +1090,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.02,
+   "pct": 0.038,
    "prev": 0.023
   },
   {
@@ -1173,7 +1099,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "Soberanos, provinciales y BOPREAL",
-   "pct": 0.019,
+   "pct": 0.037,
    "prev": 0.024
   },
   {
@@ -1182,7 +1108,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.016,
+   "pct": 0.032,
    "prev": 0.021
   },
   {
@@ -1191,7 +1117,7 @@
    "tipo": "Acciones",
    "mon": "Pesos",
    "exp": "Acciones argentinas",
-   "pct": 0.015,
+   "pct": 0.03,
    "prev": 0.02
   },
   {
@@ -1200,7 +1126,7 @@
    "tipo": "Fondos (FCI)",
    "mon": "Pesos",
    "exp": "Fondos en pesos (renta fija y mixtos)",
-   "pct": 0.015,
+   "pct": 0.029,
    "prev": 0.019
   },
   {
@@ -1209,7 +1135,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Pesos",
    "exp": "Bonos CER",
-   "pct": 0.014,
+   "pct": 0.028,
    "prev": 0.019
   },
   {
@@ -1218,16 +1144,7 @@
    "tipo": "Acciones",
    "mon": "Pesos",
    "exp": "Acciones argentinas",
-   "pct": 0.014,
-   "prev": 0.017
-  },
-  {
-   "t": "TGS_E",
-   "n": "Transportadora de Gas del Sur SA",
-   "tipo": "Acciones",
-   "mon": "Dólares",
-   "exp": "Acciones del exterior",
-   "pct": 0.013,
+   "pct": 0.027,
    "prev": 0.017
   },
   {
@@ -1236,7 +1153,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.01,
+   "pct": 0.019,
    "prev": 0.012
   },
   {
@@ -1245,7 +1162,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.01,
+   "pct": 0.019,
    "prev": 0.012
   },
   {
@@ -1254,7 +1171,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Pesos",
    "exp": "Tasa fija (Lecap / Boncap)",
-   "pct": 0.009,
+   "pct": 0.018,
    "prev": 0.012
   },
   {
@@ -1263,7 +1180,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "Soberanos, provinciales y BOPREAL",
-   "pct": 0.009,
+   "pct": 0.018,
    "prev": 0.012
   },
   {
@@ -1272,7 +1189,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "Soberanos, provinciales y BOPREAL",
-   "pct": 0.008,
+   "pct": 0.016,
    "prev": 0.011
   },
   {
@@ -1281,7 +1198,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Pesos",
    "exp": "Tasa fija (Lecap / Boncap)",
-   "pct": 0.008,
+   "pct": 0.015,
    "prev": 0.01
   },
   {
@@ -1290,7 +1207,7 @@
    "tipo": "Otros",
    "mon": "Pesos",
    "exp": "Otros",
-   "pct": 0.008,
+   "pct": 0.015,
    "prev": 0.009
   },
   {
@@ -1299,7 +1216,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.007,
+   "pct": 0.014,
    "prev": 0.01
   },
   {
@@ -1308,7 +1225,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Pesos",
    "exp": "Bonos CER",
-   "pct": 0.007,
+   "pct": 0.014,
    "prev": 0.009
   },
   {
@@ -1317,7 +1234,7 @@
    "tipo": "Fondos (FCI)",
    "mon": "Pesos",
    "exp": "Fondos en pesos (renta fija y mixtos)",
-   "pct": 0.006,
+   "pct": 0.012,
    "prev": 0.008
   },
   {
@@ -1326,7 +1243,7 @@
    "tipo": "Otros",
    "mon": "Pesos",
    "exp": "Otros",
-   "pct": 0.006,
+   "pct": 0.012,
    "prev": 0.008
   },
   {
@@ -1335,7 +1252,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.006,
+   "pct": 0.012,
    "prev": 0.008
   },
   {
@@ -1344,17 +1261,8 @@
    "tipo": "Bonos y ONs",
    "mon": "Pesos",
    "exp": "Bonos CER",
-   "pct": 0.006,
+   "pct": 0.011,
    "prev": 0.008
-  },
-  {
-   "t": "LAC_E",
-   "n": "LITHIUM AMERS CORP CDA (LAC)",
-   "tipo": "Acciones",
-   "mon": "Dólares",
-   "exp": "Acciones del exterior",
-   "pct": 0.005,
-   "prev": 0.007
   },
   {
    "t": "BRKB",
@@ -1362,7 +1270,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.005,
+   "pct": 0.01,
    "prev": 0.007
   },
   {
@@ -1371,7 +1279,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.005,
+   "pct": 0.009,
    "prev": 0.007
   },
   {
@@ -1380,7 +1288,7 @@
    "tipo": "Acciones",
    "mon": "Pesos",
    "exp": "Acciones argentinas",
-   "pct": 0.005,
+   "pct": 0.009,
    "prev": 0.006
   },
   {
@@ -1389,8 +1297,17 @@
    "tipo": "Bonos y ONs",
    "mon": "Pesos",
    "exp": "Bonos CER",
-   "pct": 0.004,
+   "pct": 0.008,
    "prev": 0.006
+  },
+  {
+   "t": "Parakeet LatamB",
+   "n": "PARAKEET Parakeet LatamB",
+   "tipo": "Fondos (FCI)",
+   "mon": "Dólares",
+   "exp": "Fondos en dólares",
+   "pct": 0.007,
+   "prev": 8.393
   },
   {
    "t": "PECGO",
@@ -1398,7 +1315,7 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
-   "pct": 0.004,
+   "pct": 0.007,
    "prev": 0.0
   },
   {
@@ -1407,8 +1324,26 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.003,
+   "pct": 0.006,
    "prev": 0.0
+  },
+  {
+   "t": "Retorno Total 4",
+   "n": "SCHRODERS Retorno Total 4",
+   "tipo": "Fondos (FCI)",
+   "mon": "Dólares",
+   "exp": "Fondos en dólares",
+   "pct": 0.006,
+   "prev": 6.828
+  },
+  {
+   "t": "Ret Total 4 B",
+   "n": "SCHRODERS Ret Total 4 B",
+   "tipo": "Fondos (FCI)",
+   "mon": "Dólares",
+   "exp": "Fondos en dólares",
+   "pct": 0.006,
+   "prev": 6.304
   },
   {
    "t": "CVS",
@@ -1416,7 +1351,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.003,
+   "pct": 0.005,
    "prev": 0.0
   },
   {
@@ -1425,7 +1360,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.002,
+   "pct": 0.005,
    "prev": 0.0
   },
   {
@@ -1434,8 +1369,17 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "Soberanos, provinciales y BOPREAL",
-   "pct": 0.002,
+   "pct": 0.004,
    "prev": 0.0
+  },
+  {
+   "t": "Parakeet LatamA",
+   "n": "PARAKEET Parakeet LatamA",
+   "tipo": "Fondos (FCI)",
+   "mon": "Dólares",
+   "exp": "Fondos en dólares",
+   "pct": 0.004,
+   "prev": 4.804
   },
   {
    "t": "AAL",
@@ -1443,7 +1387,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.002,
+   "pct": 0.004,
    "prev": 0.0
   },
   {
@@ -1452,7 +1396,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.002,
+   "pct": 0.004,
    "prev": 0.0
   },
   {
@@ -1461,7 +1405,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.002,
+   "pct": 0.003,
    "prev": 0.0
   },
   {
@@ -1470,7 +1414,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.002,
+   "pct": 0.003,
    "prev": 0.0
   },
   {
@@ -1479,7 +1423,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.002,
+   "pct": 0.003,
    "prev": 0.0
   },
   {
@@ -1488,7 +1432,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.001,
+   "pct": 0.003,
    "prev": 0.0
   },
   {
@@ -1497,7 +1441,7 @@
    "tipo": "CEDEARs",
    "mon": "Dólares",
    "exp": "CEDEARs y ETFs",
-   "pct": 0.001,
+   "pct": 0.003,
    "prev": 0.0
   },
   {
@@ -1506,7 +1450,7 @@
    "tipo": "Acciones",
    "mon": "Pesos",
    "exp": "Acciones argentinas",
-   "pct": 0.001,
+   "pct": 0.003,
    "prev": 0.0
   },
   {
@@ -1515,7 +1459,7 @@
    "tipo": "Fondos (FCI)",
    "mon": "Pesos",
    "exp": "Fondos money market",
-   "pct": 0.001,
+   "pct": 0.002,
    "prev": 0.0
   },
   {
@@ -1524,6 +1468,159 @@
    "tipo": "Bonos y ONs",
    "mon": "Dólares",
    "exp": "ONs en dólares",
+   "pct": 0.002,
+   "prev": 0.0
+  },
+  {
+   "t": "Liquidez usd B",
+   "n": "MEGAINVER Liquidez usd B",
+   "tipo": "Fondos (FCI)",
+   "mon": "Dólares",
+   "exp": "Fondos en dólares",
+   "pct": 0.002,
+   "prev": 2.344
+  },
+  {
+   "t": "AMZN",
+   "n": "CEDEAR AMAZON INC",
+   "tipo": "CEDEARs",
+   "mon": "Dólares",
+   "exp": "CEDEARs y ETFs",
+   "pct": 0.002,
+   "prev": 0.0
+  },
+  {
+   "t": "Liquidez-B",
+   "n": "COMPASS Liquidez-B",
+   "tipo": "Fondos (FCI)",
+   "mon": "Pesos",
+   "exp": "Fondos money market",
+   "pct": 0.002,
+   "prev": 0.0
+  },
+  {
+   "t": "Liquidez usd A",
+   "n": "MEGAINVER Liquidez usd A",
+   "tipo": "Fondos (FCI)",
+   "mon": "Dólares",
+   "exp": "Fondos en dólares",
+   "pct": 0.002,
+   "prev": 1.912
+  },
+  {
+   "t": "YFCOO",
+   "n": "USD ON YPF Energía Eléctrica Vto.15/12/2028",
+   "tipo": "Bonos y ONs",
+   "mon": "Dólares",
+   "exp": "ONs en dólares",
+   "pct": 0.002,
+   "prev": 0.0
+  },
+  {
+   "t": "PBR",
+   "n": "Petroleo Brasileiro SA Petrobras",
+   "tipo": "CEDEARs",
+   "mon": "Dólares",
+   "exp": "CEDEARs y ETFs",
+   "pct": 0.002,
+   "prev": 0.0
+  },
+  {
+   "t": "Premium",
+   "n": "FIMA Premium",
+   "tipo": "Fondos (FCI)",
+   "mon": "Pesos",
+   "exp": "Fondos money market",
+   "pct": 0.002,
+   "prev": 0.0
+  },
+  {
+   "t": "Premium - B",
+   "n": "FIMA Premium - B",
+   "tipo": "Fondos (FCI)",
+   "mon": "Pesos",
+   "exp": "Fondos money market",
+   "pct": 0.002,
+   "prev": 0.0
+  },
+  {
+   "t": "UPST",
+   "n": "Upstart Holdings Inc",
+   "tipo": "CEDEARs",
+   "mon": "Dólares",
+   "exp": "CEDEARs y ETFs",
+   "pct": 0.001,
+   "prev": 0.0
+  },
+  {
+   "t": "ABBV",
+   "n": "Abbvie Inc",
+   "tipo": "CEDEARs",
+   "mon": "Dólares",
+   "exp": "CEDEARs y ETFs",
+   "pct": 0.001,
+   "prev": 0.0
+  },
+  {
+   "t": "YMCIO",
+   "n": "ON YPF S.A. Vto 30/06/2029",
+   "tipo": "Bonos y ONs",
+   "mon": "Dólares",
+   "exp": "ONs en dólares",
+   "pct": 0.001,
+   "prev": 0.0
+  },
+  {
+   "t": "TX31",
+   "n": "BONO TESORO AJ CER VTO. 30/11/2031",
+   "tipo": "Bonos y ONs",
+   "mon": "Pesos",
+   "exp": "Bonos CER",
+   "pct": 0.001,
+   "prev": 0.0
+  },
+  {
+   "t": "EWY",
+   "n": "CEDEAR ISHARES MSCI SOUTH KOREA ETF",
+   "tipo": "CEDEARs",
+   "mon": "Dólares",
+   "exp": "CEDEARs y ETFs",
+   "pct": 0.001,
+   "prev": 0.0
+  },
+  {
+   "t": "BNY",
+   "n": "BANK OF NEW YORK MELLON",
+   "tipo": "CEDEARs",
+   "mon": "Dólares",
+   "exp": "CEDEARs y ETFs",
+   "pct": 0.001,
+   "prev": 0.0
+  },
+  {
+   "t": "ANET",
+   "n": "ARISTA NETWORKS INC",
+   "tipo": "CEDEARs",
+   "mon": "Dólares",
+   "exp": "CEDEARs y ETFs",
+   "pct": 0.001,
+   "prev": 0.0
+  },
+  {
+   "t": "RSP",
+   "n": "CEDEAR INVESCO S&P 500 EQUAL WEIGHT ETF",
+   "tipo": "CEDEARs",
+   "mon": "Dólares",
+   "exp": "CEDEARs y ETFs",
+   "pct": 0.001,
+   "prev": 0.0
+  },
+  {
+   "t": "ALUA",
+   "n": "Aluar",
+   "tipo": "Acciones",
+   "mon": "Pesos",
+   "exp": "Acciones argentinas",
    "pct": 0.001,
    "prev": 0.0
   }
