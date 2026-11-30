@@ -187,6 +187,12 @@ footer{border-top:1px solid var(--br);padding:12px 44px;background:var(--nv2);di
 .cf-i p{font-size:12px;line-height:1.6;color:rgba(242,239,232,.78);margin:0 0 6px;}
 .cf-i b{color:var(--wh);font-weight:500;}
 .cf-n{font-size:10px;color:var(--dm);padding:10px 20px 14px;border-top:1px solid var(--br);}
+.cf.at-gd{margin:0 0 20px;}
+.gd-esc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px;}
+.gd-esc span{font-size:10px;letter-spacing:.6px;padding:3px 8px;border:1px solid currentColor;white-space:nowrap;}
+.gd-t{width:100%;border-collapse:collapse;font-size:11.5px;margin-top:4px;}
+.gd-t td{padding:5px 0;border-top:1px solid var(--ft);vertical-align:top;color:rgba(242,239,232,.78);line-height:1.5;}
+.gd-t td:first-child{width:118px;padding-right:10px;color:var(--wh);font-weight:500;}
 .cmp-t{width:100%;border-collapse:collapse;font-size:12.5px;}
 .cmp-t th{font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dm);font-weight:400;text-align:right;padding:8px 10px;border-bottom:1px solid var(--br);}
 .cmp-t th:first-child,.cmp-t td:first-child{text-align:left;}
@@ -1056,6 +1062,26 @@ function atrCalc(cc){
     pre.g=Math.round((pre.b+pre.a+pre.m)/3);}
   return {mac:mac,pre:pre};
 }
+// Guía de lectura del indicador de atractivo (30/11/2026): explica en lenguaje llano cómo se arma y qué significa cada resultado
+function atrGuide(open){
+  var esc='<div class="gd-esc"><span class="g">70+ Muy atractivo</span><span class="g">57&ndash;69 Atractivo</span><span class="a">43&ndash;56 Neutral</span><span class="a">30&ndash;42 Poco atractivo</span><span class="r">menos de 30 Desfavorable</span></div>';
+  var b=function(t,h){return '<div class="cf-i"><h4>'+t+'</h4>'+h+'</div>';};
+  return '<details class="cf at-gd"'+(open?' open':'')+'><summary><h3>Gu&iacute;a</h3><span class="t">&iquest;C&oacute;mo leer estas notas?</span><span class="ar">&#9662;</span></summary><div class="cf-g">'+
+    b('Qu&eacute; es','<p>Una nota de <b>0 a 100</b> que resume si la situaci&oacute;n del pa&iacute;s favorece invertir en sus <b>bonos</b>, sus <b>acciones</b> y su <b>moneda</b>. 50 es neutral: arriba de 50 las condiciones ayudan y abajo juegan en contra.</p>'+esc+
+      '<p>La nota <b>General</b> (el n&uacute;mero grande) es el promedio de las tres.</p>')+
+    b('Las dos versiones','<p><b>Solo macro</b> mira c&oacute;mo est&aacute; la econom&iacute;a: crecimiento, inflaci&oacute;n, empleo, tasas y comercio exterior (en Brasil tambi&eacute;n lo fiscal). Cada dato suma o resta de &minus;2 a +2 puntos seg&uacute;n c&oacute;mo afecte a cada activo. Por ejemplo, una inflaci&oacute;n que baja suma para los bonos y una suba de tasas resta para las acciones.</p>'+
+      '<p><b>Con precio</b> es mitad esa macro y mitad <b>si el activo est&aacute; caro o barato</b>. Una buena econom&iacute;a no sirve de mucho si ya se paga demasiado por ella.</p>')+
+    b('Qu&eacute; mira en cada activo','<table class="gd-t"><tr><td>Bonos</td><td>Macro: tasa real, inflaci&oacute;n y hacia d&oacute;nde va, ciclo de tasas, crecimiento (m&aacute;s d&eacute;bil ayuda) y fiscal. Precio: la tasa real a 10 a&ntilde;os contra la neutral; cuanto m&aacute;s alta, m&aacute;s barato el bono.</td></tr>'+
+      '<tr><td>Acciones</td><td>Macro: nivel y direcci&oacute;n del crecimiento, empleo o consumo, tasas, inflaci&oacute;n y PMI. Precio: lo que rinden las ganancias (1/PER) contra la tasa real.</td></tr>'+
+      '<tr><td>Moneda</td><td>Macro: comercio exterior, tasa real (atrae capitales), inflaci&oacute;n, crecimiento y fiscal. Precio: el tipo de cambio real contra su promedio de 10 a&ntilde;os; por debajo, la moneda est&aacute; barata.</td></tr></table>'+
+      '<p style="margin-top:8px">Debajo de cada recuadro est&aacute; el detalle: cada dato con los puntos que sum&oacute; o rest&oacute;.</p>')+
+    b('Cu&aacute;nto confiar','<p>Lo probamos hacia atr&aacute;s, de 2011 a 2026, en los cuatro pa&iacute;ses:</p><table class="gd-t">'+
+      '<tr><td class="g">Bonos con precio</td><td><b>La m&aacute;s &uacute;til.</b> Cuando dio &laquo;Atractivo&raquo;, el bono a 10 a&ntilde;os rindi&oacute; m&aacute;s en el a&ntilde;o siguiente que cuando dio &laquo;Poco atractivo&raquo;.</td></tr>'+
+      '<tr><td>Acciones <span class="at-ctx" style="display:inline-block;margin:0">contexto</span></td><td>Describe la situaci&oacute;n, pero <b>no anticip&oacute;</b> c&oacute;mo les fue a las acciones: el mercado se adelanta a los datos. Sirve como referencia, no como se&ntilde;al de compra.</td></tr>'+
+      '<tr><td>Moneda</td><td>No anticip&oacute; hacia d&oacute;nde fue la moneda.</td></tr>'+
+      '<tr><td>General</td><td>Como promedia las tres, tomarla con cautela.</td></tr></table>')+
+    '</div><div class="cf-n">Es un indicador anal&iacute;tico para ordenar la informaci&oacute;n, no una recomendaci&oacute;n de inversi&oacute;n. Las notas se recalculan solas con cada dato nuevo.</div></details>';
+}
 function atrHTML(cc){
   var R;try{R=atrCalc(cc);}catch(err){console.error('atractivo',err);return '';}
   var col={g:'#5cbf8a',a:'#c9a84c',r:'#d95f5f'};
@@ -1069,7 +1095,7 @@ function atrHTML(cc){
     '<div class="at-why"><b>Bonos:</b> '+p.tb+' ('+(p.vb>0?'+':'')+p.vb+')<br><b>Acciones (contexto):</b> '+p.ta+(p.va!=null?' ('+(p.va>0?'+':'')+p.va+')':'')+'<br><b>Moneda:</b> '+p.tm+(p.vm!=null?' ('+(p.vm>0?'+':'')+p.vm+')':'')+
     '<br><span style="color:var(--dm)">Precios al '+p.upd.split('-').reverse().join('/')+'. Mitad macro, mitad valuaci&oacute;n.</span></div></div>':
     '<div class="at-bx"><div class="at-hd"><h3>Atractivo &middot; con precio</h3></div><div class="at-why">Sin datos de precio para este pa&iacute;s.</div></div>';
-  h+='</div><div class="at-disc">0&ndash;100: 50 = neutral. Indicador anal&iacute;tico que resume la situaci&oacute;n econ&oacute;mica y la valuaci&oacute;n; no es una recomendaci&oacute;n de inversi&oacute;n. Backtest 2011&ndash;2026: la nota de <b>acciones</b> no anticip&oacute; retornos (ni por el nivel ni por el cambio de la macro), por eso se muestra como contexto; la de <b>bonos con precio</b> s&iacute; anticip&oacute;. <a href="javascript:go(\'cmp\')" style="color:var(--gd)">Comparar pa&iacute;ses &rarr;</a></div>';
+  h+='</div><div class="at-disc">0&ndash;100: 50 = neutral. No es una recomendaci&oacute;n de inversi&oacute;n. <a href="javascript:go(\'cmp\')" style="color:var(--gd)">Comparar pa&iacute;ses &rarr;</a></div>'+atrGuide();
   return h;
 }
 function buildCMP(){
@@ -1085,7 +1111,7 @@ function buildCMP(){
     rows.map(function(z){var p=z.r.pre&&z.r.pre.pr;if(!p)return '';var ey=p.pe?100/p.pe:null,dv=p.reer&&p.reer10?(p.reer/p.reer10-1)*100:null;
       return '<tr><td>'+nm(z.cc)+'</td><td>'+(p.pe?pu_f(p.pe):'&mdash;')+'</td><td>'+(ey?pu_f(ey)+'%':'&mdash;')+'</td><td>'+pu_f(p.y10,2)+'%</td><td>'+pu_f(p.r10,2)+'%</td><td>'+(ey?pu_s(ey-p.r10,1)+' pp':'&mdash;')+'</td><td>'+(dv!=null?pu_s(dv,0)+'%':'&mdash;')+'</td></tr>';}).join('')+'</tbody></table>';
   $('main').innerHTML=panelFull('cmp-p0',
-    '<div class="pu-dx"><div class="pu-top"><span class="pu-k">Atractivo para invertir &middot; comparaci&oacute;n</span></div><div class="pu-h">D&oacute;nde est&aacute;n las mejores condiciones hoy</div><div class="pu-p">Notas 0&ndash;100 (50 = neutral) armadas con el Pulso de cada pa&iacute;s. <b>Solo macro</b> mira la situaci&oacute;n econ&oacute;mica; <b>con precio</b> suma la valuaci&oacute;n (mitad y mitad). Tocar un pa&iacute;s abre su Resumen. Europa se suma cuando tenga su Pulso.</div></div>'+
+    '<div class="pu-dx"><div class="pu-top"><span class="pu-k">Atractivo para invertir &middot; comparaci&oacute;n</span></div><div class="pu-h">D&oacute;nde est&aacute;n las mejores condiciones hoy</div><div class="pu-p">Notas 0&ndash;100 (50 = neutral) armadas con el Pulso de cada pa&iacute;s. <b>Solo macro</b> mira la situaci&oacute;n econ&oacute;mica; <b>con precio</b> suma la valuaci&oacute;n (mitad y mitad). Tocar un pa&iacute;s abre su Resumen. Europa se suma cuando tenga su Pulso.</div></div>'+atrGuide(1)+
     '<div class="at-w"><div class="at-bx cmp-wrap"><div class="at-hd"><h3>Solo macro</h3></div>'+tbl('mac')+'</div><div class="at-bx cmp-wrap"><div class="at-hd"><h3>Con precio</h3></div>'+tbl('pre')+'</div></div>'+
     '<div class="at-bx cmp-wrap" style="margin-bottom:20px"><div class="at-hd"><h3>Datos de precio</h3></div>'+pt+'<div class="at-why">PER de los &uacute;ltimos 12 meses de los ETF MSCI de cada pa&iacute;s (SPY para EE.UU.), Yahoo Finance. Tasa real: TIPS (EE.UU.), Tesouro IPCA+ 2035 (Brasil); China y Jap&oacute;n = tasa nominal menos inflaci&oacute;n de 12 meses. Prima = rendimiento de las ganancias (1/PER) menos tasa real. TCR = tipo de cambio real efectivo del BIS vs su promedio de 10 a&ntilde;os (+ = moneda cara).</div></div>'+
     '<div class="pu-foot">C&oacute;mo se calcula: cada pilar del Pulso suma entre &minus;2 y +2 puntos seg&uacute;n el activo. <b>Bonos</b>: tasa real vs neutral, inflaci&oacute;n y su direcci&oacute;n, ciclo de tasas, crecimiento (m&aacute;s d&eacute;bil = mejor para bonos) y fiscal. <b>Acciones</b>: nivel y direcci&oacute;n del crecimiento, empleo o consumo, tasas, inflaci&oacute;n y PMI. <b>Moneda</b>: comercio exterior, tasa real (atrae capitales), inflaci&oacute;n, crecimiento y fiscal. Nota = 50 + 25 &times; promedio. <b>Backtest 2011&ndash;2026</b>: la nota de acciones no anticip&oacute; retornos y se muestra como contexto; la de bonos con precio s&iacute; anticip&oacute;. <b>Valuaci&oacute;n</b>: bonos = tasa real 10 a&ntilde;os vs neutral + 0,5 pp; acciones = prima (&ge;5 pp +2 &hellip; &lt;0,5 pp &minus;2); moneda = tipo de cambio real vs promedio de 10 a&ntilde;os (&minus;15% o m&aacute;s barato +2 &hellip; +15% m&aacute;s caro &minus;2). Indicador anal&iacute;tico; no es una recomendaci&oacute;n de inversi&oacute;n.</div>');
