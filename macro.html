@@ -233,6 +233,7 @@ footer{border-top:1px solid var(--br);padding:12px 44px;background:var(--nv2);di
         <div class="cso" onclick="go('cn')"><span class="fl">&#127464;&#127475;</span><div>China</div></div>
         <div class="cso" onclick="go('eu')"><span class="fl">&#127466;&#127482;</span><div>Europa (EA)</div></div>
         <div class="cso" onclick="go('jp')"><span class="fl">&#127471;&#127477;</span><div>Jap&#243;n</div></div>
+        <div class="cso" onclick="go('uk')"><span class="fl">&#127468;&#127463;</span><div>Reino Unido</div></div>
         <div class="cso" onclick="go('cmp')"><span class="fl">&#9878;&#65039;</span><div>Comparar pa&iacute;ses</div></div>
       </div>
     </div>
@@ -282,7 +283,7 @@ function mini(id,vals,color){
 }
 
 // ══ COUNTRY SWITCHER ══
-var ctries={us:{f:'&#127482;&#127480;',n:'EE.UU.'},br:{f:'&#127463;&#127479;',n:'Brasil'},cn:{f:'&#127464;&#127475;',n:'China'},eu:{f:'&#127466;&#127482;',n:'Europa'},jp:{f:'&#127471;&#127477;',n:'Jap&#243;n'},cmp:{f:'&#9878;&#65039;',n:'Comparar pa&iacute;ses'},cal:{f:'&#128197;',n:'Calendario'}};
+var ctries={us:{f:'&#127482;&#127480;',n:'EE.UU.'},br:{f:'&#127463;&#127479;',n:'Brasil'},cn:{f:'&#127464;&#127475;',n:'China'},eu:{f:'&#127466;&#127482;',n:'Europa'},jp:{f:'&#127471;&#127477;',n:'Jap&#243;n'},uk:{f:'&#127468;&#127463;',n:'Reino Unido'},cmp:{f:'&#9878;&#65039;',n:'Comparar pa&iacute;ses'},cal:{f:'&#128197;',n:'Calendario'}};
 function toggleCS(){$('csb').classList.toggle('open');$('csd').classList.toggle('open');}
 document.addEventListener('click',function(e){if(!$('cs').contains(e.target)){$('csb').classList.remove('open');$('csd').classList.remove('open');}});
 function go(c){
@@ -290,7 +291,7 @@ function go(c){
   document.querySelectorAll('.cso').forEach(function(el,i){el.classList.toggle('active',Object.keys(ctries)[i]===c);});
   $('csf').innerHTML=ctries[c].f;$('csn').innerHTML=ctries[c].n;
   destroyAll();
-  var fns={us:buildUS,br:buildBR,cn:buildCN,eu:buildEU,jp:buildJP,cmp:buildCMP,cal:buildCAL};
+  var fns={us:buildUS,br:buildBR,cn:buildCN,eu:buildEU,jp:buildJP,uk:buildUK,cmp:buildCMP,cal:buildCAL};
   fns[c]();
 }
 function showTab(i,pref){
@@ -822,6 +823,8 @@ function erHeat(id,key,dec,lo,mid,hi){
 // ══ PULSO — repaso rápido por país (Resumen). Todo se calcula con D.<país> (seed.json, rutina 7:30) y CAL_EVENTS.
 // Reglas al pie de la pestaña. Para matizar el diagnóstico a mano: PULSO_MANUAL.us={tit:'…',par:'…',hasta:'AAAA-MM-DD'}
 // (después de 'hasta' vuelve solo al texto automático).
+// Reino Unido: respaldo con el seed del 30/11/2026 (ONS + Banco de Inglaterra); update_macro_paises.py uk() lo actualiza en seed.json
+D.uk={"cpi":{"l":["Oct 24","Nov 24","Dic 24","Ene 25","Feb 25","Mar 25","Abr 25","May 25","Jun 25","Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26","Oct 26"],"v":[2.3,2.6,2.5,3.0,2.8,2.6,3.5,3.4,3.6,3.8,3.8,3.8,3.6,3.2,3.4,3.0,3.0,3.3,2.8,2.8,2.6,2.9,3.1,3.5,3.6]},"cpiCore":[3.3,3.5,3.2,3.7,3.5,3.4,3.8,3.5,3.7,3.8,3.6,3.5,3.4,3.2,3.2,3.1,3.2,3.1,2.5,2.6,2.6,2.6,2.6,2.8,2.8],"cpiServ":[5.0,5.0,4.4,5.0,5.0,4.7,5.4,4.7,4.7,5.0,4.7,4.7,4.5,4.4,4.5,4.4,4.3,4.5,3.2,3.7,3.6,3.4,3.4,3.7,3.7],"gdp":{"l":["Q2 24","Q3 24","Q4 24","Q1 25","Q2 25","Q3 25","Q4 25","Q1 26","Q2 26","Q3 26"],"v":[0.6,0.2,0.4,0.6,0.0,0.2,0.0,0.6,0.5,0.7]},"gdpYoy":{"l":["Q2 24","Q3 24","Q4 24","Q1 25","Q2 25","Q3 25","Q4 25","Q1 26","Q2 26","Q3 26"],"v":[0.9,1.3,1.9,1.8,1.1,1.2,0.8,0.8,1.4,1.9]},"ind":{"l":["Sep 24","Oct 24","Nov 24","Dic 24","Ene 25","Feb 25","Mar 25","Abr 25","May 25","Jun 25","Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26"],"yoy":[1.4,1.9,1.4,1.7,1.9,1.6,1.2,1.2,0.6,1.2,1.3,0.9,0.9,0.7,0.8,0.6,0.6,0.7,1.1,1.2,1.4,1.4,1.8,1.9,2.1],"mom":[0.1,0.0,0.0,0.4,0.0,0.4,0.1,-0.2,-0.2,0.4,0.0,-0.1,0.1,-0.2,0.1,0.2,0.0,0.5,0.5,-0.1,0.0,0.4,0.4,0.0,0.3]},"ur":{"l":["Ago 24","Sep 24","Oct 24","Nov 24","Dic 24","Ene 25","Feb 25","Mar 25","Abr 25","May 25","Jun 25","Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26"],"v":[4.3,4.2,4.4,4.4,4.4,4.5,4.6,4.6,4.7,4.7,4.7,4.8,5.0,5.1,5.1,5.2,5.2,4.9,5.0,4.9,4.9,4.9,4.9,4.7,4.6]},"wages":{"l":["Sep 24","Oct 24","Nov 24","Dic 24","Ene 25","Feb 25","Mar 25","Abr 25","May 25","Jun 25","Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26"],"v":[5.1,5.4,5.6,5.9,5.8,5.9,5.6,5.3,5.0,4.9,4.8,4.7,4.7,4.6,4.4,4.1,3.8,3.6,3.4,3.4,3.4,3.5,3.6,3.7,3.5]},"trade":{"l":["Sep 24","Oct 24","Nov 24","Dic 24","Ene 25","Feb 25","Mar 25","Abr 25","May 25","Jun 25","Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26"],"v":[2176.0,-4103.0,-4614.0,-1290.0,-1300.0,-3947.0,-2399.0,-3520.0,-3572.0,-3822.0,-2174.0,-2110.0,-4282.0,-6108.0,-4863.0,-1350.0,852.0,-6573.0,-10433.0,-6059.0,-2494.0,-4221.0,-2802.0,-2567.0,-5134.0]},"boe":{"l":["Ene 21","Dic 21","Feb 22","Mar 22","May 22","Jun 22","Ago 22","Sep 22","Nov 22","Dic 22","Feb 23","Mar 23","May 23","Jun 23","Ago 23","Ago 24","Nov 24","Feb 25","May 25","Ago 25","Dic 25","Nov 26"],"v":[0.1,0.25,0.5,0.75,1.0,1.25,1.75,2.25,3.0,3.5,4.0,4.25,4.5,5.0,5.25,5.0,4.75,4.5,4.25,4.0,3.75,4.0]}};
 var PULSO_MANUAL={};
 var PULSO_CFG={
   us:{pais:'EE.UU.',cal:'EE.UU.',meta:2.0,pot:2.0,banco:'la Fed',infl:'pce',inflN:'PCE',core:'pceCore',mom:'pceMoM',tasa:'fed',tasaN:'tasa Fed efectiva',mon:'US$',tu:'mil MM',
@@ -842,7 +845,14 @@ var PULSO_CFG={
   // balanza en billones de yenes (aduana, sin desestacionalizar).
   jp:{pais:'Jap&oacute;n',cal:'Jap&#243;n',meta:2.0,pot:0.5,banco:'el BOJ',infl:'cpi',inflN:'IPC',core:'cpiCore',coreN:'sin alimentos frescos',mom:null,tasa:'boj',tasaN:'BOJ',tasaStep:true,
       mon:'&yen;',tu:'billones',tdec:2,gdpK:'gdpAnn',gdpM:'saar',empM:'ur',urN:'desestacionalizado',infDir:'yoy',rn:-0.25,rnTxt:'entre &minus;1% y +0,5%',ppi:true,
-      tabs:{crec:[5,'PIB'],inf:[1,'IPC'],emp:[3,'Laboral'],pm:[2,'BOJ'],ext:[4,'Balanza']}}
+      tabs:{crec:[5,'PIB'],inf:[1,'IPC'],emp:[3,'Laboral'],pm:[2,'BOJ'],ext:[4,'Balanza']}},
+  // Reino Unido: PIB real a/a (ONS) vs crecimiento potencial ~1,5%; PIB mensual a/a como dato más fresco; IPC vs meta 2% con el núcleo
+  // (sin energía, alimentos, alcohol y tabaco) para la tasa real; Bank Rate en fechas de decisión -> mensual; neutral real estimada ~0,75%
+  // (estimación de mercado, el BoE no publica una cifra); desempleo trimestre móvil; balanza en £ MM (desest.) -> /1000 = mil MM.
+  uk:{pais:'Reino Unido',cal:'Reino Unido',meta:2.0,pot:1.5,banco:'el Banco de Inglaterra',infl:'cpi',inflN:'IPC',core:'cpiCore',mom:null,tasa:'boe',tasaN:'Bank Rate',tasaStep:true,
+      mon:'&pound;',tu:'mil MM',tdiv:1000,tdec:1,gdpK:'gdpYoy',gdpM:'yoy',empM:'ur',urN:'trimestre m&oacute;vil',infDir:'yoy',rn:0.75,rnTxt:'~0,5&ndash;1%, estimaci&oacute;n de mercado',
+      ind:'ind',indN:'PIB mensual',indArt:'el',indRow:'PIB mensual a/a',
+      tabs:{crec:[5,'PIB'],inf:[1,'IPC'],emp:[3,'Laboral'],pm:[2,'BoE'],ext:[4,'Balanza'],ind:[5,'PIB']}}
 };
 function pu_f(x,d){d=d==null?1:d;var s=Number(x).toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return s.join(',');}
 function pu_s(x,d){return (x>0?'+':x<0?'&minus;':'')+pu_f(Math.abs(x),d);}
@@ -895,7 +905,7 @@ function pulsoCalc(cc){
     if(frena&&dir.indexOf('acelera')<0){dir='&darr; pierde impulso';if(s[1]==='g')s=[s[0],'a'];}
     var vs=x>=K.pot+1?'Muy por encima de':x>=K.pot?'Por encima de':x>=K.pot-1?'Algo debajo de':'Muy por debajo de';
     var vsT=K.potR?(x>K.potR[1]?'Por encima de la meta oficial':x>=K.potR[0]?(x===K.potR[0]?'En el piso de la meta oficial':'Dentro de la meta oficial'):'Debajo de la meta oficial')+' ('+pu_f(K.potR[0])+'&ndash;'+pu_f(K.potR[1])+'%)':vs+' su ritmo normal (~'+pu_f(K.pot)+'%)';
-    var ix=P.ind?' Dato m&aacute;s nuevo: la '+K.indN+' de '+P.ind.lbl+' da <b>'+pu_s(P.ind.x)+'% a/a</b>'+(P.ind.neg>=2?' ('+P.ind.neg+' meses seguidos en baja).':'.'):'';
+    var ix=P.ind?' Dato m&aacute;s nuevo: '+(K.indArt||'la')+' '+K.indN+' de '+P.ind.lbl+' da <b>'+pu_s(P.ind.x)+'% a/a</b>'+(P.ind.neg>=2?' ('+P.ind.neg+' meses seguidos en baja).':'.'):'';
     P.crec={t:'Crecimiento',s:s[0],c:s[1],dir:dir,n:pu_s(x)+'%',nl:'PIB '+l[l.length-1]+' '+un,sp:pu_spark(v,s[1],K.pot),old:pu_old(l[l.length-1],5),
       x:vsT+' y '+(x>=ref?'arriba':'abajo')+' del promedio del &uacute;ltimo a&ntilde;o ('+pu_s(ref)+'%).'+ix,val:x,ref:ref,lbl:l[l.length-1],un:un,frena:frena};})();
   // Inflación: a/a vs meta + ritmo de 3 meses anualizado
@@ -991,7 +1001,7 @@ function pulsoText(cc,P){
   var p1=(c.val<0?'La econom&iacute;a se contrae <b>'+pu_s(c.val)+'% '+c.un+'</b>':'La econom&iacute;a avanza al <b>'+pu_s(c.val)+'% '+c.un+'</b>')+' ('+c.lbl+')'+
     (K.empM==='ret'?(e.st==='Firme'?' con el consumo firme.':e.st==='Moderado'?', con el consumo moderado.':', pero con el consumo d&eacute;bil (ventas minoristas '+pu_s(e.a3)+'% a/a en promedio de 3 meses).'):
      e.st==='Firme'?' con el empleo firme.':e.st.indexOf('enfr')>=0?', aunque el empleo se enfr&iacute;a.':' y el empleo se debilita.')+
-    (P.ind?' El dato m&aacute;s nuevo es la '+K.indN+': <b>'+pu_s(P.ind.x)+'% a/a</b> en '+P.ind.lbl+(P.ind.neg>=2?', '+P.ind.neg+' meses seguidos en baja.':'.'):'')+(P.pmi?' Los PMI oficiales de '+P.pmi.lbl+' dan '+pu_f(P.pmi.x0)+' en industria'+(P.pmi.sv!=null?' y '+pu_f(P.pmi.sv)+' en servicios y construcci&oacute;n':'')+(P.pmi.x0<50&&(P.pmi.sv==null||P.pmi.sv<50)?': ambos en contracci&oacute;n.':'.'):'');
+    (P.ind?' El dato m&aacute;s nuevo es '+(K.indArt||'la')+' '+K.indN+': <b>'+pu_s(P.ind.x)+'% a/a</b> en '+P.ind.lbl+(P.ind.neg>=2?', '+P.ind.neg+' meses seguidos en baja.':'.'):'')+(P.pmi?' Los PMI oficiales de '+P.pmi.lbl+' dan '+pu_f(P.pmi.x0)+' en industria'+(P.pmi.sv!=null?' y '+pu_f(P.pmi.sv)+' en servicios y construcci&oacute;n':'')+(P.pmi.x0<50&&(P.pmi.sv==null||P.pmi.sv<50)?': ambos en contracci&oacute;n.':'.'):'');
   var p2=' La inflaci&oacute;n '+K.inflN+' est&aacute; en <b>'+pu_f(i.val,K.idec||1)+'%</b> (meta '+pu_f(K.meta)+'%'+(K.techo!=null?', techo '+pu_f(K.techo)+'%':'')+')'+
     (K.infDir==='yoy'?', contra '+pu_f(i.x3,K.idec||1)+'% hace tres meses'+(i.up?': volvi&oacute; a subir.':i.dn?': viene bajando.':'.'):
       ' y el ritmo de los &uacute;ltimos 3 meses anualizado es <b>'+pu_f(i.an)+'%</b>'+(i.up?': todav&iacute;a no toc&oacute; techo.':i.dn?': viene cediendo.':', en l&iacute;nea con el dato anual.'))+
@@ -1013,7 +1023,7 @@ function pulsoText(cc,P){
 // (2) CON PRECIO: 50% la nota macro y 50% la valuación (tasa real a 10 años vs neutral; prima de las acciones = rendimiento
 //     de las ganancias (1/PER) − tasa real; tipo de cambio real vs su promedio de 10 años). Datos de precio: seed.precio
 //     (update_precio_paises.py). Es un indicador analítico, no una recomendación.
-var ATR_PRECIO_FB={"upd":"2026-11-29","us":{"pe":23.2,"pe_src":"SPY","y10":4.85,"r10":2.73,"reer":108.89,"reer10":102.77,"reer_l":"2026-10"},"br":{"pe":10.6,"pe_src":"EWZ","y10":14.05,"r10":7.22,"reer":118.41,"reer10":116.38,"reer_l":"2026-10"},"cn":{"pe":10.8,"pe_src":"MCHI","y10":1.5962,"r10":0.9,"reer":92.92,"reer10":96.91,"reer_l":"2026-10"},"jp":{"pe":14.5,"pe_src":"EWJ","y10":2.704,"r10":0.5,"reer":66.81,"reer10":85.47,"reer_l":"2026-10"}};
+var ATR_PRECIO_FB={"upd":"2026-11-29","us":{"pe":23.2,"pe_src":"SPY","y10":4.85,"r10":2.73,"reer":108.89,"reer10":102.77,"reer_l":"2026-10"},"br":{"pe":10.6,"pe_src":"EWZ","y10":14.05,"r10":7.22,"reer":118.41,"reer10":116.38,"reer_l":"2026-10"},"cn":{"pe":10.8,"pe_src":"MCHI","y10":1.5962,"r10":0.9,"reer":92.92,"reer10":96.91,"reer_l":"2026-10"},"jp":{"pe":14.5,"pe_src":"EWJ","y10":2.704,"r10":0.5,"reer":66.81,"reer10":85.47,"reer_l":"2026-10"},"uk":{"pe":16.3,"pe_src":"EWU","y10":5.1435,"r10":2.0962,"reer":112.62,"reer10":104.34,"reer_l":"2026-10"}};
 function atr_cl(x){return Math.max(-2,Math.min(2,x));}
 function atr_sc(pts){var v=pts.filter(function(z){return z!=null;});return v.length?Math.round(50+25*v.reduce(function(t,z){return t+z;},0)/v.length):null;}
 function atr_lab(s){return s>=70?['Muy atractivo','g']:s>=57?['Atractivo','g']:s>=43?['Neutral','a']:s>=30?['Poco atractivo','a']:['Desfavorable','r'];}
@@ -1099,7 +1109,7 @@ function atrHTML(cc){
   return h;
 }
 function buildCMP(){
-  var L=['us','br','cn','jp'],rows=L.map(function(cc){var r=null;try{r=atrCalc(cc);}catch(e){console.error(e);}return {cc:cc,r:r};}).filter(function(z){return z.r;});
+  var L=['us','br','cn','jp','uk'],rows=L.map(function(cc){var r=null;try{r=atrCalc(cc);}catch(e){console.error(e);}return {cc:cc,r:r};}).filter(function(z){return z.r;});
   $('kstrip').innerHTML='';
   $('tabrow').innerHTML=tabs(['Comparar pa&iacute;ses'],'cmp');
   var cell=function(s,ctx){if(s==null)return '<td>&mdash;</td>';var lb=atr_lab(s);return '<td class="sc '+lb[1]+(ctx?' ctx':'')+'">'+s+'</td>';};
@@ -1113,7 +1123,7 @@ function buildCMP(){
   $('main').innerHTML=panelFull('cmp-p0',
     '<div class="pu-dx"><div class="pu-top"><span class="pu-k">Atractivo para invertir &middot; comparaci&oacute;n</span></div><div class="pu-h">D&oacute;nde est&aacute;n las mejores condiciones hoy</div><div class="pu-p">Notas 0&ndash;100 (50 = neutral) armadas con el Pulso de cada pa&iacute;s. <b>Solo macro</b> mira la situaci&oacute;n econ&oacute;mica; <b>con precio</b> suma la valuaci&oacute;n (mitad y mitad). Tocar un pa&iacute;s abre su Resumen. Europa se suma cuando tenga su Pulso.</div></div>'+atrGuide(1)+
     '<div class="at-w"><div class="at-bx cmp-wrap"><div class="at-hd"><h3>Solo macro</h3></div>'+tbl('mac')+'</div><div class="at-bx cmp-wrap"><div class="at-hd"><h3>Con precio</h3></div>'+tbl('pre')+'</div></div>'+
-    '<div class="at-bx cmp-wrap" style="margin-bottom:20px"><div class="at-hd"><h3>Datos de precio</h3></div>'+pt+'<div class="at-why">PER de los &uacute;ltimos 12 meses de los ETF MSCI de cada pa&iacute;s (SPY para EE.UU.), Yahoo Finance. Tasa real: TIPS (EE.UU.), Tesouro IPCA+ 2035 (Brasil); China y Jap&oacute;n = tasa nominal menos inflaci&oacute;n de 12 meses. Prima = rendimiento de las ganancias (1/PER) menos tasa real. TCR = tipo de cambio real efectivo del BIS vs su promedio de 10 a&ntilde;os (+ = moneda cara).</div></div>'+
+    '<div class="at-bx cmp-wrap" style="margin-bottom:20px"><div class="at-hd"><h3>Datos de precio</h3></div>'+pt+'<div class="at-why">PER de los &uacute;ltimos 12 meses de los ETF MSCI de cada pa&iacute;s (SPY para EE.UU., EWU para Reino Unido), Yahoo Finance. Tasa real: TIPS (EE.UU.), Tesouro IPCA+ 2035 (Brasil), gilt indexado del Banco de Inglaterra (Reino Unido, real contra el RPI); China y Jap&oacute;n = tasa nominal menos inflaci&oacute;n de 12 meses. Prima = rendimiento de las ganancias (1/PER) menos tasa real. TCR = tipo de cambio real efectivo del BIS vs su promedio de 10 a&ntilde;os (+ = moneda cara).</div></div>'+
     '<div class="pu-foot">C&oacute;mo se calcula: cada pilar del Pulso suma entre &minus;2 y +2 puntos seg&uacute;n el activo. <b>Bonos</b>: tasa real vs neutral, inflaci&oacute;n y su direcci&oacute;n, ciclo de tasas, crecimiento (m&aacute;s d&eacute;bil = mejor para bonos) y fiscal. <b>Acciones</b>: nivel y direcci&oacute;n del crecimiento, empleo o consumo, tasas, inflaci&oacute;n y PMI. <b>Moneda</b>: comercio exterior, tasa real (atrae capitales), inflaci&oacute;n, crecimiento y fiscal. Nota = 50 + 25 &times; promedio. <b>Backtest 2011&ndash;2026</b>: la nota de acciones no anticip&oacute; retornos y se muestra como contexto; la de bonos con precio s&iacute; anticip&oacute;. <b>Valuaci&oacute;n</b>: bonos = tasa real 10 a&ntilde;os vs neutral + 0,5 pp; acciones = prima (&ge;5 pp +2 &hellip; &lt;0,5 pp &minus;2); moneda = tipo de cambio real vs promedio de 10 a&ntilde;os (&minus;15% o m&aacute;s barato +2 &hellip; +15% m&aacute;s caro &minus;2). Indicador anal&iacute;tico; no es una recomendaci&oacute;n de inversi&oacute;n.</div>');
   showTab(0,'cmp');
 }
@@ -1163,7 +1173,20 @@ var PAIS_INFO={
     par:['La inflación de referencia es el IPC <b>sin alimentos frescos</b> (el «core» japonés). También se mira el «core-core», que excluye además la energía.',
          'Los salarios se negocian una vez por año, en primavera (<b>shunto</b>). Es el dato que el BOJ mira para saber si la inflación va a durar.',
          'El PIB se informa <b>trimestral anualizado</b> y suele tener revisiones grandes entre la primera y la segunda estimación.'],
-    ind:'Usa el IPC general contra la meta de 2%, el núcleo sin alimentos frescos para la tasa real y la neutral del BOJ (punto medio −0,25%).'}
+    ind:'Usa el IPC general contra la meta de 2%, el núcleo sin alimentos frescos para la tasa real y la neutral del BOJ (punto medio −0,25%).'},
+  uk:{t:'Reino Unido',
+    mon:['<b>Banco de Inglaterra (BoE)</b>, independiente para fijar la tasa desde 1997. La <b>meta de 2% de inflación (IPC)</b> la fija el gobierno: si la inflación se aleja m&aacute;s de 1 pp, el gobernador tiene que escribirle una carta p&uacute;blica al ministro de Hacienda explicando por qu&eacute; y qu&eacute; va a hacer.',
+         'Decide el <b>Comit&eacute; de Pol&iacute;tica Monetaria (MPC)</b>, de 9 miembros (5 del banco y 4 externos), en 8 reuniones por a&ntilde;o. Los <b>votos son p&uacute;blicos y nominales</b>, y es com&uacute;n que el comit&eacute; se divida. El instrumento es la <b>Bank Rate</b>; adem&aacute;s el BoE achica su cartera de bonos vendiendo gilts (QT activo).',
+         'Lo que m&aacute;s mira el BoE es la <b>inflaci&oacute;n de servicios</b> y los <b>salarios</b>, porque son la parte m&aacute;s persistente.'],
+    fis:['El <b>Tesoro</b> presenta el presupuesto en oto&ntilde;o (Autumn Budget) y una actualizaci&oacute;n en primavera. Las proyecciones oficiales las hace un organismo independiente, la <b>OBR</b>, que dice si se cumplen las reglas fiscales: equilibrar el presupuesto corriente y que la deuda baje como % del PIB en el horizonte de proyecci&oacute;n.',
+         'Deuda p&uacute;blica cerca del 100% del PIB. Una parte importante de los gilts est&aacute; <b>indexada a la inflaci&oacute;n (RPI)</b>, as&iacute; que cuando la inflaci&oacute;n sube tambi&eacute;n sube el costo de la deuda.',
+         'El mercado castiga r&aacute;pido los desv&iacute;os: en 2022 un paquete de recortes de impuestos sin financiamiento (el <b>mini-budget</b>) dispar&oacute; las tasas de los gilts, desat&oacute; una crisis en los fondos de pensi&oacute;n y oblig&oacute; al BoE a intervenir.'],
+    fx:['<b>Flotaci&oacute;n libre.</b> El BoE no interviene en el tipo de cambio.',
+        'El Reino Unido tiene un <b>d&eacute;ficit de cuenta corriente</b> casi permanente: necesita que entren capitales para financiarlo. Por eso la libra es sensible a la confianza en la pol&iacute;tica fiscal, como se vio en 2022.'],
+    par:['Econom&iacute;a de <b>servicios</b>, con mucho peso de los servicios financieros (la City de Londres). Fuera de la Uni&oacute;n Europea desde 2020 (Brexit), lo que agreg&oacute; fricciones al comercio con su principal socio.',
+         'La ONS publica un <b>PIB mensual</b>, algo que pocos pa&iacute;ses tienen. El desempleo sale como promedio de 3 meses y la encuesta laboral tiene problemas de respuesta desde 2023, as&iacute; que los datos de empleo hay que tomarlos con cuidado.',
+         'Las grandes empresas del <b>FTSE 100</b> venden la mayor parte afuera del pa&iacute;s: la bolsa brit&aacute;nica depende m&aacute;s del mundo y de la libra que de la econom&iacute;a local.'],
+    ind:'Usa el PIB a/a contra un potencial de ~1,5%, el PIB mensual como dato m&aacute;s nuevo, el IPC contra la meta del 2%, el n&uacute;cleo para la tasa real y una neutral real estimada en ~0,75% (el BoE no publica una cifra). La tasa real a 10 a&ntilde;os es la del gilt indexado, que se mide contra el RPI: como el RPI suele dar m&aacute;s alto que el IPC, esa tasa real queda algo subestimada.'}
 };
 function cfHTML(cc){
   var I=PAIS_INFO[cc];if(!I)return '';
@@ -1191,7 +1214,7 @@ function pulsoHTML(cc){
   var cam=row('Inflaci&oacute;n '+K.inflN,S,null,'%',K.idec||1,true)+(K.core&&d[K.core]?row(K.inflN+' '+(K.coreN||'n&uacute;cleo'),D[cc][K.infl],d[K.core],'%',1,true):'')+row('Tasa '+K.tasaN,d[K.tasa],null,'%',2,true)+
     (K.empM==='nfp'?row('Empleos creados (mil)',d.nfp,null,'',0,false):'')+row('Desempleo',d.ur,null,'%',1,true)+
     (K.empM==='ret'?row('Ventas minoristas a/a',d.ret,null,'%',1,false,K.tabs.emp):'')+
-    (K.ind&&d[K.ind]?row(K.ind==='pim'?'Industria (PIM) a/a':'Producci&oacute;n industrial a/a',d[K.ind],d[K.ind].yoy||null,'%',1,false,K.tabs.ind):'')+
+    (K.ind&&d[K.ind]?row(K.ind==='pim'?'Industria (PIM) a/a':(K.indRow||'Producci&oacute;n industrial a/a'),d[K.ind],d[K.ind].yoy||null,'%',1,false,K.tabs.ind):'')+
     (P.pmi?row('PMI manufacturero NBS',d.pmiNbs,null,'',1,false,K.tabs.pmi):'')+
     (P.fis?row('Primario 12m % PIB (+ = d&eacute;ficit)',d[K.fis],d[K.fis].prim,'%',2,true,K.tabs.fis2)+row('Deuda bruta % PIB',d[K.fis],d[K.fis].deuda,'%',2,true,K.tabs.fis):'')+(d.ppi?row('Inflaci&oacute;n mayorista',d.ppi,null,'%',1,true):'');
   var prox=(typeof CAL_EVENTS!=='undefined'?CAL_EVENTS:[]).filter(function(e){return e.c===K.cal&&e.d>=hs;}).sort(function(a,b){return a.d>b.d?1:-1;}).slice(0,5);
@@ -1199,7 +1222,7 @@ function pulsoHTML(cc){
     '<div class="pu-ev"><div class="w">Sin fechas cargadas: sumar al calendario (CAL_EVENTS).</div></div>';
   h+='<div class="pu-b"><div class="pu-bx"><h3>Qu&eacute; cambi&oacute; con el &uacute;ltimo dato</h3>'+cam+'</div><div class="pu-bx"><h3>Qu&eacute; mirar</h3>'+ph+'</div></div>';
   h+=cfHTML(cc);
-  h+='<div class="pu-foot">C&oacute;mo se calcula: <b>crecimiento</b> = PIB real '+(K.gdpM==='yoy'?'interanual':'trimestral anualizado')+(K.potR?' vs meta oficial ('+pu_f(K.potR[0])+'&ndash;'+pu_f(K.potR[1])+'%)':' vs ritmo normal (~'+pu_f(K.pot)+'%)')+' y vs promedio del &uacute;ltimo a&ntilde;o'+(K.ind?'; si la '+K.indN+' promedia ca&iacute;das en los &uacute;ltimos 3 meses, se marca &laquo;pierde impulso&raquo;':'')+'. <b>Inflaci&oacute;n</b> = '+K.inflN+' a/a vs meta '+pu_f(K.meta)+'%'+(K.techo!=null?' (techo '+pu_f(K.techo)+'%)':'')+'; la direcci&oacute;n sale '+(K.infDir==='yoy'?'del cambio del dato anual en 3 meses (el dato mensual no viene desestacionalizado)':'del ritmo de 3 meses anualizado')+(K.ppi?'; aparte se muestran los precios mayoristas (IPM)':'')+(K.empM==='ret'?'. <b>Consumo</b> = ventas minoristas a/a, promedio de 3 meses (&gt;4% firme, 2&ndash;4% moderado, &lt;2% d&eacute;bil)':'. <b>Empleo</b> = '+(K.empM==='ur'?'desempleo vs m&iacute;nimo de 12 meses y vs un a&ntilde;o atr&aacute;s':'desempleo vs m&iacute;nimo de 12 meses y creaci&oacute;n de empleo promedio de 3 meses'))+'. <b>Pol&iacute;tica</b> = '+K.tasaN+' menos '+(K.core?K.inflN+' '+(K.coreN||'n&uacute;cleo'):K.inflN+' 12 meses')+' (tasa real)'+(K.rnTxt?' comparada con la tasa real neutral que estima el banco central ('+K.rnTxt+')':K.rn?' comparada con una tasa real neutral de ~'+pu_f(K.rn)+'%':'')+' y cambio en 3 meses.'+(K.fis?' <b>Fiscal</b> = resultado primario de 12 meses en % del PIB (y su cambio en 3 meses), intereses, d&eacute;ficit nominal y deuda bruta del gobierno general; &laquo;Deuda en alza&raquo; = +2 pp o m&aacute;s en un a&ntilde;o.':'')+(K.pmi?' <b>PMI</b> = PMI manufacturero oficial (NBS), promedio de 3 meses: &gt;50,5 expansi&oacute;n, 49,5&ndash;50,5 estancada, &lt;49,5 contracci&oacute;n.':'')+' <b>Externo</b> = saldo comercial promedio de 3 meses vs un a&ntilde;o atr&aacute;s. L&iacute;nea punteada = meta o referencia. &laquo;Dato viejo&raquo; = la serie no se actualiz&oacute; en el plazo normal. Se recalcula solo con cada dato nuevo.</div>';
+  h+='<div class="pu-foot">C&oacute;mo se calcula: <b>crecimiento</b> = PIB real '+(K.gdpM==='yoy'?'interanual':'trimestral anualizado')+(K.potR?' vs meta oficial ('+pu_f(K.potR[0])+'&ndash;'+pu_f(K.potR[1])+'%)':' vs ritmo normal (~'+pu_f(K.pot)+'%)')+' y vs promedio del &uacute;ltimo a&ntilde;o'+(K.ind?'; si '+(K.indArt||'la')+' '+K.indN+' promedia ca&iacute;das en los &uacute;ltimos 3 meses, se marca &laquo;pierde impulso&raquo;':'')+'. <b>Inflaci&oacute;n</b> = '+K.inflN+' a/a vs meta '+pu_f(K.meta)+'%'+(K.techo!=null?' (techo '+pu_f(K.techo)+'%)':'')+'; la direcci&oacute;n sale '+(K.infDir==='yoy'?'del cambio del dato anual en 3 meses (el dato mensual no viene desestacionalizado)':'del ritmo de 3 meses anualizado')+(K.ppi?'; aparte se muestran los precios mayoristas (IPM)':'')+(K.empM==='ret'?'. <b>Consumo</b> = ventas minoristas a/a, promedio de 3 meses (&gt;4% firme, 2&ndash;4% moderado, &lt;2% d&eacute;bil)':'. <b>Empleo</b> = '+(K.empM==='ur'?'desempleo vs m&iacute;nimo de 12 meses y vs un a&ntilde;o atr&aacute;s':'desempleo vs m&iacute;nimo de 12 meses y creaci&oacute;n de empleo promedio de 3 meses'))+'. <b>Pol&iacute;tica</b> = '+K.tasaN+' menos '+(K.core?K.inflN+' '+(K.coreN||'n&uacute;cleo'):K.inflN+' 12 meses')+' (tasa real)'+(K.rnTxt?' comparada con la tasa real neutral que estima el banco central ('+K.rnTxt+')':K.rn?' comparada con una tasa real neutral de ~'+pu_f(K.rn)+'%':'')+' y cambio en 3 meses.'+(K.fis?' <b>Fiscal</b> = resultado primario de 12 meses en % del PIB (y su cambio en 3 meses), intereses, d&eacute;ficit nominal y deuda bruta del gobierno general; &laquo;Deuda en alza&raquo; = +2 pp o m&aacute;s en un a&ntilde;o.':'')+(K.pmi?' <b>PMI</b> = PMI manufacturero oficial (NBS), promedio de 3 meses: &gt;50,5 expansi&oacute;n, 49,5&ndash;50,5 estancada, &lt;49,5 contracci&oacute;n.':'')+' <b>Externo</b> = saldo comercial promedio de 3 meses vs un a&ntilde;o atr&aacute;s. L&iacute;nea punteada = meta o referencia. &laquo;Dato viejo&raquo; = la serie no se actualiz&oacute; en el plazo normal. Se recalcula solo con cada dato nuevo.</div>';
   return h;
 }
 
@@ -1689,6 +1712,84 @@ function buildJP(){
   },300);
 }
 
+// ══ REINO UNIDO (30/11/2026) ══ ONS + Banco de Inglaterra (update_macro_paises.py uk()). Mismo esquema que Japón: Pulso + 5 pestañas.
+function buildUK(){
+  var d=D.uk;
+  var boeM=pu_stepM(d.boe),boeC=pu_stepM(d.boe,d.cpi.l),bl=d.boe.l.length,last=d.boe.v[bl-1],mv=bl>1?last-d.boe.v[bl-2]:0;
+  var hs=new Date().toISOString().slice(0,10),nx=function(re){var e=CAL_EVENTS.filter(function(x){return x.c==='Reino Unido'&&x.d>=hs&&re.test(x.n);}).sort(function(x,y){return x.d>y.d?1:-1;})[0];return e?e.d.slice(8)+'/'+e.d.slice(5,7)+'/'+e.d.slice(0,4):'&mdash;';};
+  var tb=d.trade.v.map(function(v){return Math.round(v/100)/10;}),tr3=pu_avg(pu_lastN(tb,3)),try3=tb.length>=15?pu_avg(tb.slice(-15,-12)):null;
+  var urY=d.ur.v.length>=13?d.ur.v[d.ur.v.length-13]:null,urMin=Math.min.apply(null,pu_lastN(d.ur.v,12));
+  var p1=function(v){v=+v;return (v>0.04?'+':'')+pu_f(v)+'%';};
+  var gbp=function(v){v=+v;return (v>=0?'+':'&minus;')+'&pound;'+pu_f(Math.abs(v),1)+' mil MM';};
+  var rango=function(S){return S.l[0]+'&ndash;'+L(S.l);};
+  var coreL=L(d.cpiCore),servL=L(d.cpiServ),wL=L(d.wages.v),cpiL=L(d.cpi.v),real=wL-cpiL;
+  var gy=d.gdpYoy,ind=d.ind;
+  $('kstrip').innerHTML=kpis([
+    {l:'IPC '+L(d.cpi.l)+' a/a',v:pu_f(cpiL)+'%',c:cpiL>3?'r':'a'},
+    {l:'IPC n&uacute;cleo',v:pu_f(coreL)+'%',c:'a'},
+    {l:'IPC servicios',v:pu_f(servL)+'%',c:servL>3.5?'r':'a'},
+    {l:'Bank Rate',v:pu_f(last,2)+'%',c:'a'},
+    {l:'Desempleo '+L(d.ur.l),v:pu_f(L(d.ur.v))+'%',c:'a'},
+    {l:'Salarios '+L(d.wages.l)+' a/a',v:pu_f(wL)+'%',c:'a'},
+    {l:'PIB '+L(d.gdp.l)+' t/t',v:p1(L(d.gdp.v)),c:sgn(L(d.gdp.v))},
+    {l:'Balanza '+L(d.trade.l),v:gbp(L(tb)),c:sgn(L(tb))}
+  ]);
+  $('tabrow').innerHTML=tabs(['Resumen','IPC &middot; Inflaci&#243;n','BoE &middot; Pol&#237;tica','Laboral','Balanza Comercial','PIB'],'uk');
+  var cal='';
+  $('main').innerHTML=
+    panelFull('uk-p0',pulsoHTML('uk'))+
+    panel('uk-p1',
+      shdr('IPC &middot; Inflaci&#243;n Reino Unido','ONS &mdash; '+L(d.cpi.l),pu_f(cpiL)+'%',L(d.cpi.l)+' &middot; a/a',cpiL>3?'r':'a')+
+      sr4([{l:'IPC a/a',v:pu_f(cpiL)+'%',c:'a',n:L(d.cpi.l)},{l:'N&uacute;cleo',v:pu_f(coreL)+'%',c:'a',n:'Sin energ&iacute;a, alimentos, alcohol y tabaco'},{l:'Servicios',v:pu_f(servL)+'%',c:'a',n:'El que m&aacute;s mira el BoE'},{l:'Pr&oacute;ximo dato',v:nx(/IPC/),c:'a',n:'Meta del BoE: 2%'}])+
+      box1('kc1','h240','IPC Reino Unido a/a &mdash; '+rango(d.cpi))+
+      box2(['kc2','kc3'],['IPC vs n&uacute;cleo vs servicios vs meta (2%)','Inflaci&oacute;n de servicios a/a']),
+      cal
+    )+
+    panel('uk-p2',
+      shdr('BoE &middot; Pol&#237;tica Monetaria','Banco de Inglaterra &mdash; Comit&eacute; de Pol&iacute;tica Monetaria (MPC)',pu_f(last,2)+'%',L(d.boe.l)+(mv?' &middot; '+(mv>0?'&#8593; +':'&#8595; ')+Math.round(mv*100)+'pb':''),'a')+
+      sr4([{l:'Bank Rate',v:pu_f(last,2)+'%',c:'a',n:'Desde '+L(d.boe.l)},{l:'&Uacute;ltimo movimiento',v:(mv>0?'+':'')+Math.round(mv*100)+'pb',c:mv>0?'r':'g',n:L(d.boe.l)},{l:'Tasa real (vs n&uacute;cleo)',v:pu_s(last-coreL,2)+' pp',c:'a',n:'Bank Rate &minus; IPC n&uacute;cleo'},{l:'Pr&oacute;xima reuni&oacute;n',v:nx(/BoE/),c:'a',n:'Decisi&oacute;n de tasa'}])+
+      box1('kb1','h240','Bank Rate &mdash; mensual desde '+boeM.l[0])+
+      box2(['kb2','kb3'],['Bank Rate vs IPC','Bank Rate vs IPC servicios']),
+      cal
+    )+
+    panel('uk-p3',
+      shdr('Mercado Laboral Reino Unido','ONS &mdash; Encuesta de Fuerza Laboral (trimestre m&oacute;vil)',pu_f(L(d.ur.v))+'%',L(d.ur.l),'a')+
+      sr4([{l:'Desempleo',v:pu_f(L(d.ur.v))+'%',c:'a',n:'3 meses a '+L(d.ur.l)},{l:'Hace un a&ntilde;o',v:urY!=null?pu_f(urY)+'%':'&mdash;',c:'a',n:d.ur.v.length>=13?d.ur.l[d.ur.l.length-13]:''},{l:'Salarios a/a',v:pu_f(wL)+'%',c:'a',n:'AWE total, promedio 3 meses'},{l:'Salario real',v:pu_s(real,1)+' pp',c:real>=0?'g':'r',n:'Salarios &minus; IPC'}])+
+      box1('ku1','h240','Desempleo Reino Unido &mdash; '+rango(d.ur))+
+      box1('ku2','h240','Salarios vs IPC &mdash; a/a'),
+      cal
+    )+
+    panel('uk-p4',
+      shdr('Balanza Comercial Reino Unido','ONS &mdash; bienes y servicios, desestacionalizada',gbp(L(tb)),L(d.trade.l),sgn(L(tb)))+
+      sr4([{l:L(d.trade.l),v:gbp(L(tb)),c:sgn(L(tb)),n:'Bienes y servicios'},{l:'Promedio 3 meses',v:gbp(tr3),c:sgn(tr3),n:'Por mes'},{l:'Hace un a&ntilde;o',v:try3!=null?gbp(try3):'&mdash;',c:try3!=null?sgn(try3):'a',n:'Promedio 3 meses'},{l:'Pr&oacute;ximo dato',v:nx(/Balanza/),c:'a',n:'ONS'}])+
+      box1('kt1','h240','Balanza comercial &mdash; &pound; mil MM por mes'),
+      cal
+    )+
+    panel('uk-p5',
+      shdr('PIB &middot; Producto Bruto Interno','ONS &mdash; variaci&oacute;n trimestral y PIB mensual',p1(L(d.gdp.v)),L(d.gdp.l)+' t/t',sgn(L(d.gdp.v)))+
+      sr4([{l:L(d.gdp.l)+' t/t',v:p1(L(d.gdp.v)),c:sgn(L(d.gdp.v)),n:'El dato que se cita'},{l:'Interanual',v:p1(L(gy.v)),c:sgn(L(gy.v)),n:L(gy.l)+' vs a&ntilde;o anterior'},{l:'PIB mensual a/a',v:p1(L(ind.yoy)),c:sgn(L(ind.yoy)),n:L(ind.l)+' &middot; m/m '+p1(L(ind.mom))},{l:'Pr&oacute;ximo dato',v:nx(/PIB/),c:'a',n:'ONS'}])+
+      box1('kg1','h240','PIB Reino Unido &mdash; variaci&oacute;n trimestral')+
+      box2(['kg2','kg3'],['PIB interanual','PIB mensual a/a']),
+      cal
+    );
+  showTab(0,'uk');
+  setTimeout(function(){
+    bar('kc1',d.cpi.l,d.cpi.v,{cf:function(v){return v>3?C.RD:v>2?C.GD:C.G4;}});
+    line('kc2',d.cpi.l,[{label:'IPC',data:d.cpi.v,borderColor:C.RD,fill:true,backgroundColor:C.RD+'18',tension:0.4,pointRadius:3,pointBackgroundColor:C.RD},{label:'N&uacute;cleo',data:d.cpiCore,borderColor:C.GD,tension:0.4,pointRadius:3,pointBackgroundColor:C.GD},{label:'Servicios',data:d.cpiServ,borderColor:C.G4,tension:0.4,pointRadius:2},{label:'Meta 2%',data:Array(d.cpi.l.length).fill(2),borderColor:C.G4,borderDash:[6,3],pointRadius:0,tension:0}]);
+    bar('kc3',d.cpi.l,d.cpiServ,{c:C.RD});
+    line('kb1',boeM.l,[{label:'Bank Rate %',data:boeM.v,borderColor:C.GD,fill:true,backgroundColor:C.GDM,stepped:true,pointRadius:0}]);
+    line('kb2',d.cpi.l,[{label:'Bank Rate',data:boeC.v,borderColor:C.GD,stepped:true,pointRadius:0},{label:'IPC a/a',data:d.cpi.v,borderColor:C.RD,tension:0.4,pointRadius:3,pointBackgroundColor:C.RD}]);
+    line('kb3',d.cpi.l,[{label:'Bank Rate',data:boeC.v,borderColor:C.GD,stepped:true,pointRadius:0},{label:'IPC servicios',data:d.cpiServ,borderColor:C.RD,tension:0.4,pointRadius:3,pointBackgroundColor:C.RD}]);
+    bar('ku1',d.ur.l,d.ur.v,{cf:function(v){return v<4.5?C.G4:v<5?C.GD:C.RD;}});
+    var cw=d.wages.l.map(function(l){var i=d.cpi.l.indexOf(l);return i>=0?d.cpi.v[i]:null;});
+    line('ku2',d.wages.l,[{label:'Salarios a/a',data:d.wages.v,borderColor:C.G4,tension:0.4,pointRadius:3,pointBackgroundColor:C.G4},{label:'IPC a/a',data:cw,borderColor:C.RD,tension:0.4,pointRadius:3,pointBackgroundColor:C.RD}]);
+    bar('kt1',d.trade.l,tb,{cf:GB});
+    bar('kg1',d.gdp.l,d.gdp.v,{cf:GB});
+    bar('kg2',gy.l,gy.v,{cf:GB});
+    bar('kg3',ind.l,ind.yoy,{cf:GB});
+  },300);
+}
+
 // ══ CALENDARIO GLOBAL ══
 var CAL_EVENTS=[
   // JUNIO 2026
@@ -1836,6 +1937,19 @@ var CAL_EVENTS=[
   {d:'2027-09-22',f:'&#127463;&#127479;',c:'Brasil',n:'&#9733; COPOM / SELIC',det:'Decisi&#243;n de tasa (21-22 sep)',auto:false,col:'g'},
   {d:'2027-10-27',f:'&#127463;&#127479;',c:'Brasil',n:'&#9733; COPOM / SELIC',det:'Decisi&#243;n de tasa (26-27 oct)',auto:false,col:'g'},
   {d:'2027-12-08',f:'&#127463;&#127479;',c:'Brasil',n:'&#9733; COPOM / SELIC',det:'Decisi&#243;n de tasa (7-8 dic)',auto:false,col:'g'},
+  // REINO UNIDO — BoE (fechas MPC 2026-2027 confirmadas en bankofengland.co.uk, consultado 30/11/2026) y ONS (próximas publicaciones de cada serie)
+  {d:'2026-12-11',f:'&#127468;&#127463;',c:'Reino Unido',n:'PIB mensual + Balanza Comercial',det:'Oct 2026 &middot; ONS',auto:true,col:'a'},
+  {d:'2026-12-15',f:'&#127468;&#127463;',c:'Reino Unido',n:'Desempleo + Salarios',det:'Trimestre a Oct 2026 &middot; ONS',auto:true,col:'a'},
+  {d:'2026-12-16',f:'&#127468;&#127463;',c:'Reino Unido',n:'IPC',det:'Nov 2026 &middot; ONS',auto:true,col:'a'},
+  {d:'2026-12-17',f:'&#127468;&#127463;',c:'Reino Unido',n:'&#9733; BoE &middot; Decisi&#243;n de tasa',det:'Comit&eacute; de Pol&iacute;tica Monetaria',auto:true,col:'g'},
+  {d:'2027-02-04',f:'&#127468;&#127463;',c:'Reino Unido',n:'&#9733; BoE &middot; Decisi&#243;n de tasa',det:'Con Informe de Pol&iacute;tica Monetaria',auto:true,col:'g'},
+  {d:'2027-03-18',f:'&#127468;&#127463;',c:'Reino Unido',n:'&#9733; BoE &middot; Decisi&#243;n de tasa',det:'Comit&eacute; de Pol&iacute;tica Monetaria',auto:true,col:'g'},
+  {d:'2027-04-29',f:'&#127468;&#127463;',c:'Reino Unido',n:'&#9733; BoE &middot; Decisi&#243;n de tasa',det:'Con Informe de Pol&iacute;tica Monetaria',auto:true,col:'g'},
+  {d:'2027-06-17',f:'&#127468;&#127463;',c:'Reino Unido',n:'&#9733; BoE &middot; Decisi&#243;n de tasa',det:'Comit&eacute; de Pol&iacute;tica Monetaria',auto:true,col:'g'},
+  {d:'2027-07-29',f:'&#127468;&#127463;',c:'Reino Unido',n:'&#9733; BoE &middot; Decisi&#243;n de tasa',det:'Con Informe de Pol&iacute;tica Monetaria',auto:true,col:'g'},
+  {d:'2027-09-16',f:'&#127468;&#127463;',c:'Reino Unido',n:'&#9733; BoE &middot; Decisi&#243;n de tasa',det:'Comit&eacute; de Pol&iacute;tica Monetaria',auto:true,col:'g'},
+  {d:'2027-11-04',f:'&#127468;&#127463;',c:'Reino Unido',n:'&#9733; BoE &middot; Decisi&#243;n de tasa',det:'Con Informe de Pol&iacute;tica Monetaria',auto:true,col:'g'},
+  {d:'2027-12-16',f:'&#127468;&#127463;',c:'Reino Unido',n:'&#9733; BoE &middot; Decisi&#243;n de tasa',det:'Comit&eacute; de Pol&iacute;tica Monetaria',auto:true,col:'g'},
   // ARGENTINA — INDEC (fechas oficiales calendario INDEC 2026)
   // Junio
   {d:'2026-06-11',f:'&#127462;&#127479;',c:'Argentina',n:'&#9733; IPC',det:'Mayo 2026',auto:false,col:'g'},
@@ -2052,7 +2166,7 @@ function buildCAL(){
     // el literal bueno del HTML con una serie sin fechas, mostrando "undefined" en
     // los KPIs que arman su label con L(d.xxx.l) (ver memoria macro_seed_labels_bug).
     // Por campo: solo se acepta el valor nuevo si no es un {l,v} con l vacío/desalineado.
-    ['us','br','cn','eu','jp'].forEach(function(k){
+    ['us','br','cn','eu','jp','uk'].forEach(function(k){
       if(!s[k]) return;
       Object.keys(s[k]).forEach(function(field){
         var nv = s[k][field];
