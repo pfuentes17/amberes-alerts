@@ -1,9 +1,9 @@
 {
-  "date": "2026-11-27",
-  "generated": "2026-11-27T12:45:00Z",
+  "date": "2026-11-30",
+  "generated": "2026-11-30T14:30:00Z",
   "sentiment": {
     "overall": "risk-on",
-    "label": "Futuros de Wall Street suben ~2% antes de la rueda corta de Black Friday; el Tesoro renovó 104,87% y el oficial corta la racha alcista",
+    "label": "El riesgo país perforó los 1.000pb (960) y Wall Street cerró su mejor semana desde abril de 2025; futuros firmes antes de una semana de empleo y Fed",
     "fg": null,
     "fg_label": "Sin dato verificado",
     "putcall": null,
@@ -12,182 +12,182 @@
   "drivers": [
     {
       "id": 1,
-      "tag": "Argentina · Tesoro · Licitación",
+      "tag": "Argentina · Riesgo país · Bonos",
       "tag_class": "tg",
-      "title": "El Tesoro adjudicó $26,71 billones y renovó el 104,87% de los vencimientos",
-      "brief": "Ofertas por $29,16 billones contra vencimientos de ~$25,4 billones. La letra a febrero 2027 se llevó $7 billones a 2,2% TEM.",
-      "tldr": "La licitación más exigente del año salió bien: no hubo pesos liberados hacia el dólar.",
+      "title": "El riesgo país cae 107pb a 960 y perfora los 1.000 puntos",
+      "brief": "Baja de ~10% el viernes 27/11 (de 1.067 a 960) con Globales subiendo en Nueva York. Hoy los bonos abren mixtos: GD30 US$51,89 (+0,58%), GD35 US$67,68 (-0,02%).",
+      "tldr": "Primera lectura debajo de 1.000pb tras el pico de ~1.128pb: el mercado validó el alivio de la licitación.",
       "sentiment": "ro",
       "sentiment_label": "🟢 Risk-On",
-      "evento": "En la última licitación de noviembre (jueves 26/11), Finanzas recibió <strong>ofertas por $29,16 billones</strong> y adjudicó <strong>$26,71 billones</strong> frente a vencimientos de unos <strong>$25,4 billones</strong>: <strong>rollover de 104,87%</strong>. El instrumento más corto, a <strong>febrero 2027</strong>, captó <strong>$7 billones (26% del total)</strong> a <strong>2,2% TEM / 29,84% TIREA</strong>. Según la prensa, el Tesoro suma además <strong>US$774 millones</strong> de fondeo para pagos en dólares. La liquidación es el lunes 30/11.",
-      "contexto": "Era la licitación que más preocupaba por la tensión cambiaria y el riesgo país arriba de 1.000pb. Un rollover por encima de 100% significa que el Tesoro absorbió pesos en vez de liberarlos, lo que saca presión del dólar en el corto plazo. La contracara es el costo: una tasa de 2,2% mensual a tres meses, con mucha concentración en plazos cortos, deja abultados los vencimientos del primer trimestre de 2027.",
+      "evento": "Según argentinadatos, el <strong>riesgo país cerró el viernes 27/11 en 960pb</strong>, desde <strong>1.067pb</strong>: una baja de <strong>107pb (~10%)</strong>, la primera vez debajo de 1.000 desde que superó esa marca en la semana. La prensa (Dolarhoy, El Heraldo) atribuye el movimiento a una suba de <strong>~2,5% de los Globales</strong> en Nueva York al reabrir tras Thanksgiving. En el arranque de hoy (rendimientos.co/data912): <strong>GD30 US$51,89 (+0,58%)</strong>, <strong>GD29 US$51,91 (+0,50%)</strong>, <strong>GD35 US$67,68 (-0,02%)</strong>, <strong>GD41 US$64,29 (+0,83%)</strong>, <strong>AL30 US$49,96 (+0,69%)</strong> y <strong>AL35 US$64,30 (+0,40%)</strong>. Hoy además se liquida la licitación del 26/11 (rollover 104,87%).",
+      "contexto": "La semana pasada el riesgo país tocó ~1.128pb por la tensión cambiaria y la incertidumbre electoral de 2027. Que haya vuelto debajo de 1.000 en una sola rueda muestra cuánto pesaba el miedo a que el Tesoro no consiguiera renovar sus vencimientos. Igual, 960pb sigue siendo un nivel que no permite volver a emitir deuda afuera, con <strong>~US$4.370 millones</strong> a pagar en enero según la prensa.",
       "impacto": [
         {
-          "asset": "Rollover",
-          "dir": "↑ 104,87%",
+          "asset": "Riesgo país",
+          "dir": "↓ 107pb a 960 (27/11)",
           "cls": "up"
         },
         {
-          "asset": "Letra feb-27",
-          "dir": "2,2% TEM",
+          "asset": "GD30",
+          "dir": "↑ 0,58% US$51,89",
+          "cls": "up"
+        },
+        {
+          "asset": "GD35",
+          "dir": "-0,02% US$67,68",
           "cls": "neu"
-        },
-        {
-          "asset": "Fondeo USD Tesoro",
-          "dir": "↑ US$774M",
-          "cls": "up"
         }
       ]
     },
     {
       "id": 2,
-      "tag": "Argentina · Dólar · Bonos",
+      "tag": "Argentina · Dólar",
       "tag_class": "ta",
-      "title": "El oficial cae a $1.625 tras siete subas; Globales suben y el riesgo país queda en 1.067pb",
-      "brief": "BNA $1.625 (-$5), mayorista $1.601,5, MEP $1.666,4 (-1,3%), CCL $1.767,9. GD29 +3,33%, GD30 +1,76%, AL35 +1,62% (26/11).",
-      "tldr": "Primer respiro del dólar oficial en ocho ruedas, con bonos firmes en un día sin referencia externa.",
+      "title": "Oficial firme en $1.625 y financieros en baja: CCL $1.751,6, MEP $1.658,8",
+      "brief": "Mayorista $1.605, blue $1.695 (vs. $1.710). Brecha CCL/mayorista ~9,1% (vs. ~10,4% el viernes) y MEP/mayorista ~3,4%.",
+      "tldr": "Segunda rueda de calma cambiaria: la cobertura se desarma de a poco.",
       "sentiment": "ro",
       "sentiment_label": "🟢 Risk-On",
-      "evento": "Cotizaciones dolarapi: <strong>oficial BNA $1.575/$1.625</strong> (vs. $1.630), cortando la racha de <strong>siete subas seguidas</strong>; <strong>mayorista $1.592,5/$1.601,5</strong> (vs. $1.604). Esta mañana: <strong>MEP $1.666,4</strong> (vs. $1.688,7), <strong>CCL $1.767,9</strong> (sin cambios) y <strong>blue $1.710</strong>. Brecha <strong>CCL/mayorista ~10,4%</strong> y <strong>MEP/mayorista ~4,1%</strong>. Bonos el jueves (rendimientos.co): <strong>GD29 US$52,37 (+3,33%)</strong>, <strong>GD30 US$51,00 (+1,76%)</strong>, <strong>GD35 US$66,63 (+1,06%)</strong>, <strong>AL35 US$62,80 (+1,62%)</strong>, <strong>AL30 US$49,40 (+0,82%)</strong>. El <strong>riesgo país figura en 1.067pb el 26/11</strong>, igual al día previo, porque con el feriado en EE.UU. no hubo cálculo con precios externos.",
-      "contexto": "Segunda rueda de recuperación de los bonos después del pico de ~1.128pb, ahora con los Globales liderando. La baja del oficial coincide con un rollover alto y con versiones de prensa sobre intervención oficial para moderar la cobertura. Con el riesgo país congelado por el feriado, la prueba real es hoy: si el rebote local se valida cuando reabra Wall Street, el spread podría acercarse a la zona de 1.000pb.",
+      "evento": "Cotizaciones dolarapi esta mañana: <strong>oficial BNA $1.575/$1.625</strong> (sin cambios), <strong>mayorista $1.596/$1.605</strong>, <strong>MEP $1.658,8</strong> (vs. $1.666,4 el viernes, <strong>-0,5%</strong>), <strong>CCL $1.751,6</strong> (vs. $1.767,9, <strong>-0,9%</strong>) y <strong>blue $1.695</strong> (vs. $1.710). La brecha <strong>CCL/mayorista baja a ~9,1%</strong> y la <strong>MEP/mayorista a ~3,4%</strong>. Tarjeta $2.112,5; cripto $1.749,9.",
+      "contexto": "Después de siete subas seguidas del oficial, el dólar se estabilizó con la licitación por encima de 100% y la baja del riesgo país. Que el CCL ceda más que el MEP indica menos demanda de dolarización para sacar fondos afuera. La liquidación de hoy no libera pesos netos, lo que ayuda a sostener la calma en el inicio de diciembre, un mes de mayor demanda estacional de pesos.",
       "impacto": [
         {
           "asset": "Oficial BNA",
-          "dir": "↓ $1.625",
+          "dir": "$1.625 (=)",
+          "cls": "neu"
+        },
+        {
+          "asset": "CCL",
+          "dir": "↓ 0,9% $1.751,6",
           "cls": "up"
         },
         {
           "asset": "MEP",
-          "dir": "↓ 1,3% $1.666,4",
+          "dir": "↓ 0,5% $1.658,8",
           "cls": "up"
         },
         {
-          "asset": "GD30",
-          "dir": "↑ 1,76% US$51,00",
+          "asset": "Brecha CCL",
+          "dir": "↓ ~9,1%",
           "cls": "up"
-        },
-        {
-          "asset": "Riesgo país",
-          "dir": "1.067pb (sin cálculo 26/11)",
-          "cls": "neu"
         }
       ]
     },
     {
       "id": 3,
-      "tag": "EE.UU. · Mercados · Black Friday",
+      "tag": "EE.UU. · Mercados · Fed",
       "tag_class": "tb",
-      "title": "Futuros de Wall Street suben ~2% antes de una rueda corta hasta las 13 h (ET)",
-      "brief": "Nasdaq-100 lidera con los chips. Acciones cierran a las 13 h y bonos a las 14 h (ET). Último cierre: SPY US$716,70 (-0,29%), QQQ US$633,93 (-0,65%), 25/11.",
-      "tldr": "Rebote técnico en una rueda de poco volumen; los temores por la suba de tasas de la Fed siguen.",
+      "title": "Wall Street, mejor semana desde abril de 2025; futuros suben antes del empleo",
+      "brief": "Viernes (Finnhub): SPY US$728,32 (+1,62%), QQQ US$650,99 (+2,69%). En la semana, S&P 500 +5,7% y Nasdaq +6,7%. Futuros del Nasdaq-100 +0,6%/+1,2% esta mañana.",
+      "tldr": "El rebote tecnológico sigue, pero la semana trae empleo y una Fed que se espera que suba en diciembre.",
       "sentiment": "ro",
       "sentiment_label": "🟢 Risk-On",
-      "evento": "Tras el feriado de Thanksgiving, los <strong>futuros del S&amp;P 500 suben cerca de 2%</strong> y los del <strong>Nasdaq-100 entre 2,4% y 2,8%</strong> según la fuente (TipRanks, BeInCrypto, Benzinga), con los <strong>semiconductores</strong> como motor. Hoy las acciones operan <strong>hasta las 13 h (ET)</strong> y el mercado de bonos hasta las 14 h. El último cierre fue el miércoles 25/11 (Finnhub): <strong>SPY US$716,70 (-0,29%)</strong> y <strong>QQQ US$633,93 (-0,65%)</strong>. El <strong>UST 10Y figura en 4,91% en FRED (24/11)</strong>, sin datos nuevos por el feriado.",
-      "contexto": "El rebote viene después de una corrección fuerte: el Nasdaq-100 estuvo cerca de terreno bajista y los futuros del S&amp;P siguen ~8% debajo del máximo de 52 semanas. Con volumen de feriado y el PCE núcleo de 3,3% todavía fresco, la suba de 25pb de diciembre sigue en precio; un rebote de rueda corta no cambia ese escenario.",
+      "evento": "En la rueda corta de Black Friday (27/11), <strong>SPY cerró en US$728,32 (+1,62%)</strong> y <strong>QQQ en US$650,99 (+2,69%)</strong> (Finnhub). Según Yahoo Finance y CNBC, en la semana el <strong>S&amp;P 500 subió 5,7%</strong> y el <strong>Nasdaq Composite 6,7%</strong>, la mejor semana desde abril de 2025. Esta mañana los <strong>futuros del Nasdaq-100 suben entre 0,6% y 1,2%</strong> y los del <strong>S&amp;P 500 entre 0,2% y 0,55%</strong> según la fuente. El <strong>UST 10Y figura en 4,85% en FRED (25/11)</strong>, último dato disponible.",
+      "contexto": "El rebote vino después de una corrección fuerte, liderado por los semiconductores. La semana trae el informe de empleo y el mercado sigue esperando una <strong>suba de tasas de la Fed en diciembre</strong>: un dato laboral firme reforzaría ese escenario y pondría a prueba el rebote. Nvidia sigue en el foco por la investigación sobre su ex CEO.",
       "impacto": [
         {
-          "asset": "Futuros S&amp;P 500",
-          "dir": "↑ ~2%",
+          "asset": "SPY",
+          "dir": "↑ 1,62% US$728,32 (27/11)",
           "cls": "up"
         },
         {
-          "asset": "Futuros Nasdaq-100",
-          "dir": "↑ ~2,4%–2,8%",
+          "asset": "QQQ",
+          "dir": "↑ 2,69% US$650,99 (27/11)",
           "cls": "up"
         },
         {
           "asset": "UST 10Y",
-          "dir": "4,91% (24/11)",
+          "dir": "4,85% (25/11)",
           "cls": "neu"
         }
       ]
     },
     {
       "id": 4,
-      "tag": "Geopolítica · Energía",
+      "tag": "Energía · OPEP+",
       "tag_class": "tq",
-      "title": "El crudo sigue cerca de máximos del mes: Brent ~US$97 y WTI ~US$86",
-      "brief": "Precios en Asia en la mañana del viernes, según reportes de prensa. Último dato de USO: +3,29% a US$139,89 (25/11).",
-      "tldr": "La prima de riesgo de Medio Oriente no se desarma y sigue empujando las expectativas de inflación.",
-      "sentiment": "rf",
-      "sentiment_label": "🔴 Risk-Off",
-      "evento": "En la operatoria asiática del viernes el petróleo se mantiene cerca de <strong>máximos mensuales</strong>: <strong>Brent ~US$97,3</strong> y <strong>WTI entre US$85,8 y US$86,3</strong> según el reporte, con operadores citando <strong>preocupaciones de oferta</strong> tras el reclamo hutí de un ataque a la mayor refinería saudí. El último cierre de <strong>USO</strong> (miércoles) fue <strong>US$139,89 (+3,29%)</strong> según Finnhub.",
-      "contexto": "Un crudo cerca de US$97 complica a una Fed que ya sube tasas por la inflación núcleo. Para Argentina, el efecto es doble: mejora el saldo energético de Vaca Muerta (positivo para YPF, VIST y PAM), pero suma presión a la inflación global y al costo de financiamiento de emergentes.",
+      "title": "OPEP+ sin cuotas para 2027; el crudo va a su primera baja mensual desde junio",
+      "brief": "Reunión del domingo sin metas 2027 por diferencias entre miembros (Irak cuestionó la evaluación de capacidad). USO -1,52% a US$137,77 el viernes.",
+      "tldr": "Sin acuerdo de producción y con un excedente previsto por la AIE, el petróleo pierde la prima del mes.",
+      "sentiment": "mx",
+      "sentiment_label": "🟡 Mixto",
+      "evento": "La <strong>OPEP+ terminó su reunión del domingo 29/11 sin fijar cuotas para 2027</strong>: los miembros no se pusieron de acuerdo y <strong>Irak objetó la evaluación de capacidad</strong> que iba a guiar las metas (CNBC, IBTimes). Seguirán las consultas. Esta mañana el <strong>Brent opera entre ~US$91 y ~US$96</strong> según la fuente, distorsionado por el <strong>vencimiento del contrato de enero</strong> (~US$4,4 por encima de febrero); el <strong>WTI ~US$84</strong>. El crudo va camino a su <strong>primera baja mensual desde junio</strong>. El viernes, <strong>USO cayó 1,52% a US$137,77</strong> (Finnhub).",
+      "contexto": "La falta de acuerdo deja abierta la posibilidad de más oferta en 2027, justo cuando la AIE proyecta un excedente desde el cuarto trimestre. Un crudo más bajo ayuda a la Fed con la inflación, pero le quita algo de precio a las exportaciones de Vaca Muerta y a las petroleras argentinas (YPF, VIST, PAM).",
       "impacto": [
         {
           "asset": "Brent",
-          "dir": "↑ ~US$97",
-          "cls": "up"
+          "dir": "~US$91–96 (roll ene/feb)",
+          "cls": "neu"
         },
         {
           "asset": "WTI",
-          "dir": "↑ ~US$86",
-          "cls": "up"
+          "dir": "~US$84",
+          "cls": "neu"
         },
         {
           "asset": "USO",
-          "dir": "↑ 3,29% US$139,89 (25/11)",
-          "cls": "up"
+          "dir": "↓ 1,52% US$137,77 (27/11)",
+          "cls": "dn"
         }
       ]
     },
     {
       "id": 5,
-      "tag": "Commodities · Monedas",
+      "tag": "Monedas · Oro",
       "tag_class": "tg",
-      "title": "El real se aprecia 2,3% a 5,765; el euro sube a 1,098 y el yen queda en 159,3",
-      "brief": "Fixing BCE 26/11: USD/BRL 5,7651 (vs. 5,901), EUR/USD ~1,098, USD/JPY 159,26. GLD +0,61% a US$327,45 (25/11).",
-      "tldr": "Fuerte recuperación del real: buena noticia para el frente externo argentino.",
-      "sentiment": "mx",
-      "sentiment_label": "🟡 Mixto",
-      "evento": "Según el fixing del BCE del jueves 26/11 (Frankfurter): <strong>USD/BRL 5,7651</strong>, desde 5,901 el día anterior (<strong>real +2,3%</strong>); <strong>EUR/USD ~1,098</strong> (desde ~1,094) y <strong>USD/JPY 159,26</strong> (desde 159,32). En oro, el último dato es del miércoles: <strong>GLD +0,61% a US$327,45</strong> (Finnhub).",
-      "contexto": "El real recupera buena parte de lo que perdió en las últimas semanas por las dudas fiscales tras la reelección de Lula. Un dólar más débil a nivel global y un real más firme alivian la competencia cambiaria regional para Argentina, justo cuando el oficial local venía subiendo. El oro sigue funcionando como cobertura geopolítica.",
+      "title": "El real se aprecia ~2% y cierra cerca de R$5,55; el oro sube 2,1%",
+      "brief": "Cierre de mercado del 27/11 ~R$5,55 (vs. ~5,65); fixing BCE USD/BRL 5,4984. GLD +2,12% a US$334,40. EUR/USD ~1,096, USD/JPY 159,54.",
+      "tldr": "Un real más firme alivia la competencia regional para el peso argentino.",
+      "sentiment": "ro",
+      "sentiment_label": "🟢 Risk-On",
+      "evento": "El viernes 27/11 el dólar cerró en Brasil alrededor de <strong>R$5,55</strong>, desde ~R$5,65 (<strong>real +2%</strong>, según Infobae y Bloomberg Línea); el fixing del BCE (Frankfurter) marcó <strong>USD/BRL 5,4984</strong> (vs. 5,7651 el jueves). En el resto: <strong>EUR/USD ~1,096</strong> (vs. ~1,098) y <strong>USD/JPY 159,54</strong> (vs. 159,26). El <strong>oro</strong> subió con fuerza: <strong>GLD +2,12% a US$334,40</strong> (Finnhub).",
+      "contexto": "El real recupera terreno después de semanas de presión por las dudas fiscales tras la reelección de Lula. Para Argentina, un real más firme reduce el atraso cambiario relativo y mejora la competitividad frente a Brasil. El yen cerca de 160 sigue siendo un punto de tensión para Japón.",
       "impacto": [
         {
           "asset": "USD/BRL",
-          "dir": "↓ 2,3% 5,765",
+          "dir": "↓ ~2% ~5,55",
           "cls": "up"
-        },
-        {
-          "asset": "EUR/USD",
-          "dir": "↑ ~1,098",
-          "cls": "neu"
         },
         {
           "asset": "GLD",
-          "dir": "↑ 0,61% US$327,45 (25/11)",
+          "dir": "↑ 2,12% US$334,40 (27/11)",
           "cls": "up"
+        },
+        {
+          "asset": "USD/JPY",
+          "dir": "↑ 159,54",
+          "cls": "neu"
         }
       ]
     }
   ],
   "tensiones": [
     {
-      "label": "Rollover alto, tasa alta",
-      "texto": "El Tesoro renovó 104,87% y absorbió pesos, pero pagando 2,2% mensual y concentrando en plazos cortos. Se compra calma cambiaria hoy a cambio de un muro de vencimientos en el primer trimestre de 2027."
+      "label": "960pb no alcanza",
+      "texto": "El riesgo país perforó los 1.000pb, pero sigue muy lejos de un nivel que permita refinanciar afuera los ~US$4.370 millones de enero. El alivio depende de que la calma cambiaria se sostenga."
     },
     {
-      "label": "Riesgo país congelado",
-      "texto": "El 1.067pb del 26/11 no incorpora el rebote de los Globales del jueves porque no hubo precios externos. La reapertura de Wall Street hoy, en rueda corta, define si el alivio local se confirma."
+      "label": "Rebote vs. Fed",
+      "texto": "Wall Street tuvo su mejor semana desde abril de 2025, pero el mercado sigue esperando una suba de tasas en diciembre. Un dato de empleo firme esta semana puede cortar el rebote."
     },
     {
-      "label": "Rebote de acciones vs. Fed",
-      "texto": "Los futuros suben ~2% con volumen de feriado, mientras el PCE núcleo de 3,3% y el crudo cerca de US$97 sostienen la suba de tasas de diciembre. El rebote puede ser frágil."
+      "label": "OPEP+ dividida",
+      "texto": "Sin cuotas para 2027 y con excedente previsto por la AIE, el crudo pierde soporte; bueno para la inflación global, malo para el precio de exportación de Vaca Muerta."
     }
   ],
   "correlaciones": [
     {
-      "par": "Oficial vs. rollover",
-      "texto": "El oficial cortó siete subas el mismo día en que el Tesoro renovó más de 100%: menos pesos sueltos se traducen en menos demanda de cobertura."
+      "par": "Riesgo país vs. CCL",
+      "texto": "El riesgo país cayó ~10% y el CCL bajó 0,9%: menos miedo a un evento de deuda reduce la demanda de dolarización vía bonos."
     },
     {
-      "par": "USD/BRL vs. MEP",
-      "texto": "El real se apreció 2,3% y el MEP bajó 1,3%: la presión regional sobre el peso afloja en paralelo."
+      "par": "USD/BRL vs. brecha",
+      "texto": "El real se apreció ~2% y la brecha CCL/mayorista bajó a ~9,1%: la presión regional sobre el peso afloja en paralelo."
     },
     {
-      "par": "Petróleo vs. tasas",
-      "texto": "El crudo cerca de máximos del mes y el UST 10Y en 4,91% van en la misma dirección: más inflación esperada, más tasa."
+      "par": "Petróleo vs. oro",
+      "texto": "El viernes USO cayó 1,52% y GLD subió 2,12%: el mercado deja de cubrirse con crudo y se refugia en oro ante un dólar más débil."
     }
   ],
-  "bottom_line": "Viernes de rueda corta: <strong>Wall Street reabre hasta las 13 h (ET)</strong> con <strong>futuros subiendo ~2%</strong> tras la corrección, aunque el <strong>crudo cerca de US$97</strong> y el PCE núcleo de 3,3% mantienen viva la suba de la Fed en diciembre. <strong>Para Argentina</strong>, la semana cierra con señales de alivio: el Tesoro <strong>renovó el 104,87%</strong> en la licitación más exigente del año, el <strong>oficial bajó a $1.625</strong> después de siete subas, el MEP cedió 1,3% y los Globales subieron hasta 3,3%. El <strong>riesgo país sigue en 1.067pb</strong> sin cálculo nuevo por el feriado, así que hoy es la prueba: si el rebote se valida con precios externos y el real sigue firme, el spread puede acercarse a 1.000pb. El costo queda en la tasa de 2,2% mensual y en los vencimientos concentrados de comienzos de 2027."
+  "bottom_line": "Arranca diciembre con viento a favor: <strong>Wall Street cerró su mejor semana desde abril de 2025</strong> (S&amp;P 500 +5,7%) y los futuros siguen arriba, aunque el informe de empleo y la <strong>suba de tasas esperada de la Fed</strong> ponen a prueba el rebote. La OPEP+ no acordó cuotas para 2027 y el crudo va a su primera baja mensual desde junio. <strong>Para Argentina</strong>, el dato clave es el <strong>riesgo país en 960pb</strong>, 107pb menos en una sola rueda y por debajo de 1.000 por primera vez en la semana, con el <strong>oficial estable en $1.625</strong>, el <strong>CCL en $1.751,6</strong> y la brecha bajando a ~9,1%. Hoy se liquida la licitación con rollover de 104,87%, sin liberar pesos netos. El desafío sigue siendo el mismo: con 960pb no hay acceso a los mercados para pagar los ~US$4.370 millones de enero, así que el Tesoro necesita que la calma cambiaria y la baja del riesgo país se sostengan en diciembre."
 }
