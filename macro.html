@@ -169,6 +169,23 @@ footer{border-top:1px solid var(--br);padding:12px 44px;background:var(--nv2);di
 .at-why{font-size:11px;line-height:1.55;color:rgba(242,239,232,.66);margin-top:10px;border-top:1px solid var(--ft);padding-top:8px;}
 .at-why b{color:var(--wh);font-weight:500;}
 .at-disc{font-size:10px;color:var(--dm);margin:-10px 0 20px;}
+.at-r.ctx .at-bar i{background:var(--dm)!important;opacity:.55;}
+.at-r.ctx .at-n{color:var(--dm);}
+.at-ctx{font-size:8.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dm);border:1px solid var(--ft);padding:1px 5px;margin-left:6px;vertical-align:1px;}
+.cmp-t td.ctx{color:var(--dm)!important;opacity:.75;}
+.cf{margin-top:20px;background:var(--nv3);border:1px solid var(--br);}
+.cf>summary{cursor:pointer;list-style:none;padding:14px 20px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;}
+.cf>summary::-webkit-details-marker{display:none;}
+.cf>summary h3{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:var(--dm);font-weight:400;margin:0;}
+.cf>summary .t{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--wh);}
+.cf>summary .ar{margin-left:auto;font-size:11px;color:var(--gd);}
+.cf[open]>summary .ar{transform:rotate(180deg);}
+.cf-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--br);border-top:1px solid var(--br);}
+.cf-i{background:var(--nv3);padding:16px 20px;min-width:0;}
+.cf-i h4{font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gd);font-weight:500;margin:0 0 8px;}
+.cf-i p{font-size:12px;line-height:1.6;color:rgba(242,239,232,.78);margin:0 0 6px;}
+.cf-i b{color:var(--wh);font-weight:500;}
+.cf-n{font-size:10px;color:var(--dm);padding:10px 20px 14px;border-top:1px solid var(--br);}
 .cmp-t{width:100%;border-collapse:collapse;font-size:12.5px;}
 .cmp-t th{font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dm);font-weight:400;text-align:right;padding:8px 10px;border-bottom:1px solid var(--br);}
 .cmp-t th:first-child,.cmp-t td:first-child{text-align:left;}
@@ -1041,28 +1058,28 @@ function atrCalc(cc){
 function atrHTML(cc){
   var R;try{R=atrCalc(cc);}catch(err){console.error('atractivo',err);return '';}
   var col={g:'#5cbf8a',a:'#c9a84c',r:'#d95f5f'};
-  var bar=function(n,s){var lb=atr_lab(s);return '<div class="at-r"><span>'+n+'</span><div class="at-bar"><i style="width:'+s+'%;background:'+col[lb[1]]+'"></i></div><span class="at-n '+lb[1]+'">'+s+'</span></div>';};
+  var bar=function(n,s,ctx){var lb=atr_lab(s);return '<div class="at-r'+(ctx?' ctx':'')+'"'+(ctx?' title="Contexto: en el backtest 2011&ndash;2026 esta nota no anticip&oacute; el retorno de las acciones"':'')+'><span>'+n+(ctx?'<span class="at-ctx">contexto</span>':'')+'</span><div class="at-bar"><i style="width:'+s+'%;background:'+col[lb[1]]+'"></i></div><span class="at-n '+lb[1]+'">'+s+'</span></div>';};
   var head=function(t,s){var lb=atr_lab(s);return '<div class="at-hd"><h3>'+t+'</h3><span class="at-l '+lb[1]+'">'+lb[0]+'</span><span class="at-g '+lb[1]+'">'+s+'</span></div>';};
   var pts=function(L){return L.map(function(z){return z[0]+' <b>'+(z[1]>0?'+':'')+(z[1]===0?'0':z[1]).toString().replace('-','&minus;')+'</b>';}).join(' &middot; ');};
   var m=R.mac,p=R.pre;
-  var h='<div class="at-w"><div class="at-bx">'+head('Atractivo &middot; solo macro',m.g)+bar('Bonos',m.b)+bar('Acciones',m.a)+bar('Moneda',m.m)+
-    '<div class="at-why"><b>Bonos:</b> '+pts(m.B)+'<br><b>Acciones:</b> '+pts(m.A)+'<br><b>Moneda:</b> '+pts(m.M)+'</div></div>';
-  h+=p?'<div class="at-bx">'+head('Atractivo &middot; con precio',p.g)+bar('Bonos',p.b)+bar('Acciones',p.a)+bar('Moneda',p.m)+
-    '<div class="at-why"><b>Bonos:</b> '+p.tb+' ('+(p.vb>0?'+':'')+p.vb+')<br><b>Acciones:</b> '+p.ta+(p.va!=null?' ('+(p.va>0?'+':'')+p.va+')':'')+'<br><b>Moneda:</b> '+p.tm+(p.vm!=null?' ('+(p.vm>0?'+':'')+p.vm+')':'')+
+  var h='<div class="at-w"><div class="at-bx">'+head('Atractivo &middot; solo macro',m.g)+bar('Bonos',m.b)+bar('Acciones',m.a,1)+bar('Moneda',m.m)+
+    '<div class="at-why"><b>Bonos:</b> '+pts(m.B)+'<br><b>Acciones (contexto):</b> '+pts(m.A)+'<br><b>Moneda:</b> '+pts(m.M)+'</div></div>';
+  h+=p?'<div class="at-bx">'+head('Atractivo &middot; con precio',p.g)+bar('Bonos',p.b)+bar('Acciones',p.a,1)+bar('Moneda',p.m)+
+    '<div class="at-why"><b>Bonos:</b> '+p.tb+' ('+(p.vb>0?'+':'')+p.vb+')<br><b>Acciones (contexto):</b> '+p.ta+(p.va!=null?' ('+(p.va>0?'+':'')+p.va+')':'')+'<br><b>Moneda:</b> '+p.tm+(p.vm!=null?' ('+(p.vm>0?'+':'')+p.vm+')':'')+
     '<br><span style="color:var(--dm)">Precios al '+p.upd.split('-').reverse().join('/')+'. Mitad macro, mitad valuaci&oacute;n.</span></div></div>':
     '<div class="at-bx"><div class="at-hd"><h3>Atractivo &middot; con precio</h3></div><div class="at-why">Sin datos de precio para este pa&iacute;s.</div></div>';
-  h+='</div><div class="at-disc">0&ndash;100: 50 = neutral. Indicador anal&iacute;tico que resume la situaci&oacute;n econ&oacute;mica y la valuaci&oacute;n; no es una recomendaci&oacute;n de inversi&oacute;n. <a href="javascript:go(\'cmp\')" style="color:var(--gd)">Comparar pa&iacute;ses &rarr;</a></div>';
+  h+='</div><div class="at-disc">0&ndash;100: 50 = neutral. Indicador anal&iacute;tico que resume la situaci&oacute;n econ&oacute;mica y la valuaci&oacute;n; no es una recomendaci&oacute;n de inversi&oacute;n. Backtest 2011&ndash;2026: la nota de <b>acciones</b> no anticip&oacute; retornos (ni por el nivel ni por el cambio de la macro), por eso se muestra como contexto; la de <b>bonos con precio</b> s&iacute; anticip&oacute;. <a href="javascript:go(\'cmp\')" style="color:var(--gd)">Comparar pa&iacute;ses &rarr;</a></div>';
   return h;
 }
 function buildCMP(){
   var L=['us','br','cn','jp'],rows=L.map(function(cc){var r=null;try{r=atrCalc(cc);}catch(e){console.error(e);}return {cc:cc,r:r};}).filter(function(z){return z.r;});
   $('kstrip').innerHTML='';
   $('tabrow').innerHTML=tabs(['Comparar pa&iacute;ses'],'cmp');
-  var cell=function(s){if(s==null)return '<td>&mdash;</td>';var lb=atr_lab(s);return '<td class="sc '+lb[1]+'">'+s+'</td>';};
+  var cell=function(s,ctx){if(s==null)return '<td>&mdash;</td>';var lb=atr_lab(s);return '<td class="sc '+lb[1]+(ctx?' ctx':'')+'">'+s+'</td>';};
   var nm=function(cc){return ctries[cc].f+' '+ctries[cc].n;};
   var sorted=function(k1,k2){return rows.slice().sort(function(a,b){var x=a.r[k1]?a.r[k1][k2]:-1,y=b.r[k1]?b.r[k1][k2]:-1;return y-x;});};
-  var tbl=function(k){return '<table class="cmp-t"><thead><tr><th>Pa&iacute;s</th><th>General</th><th>Bonos</th><th>Acciones</th><th>Moneda</th></tr></thead><tbody>'+
-    sorted(k,'g').map(function(z){var o=z.r[k];return '<tr style="cursor:pointer" onclick="go(\''+z.cc+'\')"><td>'+nm(z.cc)+'</td>'+cell(o&&o.g)+cell(o&&o.b)+cell(o&&o.a)+cell(o&&o.m)+'</tr>';}).join('')+'</tbody></table>';};
+  var tbl=function(k){return '<table class="cmp-t"><thead><tr><th>Pa&iacute;s</th><th>General</th><th>Bonos</th><th>Acciones <span class="at-ctx">contexto</span></th><th>Moneda</th></tr></thead><tbody>'+
+    sorted(k,'g').map(function(z){var o=z.r[k];return '<tr style="cursor:pointer" onclick="go(\''+z.cc+'\')"><td>'+nm(z.cc)+'</td>'+cell(o&&o.g)+cell(o&&o.b)+cell(o&&o.a,1)+cell(o&&o.m)+'</tr>';}).join('')+'</tbody></table>';};
   var pt='<table class="cmp-t"><thead><tr><th>Pa&iacute;s</th><th>PER</th><th>Rinde acciones</th><th>10 a&ntilde;os</th><th>Tasa real 10a</th><th>Prima acciones</th><th>TCR vs 10a</th></tr></thead><tbody>'+
     rows.map(function(z){var p=z.r.pre&&z.r.pre.pr;if(!p)return '';var ey=p.pe?100/p.pe:null,dv=p.reer&&p.reer10?(p.reer/p.reer10-1)*100:null;
       return '<tr><td>'+nm(z.cc)+'</td><td>'+(p.pe?pu_f(p.pe):'&mdash;')+'</td><td>'+(ey?pu_f(ey)+'%':'&mdash;')+'</td><td>'+pu_f(p.y10,2)+'%</td><td>'+pu_f(p.r10,2)+'%</td><td>'+(ey?pu_s(ey-p.r10,1)+' pp':'&mdash;')+'</td><td>'+(dv!=null?pu_s(dv,0)+'%':'&mdash;')+'</td></tr>';}).join('')+'</tbody></table>';
@@ -1070,8 +1087,63 @@ function buildCMP(){
     '<div class="pu-dx"><div class="pu-top"><span class="pu-k">Atractivo para invertir &middot; comparaci&oacute;n</span></div><div class="pu-h">D&oacute;nde est&aacute;n las mejores condiciones hoy</div><div class="pu-p">Notas 0&ndash;100 (50 = neutral) armadas con el Pulso de cada pa&iacute;s. <b>Solo macro</b> mira la situaci&oacute;n econ&oacute;mica; <b>con precio</b> suma la valuaci&oacute;n (mitad y mitad). Tocar un pa&iacute;s abre su Resumen. Europa se suma cuando tenga su Pulso.</div></div>'+
     '<div class="at-w"><div class="at-bx cmp-wrap"><div class="at-hd"><h3>Solo macro</h3></div>'+tbl('mac')+'</div><div class="at-bx cmp-wrap"><div class="at-hd"><h3>Con precio</h3></div>'+tbl('pre')+'</div></div>'+
     '<div class="at-bx cmp-wrap" style="margin-bottom:20px"><div class="at-hd"><h3>Datos de precio</h3></div>'+pt+'<div class="at-why">PER de los &uacute;ltimos 12 meses de los ETF MSCI de cada pa&iacute;s (SPY para EE.UU.), Yahoo Finance. Tasa real: TIPS (EE.UU.), Tesouro IPCA+ 2035 (Brasil); China y Jap&oacute;n = tasa nominal menos inflaci&oacute;n de 12 meses. Prima = rendimiento de las ganancias (1/PER) menos tasa real. TCR = tipo de cambio real efectivo del BIS vs su promedio de 10 a&ntilde;os (+ = moneda cara).</div></div>'+
-    '<div class="pu-foot">C&oacute;mo se calcula: cada pilar del Pulso suma entre &minus;2 y +2 puntos seg&uacute;n el activo. <b>Bonos</b>: tasa real vs neutral, inflaci&oacute;n y su direcci&oacute;n, ciclo de tasas, crecimiento (m&aacute;s d&eacute;bil = mejor para bonos) y fiscal. <b>Acciones</b>: nivel y direcci&oacute;n del crecimiento, empleo o consumo, tasas, inflaci&oacute;n y PMI. <b>Moneda</b>: comercio exterior, tasa real (atrae capitales), inflaci&oacute;n, crecimiento y fiscal. Nota = 50 + 25 &times; promedio. <b>Valuaci&oacute;n</b>: bonos = tasa real 10 a&ntilde;os vs neutral + 0,5 pp; acciones = prima (&ge;5 pp +2 &hellip; &lt;0,5 pp &minus;2); moneda = tipo de cambio real vs promedio de 10 a&ntilde;os (&minus;15% o m&aacute;s barato +2 &hellip; +15% m&aacute;s caro &minus;2). Indicador anal&iacute;tico; no es una recomendaci&oacute;n de inversi&oacute;n.</div>');
+    '<div class="pu-foot">C&oacute;mo se calcula: cada pilar del Pulso suma entre &minus;2 y +2 puntos seg&uacute;n el activo. <b>Bonos</b>: tasa real vs neutral, inflaci&oacute;n y su direcci&oacute;n, ciclo de tasas, crecimiento (m&aacute;s d&eacute;bil = mejor para bonos) y fiscal. <b>Acciones</b>: nivel y direcci&oacute;n del crecimiento, empleo o consumo, tasas, inflaci&oacute;n y PMI. <b>Moneda</b>: comercio exterior, tasa real (atrae capitales), inflaci&oacute;n, crecimiento y fiscal. Nota = 50 + 25 &times; promedio. <b>Backtest 2011&ndash;2026</b>: la nota de acciones no anticip&oacute; retornos y se muestra como contexto; la de bonos con precio s&iacute; anticip&oacute;. <b>Valuaci&oacute;n</b>: bonos = tasa real 10 a&ntilde;os vs neutral + 0,5 pp; acciones = prima (&ge;5 pp +2 &hellip; &lt;0,5 pp &minus;2); moneda = tipo de cambio real vs promedio de 10 a&ntilde;os (&minus;15% o m&aacute;s barato +2 &hellip; +15% m&aacute;s caro &minus;2). Indicador anal&iacute;tico; no es una recomendaci&oacute;n de inversi&oacute;n.</div>');
   showTab(0,'cmp');
+}
+// ══ CÓMO FUNCIONA CADA PAÍS (30/11/2026) ══ Texto fijo: instituciones y reglas que cambian poco. Revisar si cambia una regla
+// (meta de inflación, régimen fiscal o cambiario). Los números del momento están en el Pulso y en las pestañas.
+var PAIS_INFO={
+  us:{t:'Estados Unidos',
+    mon:['<b>Reserva Federal (Fed)</b>, independiente del gobierno, con un <b>mandato doble</b>: máximo empleo y precios estables. La meta es 2% de inflación medida con el <b>PCE</b> (no con el CPI, que es el que más se cita).',
+         'Decide el <b>FOMC</b> en 8 reuniones por año. Votan 12: los 7 gobernadores, el presidente de la Fed de Nueva York y 4 de los otros 11 presidentes regionales, que rotan cada año. Fija un <b>rango de 25 pb</b> para la tasa de fondos federales y además maneja el tamaño de su balance (compras de bonos o QT).'],
+    fis:['El presupuesto lo aprueba el <b>Congreso</b>; el año fiscal va de octubre a septiembre. Hay un <b>techo de deuda</b> legal que el Congreso tiene que subir o suspender, y cada negociación genera ruido de mercado.',
+         'Déficit alto y persistente aun con la economía creciendo, y deuda en manos del público cerca del 100% del PIB. Los intereses ya pesan más que el gasto en defensa.'],
+    fx:['<b>Flotación libre.</b> El dólar es la moneda de reserva mundial y el Tesoro es el activo libre de riesgo de referencia: en crisis globales el dólar y los Treasuries suelen subir.',
+        'Las intervenciones cambiarias son rarísimas y las decide el Tesoro, no la Fed.'],
+    par:['El dato que más mueve al mercado es el <b>informe de empleo</b> (primer viernes de cada mes), junto con el CPI.',
+         'El crecimiento se informa <b>trimestral anualizado</b>: un 2% equivale a un ~0,5% trimestral.'],
+    ind:'Usa el PCE contra la meta del 2% y una tasa real neutral cercana a 0%. La moneda se mide con el índice amplio del dólar.'},
+  br:{t:'Brasil',
+    mon:['<b>Banco Central do Brasil (BCB)</b>, con <b>autonomía formal desde 2021</b>: los mandatos del presidente y los directores no coinciden con el del presidente de la Nación. Decide el <b>Copom</b> en 8 reuniones por año (cada ~45 días).',
+         'Meta de inflación <b>3% con tolerancia de ±1,5 pp</b> (techo 4,5%), fijada por el Consejo Monetario Nacional. Desde 2025 la meta es <b>continua</b>: se incumple si la inflación pasa 6 meses seguidos fuera de la banda. Instrumento: la <b>tasa SELIC</b>.',
+         'La tasa real es de las más altas del mundo. Parte de la explicación: buena parte de la deuda está atada a la SELIC (LFT), así que subir la tasa también encarece al Tesoro.'],
+    fis:['Desde 2023 rige el <b>marco fiscal</b> (arcabouço), que reemplazó al techo de gasto: el gasto puede crecer el 70% de lo que crece la recaudación, entre 0,6% y 2,5% real por año, con una meta de resultado primario con banda de ±0,25 pp del PIB.',
+         'El dato a mirar es la <b>deuda bruta del gobierno general</b> (DBGG). Con primario cerca del equilibrio pero intereses de 7&ndash;8% del PIB, el déficit nominal es alto y la deuda sube.'],
+    fx:['<b>Flotación</b> con intervenciones del BCB, sobre todo con <b>swaps cambiarios</b> (cobertura en reales atada al dólar) y subastas de dólares. Reservas holgadas.',
+        'El real es muy sensible a los <b>commodities</b> (soja, mineral de hierro, petróleo) y al ruido fiscal o electoral.'],
+    par:['Economía muy <b>indexada</b>: salario mínimo, jubilaciones y contratos ajustan por inflación pasada, lo que hace más lenta la baja de la inflación.',
+         'El IPCA se publica cerca del día 10 y hay un adelanto a mitad de mes (IPCA-15). El PIB sale unos dos meses después de cerrado el trimestre.'],
+    ind:'Usa el IPCA contra la meta de 3% (techo 4,5%), una tasa real neutral de ~5% (estimación del BCB) y suma el pilar fiscal.'},
+  cn:{t:'China',
+    mon:['El <b>Banco Popular de China (PBOC)</b> no es independiente: responde al Consejo de Estado y sus prioridades las define el Partido. Tiene varios objetivos a la vez: precios, crecimiento, empleo y estabilidad financiera y cambiaria.',
+         'La tasa de política principal es la <b>repo inversa a 7 días</b>. La que sigue la economía es la <b>LPR</b> (Loan Prime Rate) a 1 y 5 años, que fijan los bancos el día 20 de cada mes en base a esa tasa. Otros instrumentos: el <b>encaje bancario</b> (RRR), líneas de crédito a bancos y la «guía de ventanilla» (sugerencias directas sobre a quién prestar).'],
+    fis:['El déficit oficial es moderado, pero mucho gasto pasa <b>fuera del presupuesto</b>: bonos especiales del gobierno central y de las provincias y deuda de los <b>vehículos de financiamiento locales</b> (LGFV). Contando todo, el FMI estima una deuda pública muy superior a la oficial.',
+         'Las <b>metas del año</b> (crecimiento, déficit y bonos especiales) se anuncian en marzo en la Asamblea Popular Nacional. Sirven de guía de cuánto estímulo habrá.'],
+    fx:['<b>Flotación administrada</b>: cada mañana el PBOC fija una tasa central (fixing) y el yuan puede moverse hasta 2% de ese valor en el mercado local (CNY). Afuera opera el CNH, más libre.',
+        'Hay <b>control de capitales</b>, así que la tasa de interés atrae menos flujos que en otros países y el tipo de cambio responde más a la política oficial.'],
+    par:['El Año Nuevo Lunar mueve los datos: varias series de <b>enero y febrero</b> se publican juntas.',
+         'Desde 2021 hay una <b>crisis inmobiliaria</b> (caída de ventas, construcción y precios de viviendas) que frena el consumo. La inflación baja suele ser señal de <b>demanda débil</b>, no de éxito antiinflacionario.',
+         'Superávit comercial muy alto: la industria compensa con exportaciones lo que no absorbe el consumo interno.'],
+    ind:'Usa el PIB contra la meta oficial (4,5&ndash;5%), las ventas minoristas como pilar de consumo y suma los PMI oficiales. La inflación cerca de 0% hoy suma puntos, y el backtest mostró que eso engaña.'},
+  jp:{t:'Japón',
+    mon:['<b>Banco de Japón (BOJ)</b>, independiente, con meta de <b>2% de inflación estable</b>. El Comité de Política decide en 8 reuniones por año, y en 4 de ellas publica su informe de perspectivas con proyecciones.',
+         'Tras décadas de deflación aplicó <b>tasa negativa</b> (−0,1%, 2016&ndash;2024) y <b>control de la curva</b> (fijaba la tasa a 10 años). Salió de los dos en marzo de 2024 y desde entonces sube la tasa de a poco y reduce sus compras de bonos.',
+         'El BOJ estima una tasa real neutral <b>muy baja</b>, entre −1% y +0,5%, así que aun con subas la política sigue siendo expansiva.'],
+    fis:['La <b>deuda pública más alta del mundo desarrollado</b>, más de 200% del PIB. Se sostiene porque está casi toda en manos locales: el BOJ tiene cerca de la mitad de los bonos y el resto lo tienen bancos, aseguradoras y fondos de pensión.',
+         'Con tasas en alza el costo de la deuda empieza a subir, y por eso el mercado sigue de cerca la tasa a 10 años (JGB) y los presupuestos extra.'],
+    fx:['<b>Flotación libre.</b> Las intervenciones las decide el <b>Ministerio de Finanzas</b>, no el BOJ: compró yenes en 2022 y 2024 cuando la moneda se debilitó rápido.',
+        'Por sus tasas bajas, el yen es la moneda de financiamiento del <b>carry trade</b> global: en momentos de pánico suele apreciarse.'],
+    par:['La inflación de referencia es el IPC <b>sin alimentos frescos</b> (el «core» japonés). También se mira el «core-core», que excluye además la energía.',
+         'Los salarios se negocian una vez por año, en primavera (<b>shunto</b>). Es el dato que el BOJ mira para saber si la inflación va a durar.',
+         'El PIB se informa <b>trimestral anualizado</b> y suele tener revisiones grandes entre la primera y la segunda estimación.'],
+    ind:'Usa el IPC general contra la meta de 2%, el núcleo sin alimentos frescos para la tasa real y la neutral del BOJ (punto medio −0,25%).'}
+};
+function cfHTML(cc){
+  var I=PAIS_INFO[cc];if(!I)return '';
+  var bx=function(t,L){return L&&L.length?'<div class="cf-i"><h4>'+t+'</h4>'+L.map(function(x){return '<p>'+x+'</p>';}).join('')+'</div>':'';};
+  return '<details class="cf"><summary><h3>Cómo funciona</h3><span class="t">'+I.t+': política monetaria, fiscal y cambiaria</span><span class="ar">&#9662;</span></summary>'+
+    '<div class="cf-g">'+bx('Política monetaria',I.mon)+bx('Política fiscal',I.fis)+bx('Tipo de cambio',I.fx)+bx('Particularidades',I.par)+'</div>'+
+    '<div class="cf-n"><b style="color:var(--wh);font-weight:500">Cómo lo lee el indicador:</b> '+I.ind+'</div></details>';
 }
 function pulsoHTML(cc){
   var K=PULSO_CFG[cc],d,P,T;
@@ -1099,6 +1171,7 @@ function pulsoHTML(cc){
   var ph=prox.length?prox.map(function(e){return '<div class="pu-ev"><span class="dt">'+e.d.slice(8)+'/'+e.d.slice(5,7)+'</span><div><div>'+e.n.replace(/&#9733;\s*/,'')+'</div><div class="w">'+e.det+'</div></div></div>';}).join(''):
     '<div class="pu-ev"><div class="w">Sin fechas cargadas: sumar al calendario (CAL_EVENTS).</div></div>';
   h+='<div class="pu-b"><div class="pu-bx"><h3>Qu&eacute; cambi&oacute; con el &uacute;ltimo dato</h3>'+cam+'</div><div class="pu-bx"><h3>Qu&eacute; mirar</h3>'+ph+'</div></div>';
+  h+=cfHTML(cc);
   h+='<div class="pu-foot">C&oacute;mo se calcula: <b>crecimiento</b> = PIB real '+(K.gdpM==='yoy'?'interanual':'trimestral anualizado')+(K.potR?' vs meta oficial ('+pu_f(K.potR[0])+'&ndash;'+pu_f(K.potR[1])+'%)':' vs ritmo normal (~'+pu_f(K.pot)+'%)')+' y vs promedio del &uacute;ltimo a&ntilde;o'+(K.ind?'; si la '+K.indN+' promedia ca&iacute;das en los &uacute;ltimos 3 meses, se marca &laquo;pierde impulso&raquo;':'')+'. <b>Inflaci&oacute;n</b> = '+K.inflN+' a/a vs meta '+pu_f(K.meta)+'%'+(K.techo!=null?' (techo '+pu_f(K.techo)+'%)':'')+'; la direcci&oacute;n sale '+(K.infDir==='yoy'?'del cambio del dato anual en 3 meses (el dato mensual no viene desestacionalizado)':'del ritmo de 3 meses anualizado')+(K.ppi?'; aparte se muestran los precios mayoristas (IPM)':'')+(K.empM==='ret'?'. <b>Consumo</b> = ventas minoristas a/a, promedio de 3 meses (&gt;4% firme, 2&ndash;4% moderado, &lt;2% d&eacute;bil)':'. <b>Empleo</b> = '+(K.empM==='ur'?'desempleo vs m&iacute;nimo de 12 meses y vs un a&ntilde;o atr&aacute;s':'desempleo vs m&iacute;nimo de 12 meses y creaci&oacute;n de empleo promedio de 3 meses'))+'. <b>Pol&iacute;tica</b> = '+K.tasaN+' menos '+(K.core?K.inflN+' '+(K.coreN||'n&uacute;cleo'):K.inflN+' 12 meses')+' (tasa real)'+(K.rnTxt?' comparada con la tasa real neutral que estima el banco central ('+K.rnTxt+')':K.rn?' comparada con una tasa real neutral de ~'+pu_f(K.rn)+'%':'')+' y cambio en 3 meses.'+(K.fis?' <b>Fiscal</b> = resultado primario de 12 meses en % del PIB (y su cambio en 3 meses), intereses, d&eacute;ficit nominal y deuda bruta del gobierno general; &laquo;Deuda en alza&raquo; = +2 pp o m&aacute;s en un a&ntilde;o.':'')+(K.pmi?' <b>PMI</b> = PMI manufacturero oficial (NBS), promedio de 3 meses: &gt;50,5 expansi&oacute;n, 49,5&ndash;50,5 estancada, &lt;49,5 contracci&oacute;n.':'')+' <b>Externo</b> = saldo comercial promedio de 3 meses vs un a&ntilde;o atr&aacute;s. L&iacute;nea punteada = meta o referencia. &laquo;Dato viejo&raquo; = la serie no se actualiz&oacute; en el plazo normal. Se recalcula solo con cada dato nuevo.</div>';
   return h;
 }
