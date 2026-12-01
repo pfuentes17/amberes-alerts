@@ -194,6 +194,12 @@ footer{border-top:1px solid var(--br);padding:12px 44px;background:var(--nv2);di
 .cf-i h4{font-size:9px;letter-spacing:1.6px;text-transform:uppercase;color:var(--gd);font-weight:500;margin:0 0 8px;}
 .cf-i p{font-size:12px;line-height:1.6;color:rgba(242,239,232,.78);margin:0 0 6px;}
 .cf-i b{color:var(--wh);font-weight:500;}
+.cf-w{grid-column:1/-1;}
+.cf-t{width:100%;border-collapse:collapse;font-size:11.5px;line-height:1.5;color:rgba(242,239,232,.78);}
+.cf-t th{text-align:left;font-size:8.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--dm);font-weight:500;padding:6px 10px 6px 0;border-bottom:1px solid var(--br);}
+.cf-t td{padding:8px 10px 8px 0;border-bottom:1px solid rgba(242,239,232,.06);vertical-align:top;}
+.cf-t td:first-child{white-space:nowrap;}
+@media (max-width:700px){.cf-t{min-width:640px;}}
 .cf-n{font-size:10px;color:var(--dm);padding:10px 20px 14px;border-top:1px solid var(--br);}
 .cf.at-gd{margin:0 0 20px;}
 .gd-esc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px;}
@@ -1234,11 +1240,93 @@ var PAIS_INFO={
          'Las grandes empresas del <b>FTSE 100</b> venden la mayor parte afuera del pa&iacute;s: la bolsa brit&aacute;nica depende m&aacute;s del mundo y de la libra que de la econom&iacute;a local.'],
     ind:'Usa el PIB a/a contra un potencial de ~1,5%, el PIB mensual como dato m&aacute;s nuevo, el IPC contra la meta del 2%, el n&uacute;cleo para la tasa real y una neutral real estimada en ~0,75% (el BoE no publica una cifra). La tasa real a 10 a&ntilde;os es la del gilt indexado, que se mide contra el RPI: como el RPI suele dar m&aacute;s alto que el IPC, esa tasa real queda algo subestimada.'}
 };
+// ══ QUIÉN DECIDE QUÉ Y CON QUÉ LÍMITES (01/12/2026) ══ Texto fijo, institucional. Revisar si cambia una ley, una regla fiscal
+// o el calendario electoral. Filas de quien: [área, quién decide, cómo se nombra y cuánto dura, qué maneja].
+var PAIS_GOB={
+  us:{
+    quien:[
+      ['Tasa de interés','Reserva Federal (FOMC)','7 gobernadores nombrados por el Presidente con acuerdo del Senado, por 14 años escalonados; el presidente de la Fed, 4 años renovables. Los presidentes de las Fed regionales los eligen sus directorios con aprobación de la Junta.','Tasa de fondos federales, compras o ventas de bonos (balance) y préstamos de emergencia a bancos.'],
+      ['Presupuesto e impuestos','Congreso (Cámara de Representantes y Senado) y Presidente','Cámara: 2 años. Senado: 6 años, se renueva un tercio cada 2. Presidente: 4 años, máximo dos mandatos.','Gasto, impuestos y déficit. El Presidente puede vetar; el Congreso puede insistir con dos tercios.'],
+      ['Deuda','Tesoro (Secretario del Tesoro, del gabinete)','Lo elige el Presidente con acuerdo del Senado.','Emite los Treasuries, dentro del techo de deuda que fija el Congreso.'],
+      ['Tipo de cambio','Tesoro, con la Fed de Nueva York como agente','—','Intervenciones (muy raras) con el Fondo de Estabilización Cambiaria.'],
+      ['Aranceles','Presidente, con facultades delegadas por el Congreso','—','Aranceles por seguridad nacional o prácticas desleales; desde 2025 se usan como herramienta central de política.'],
+      ['Bancos y mercados','Fed, FDIC, OCC y SEC; los coordina el FSOC','Directorios nombrados por el Presidente con acuerdo del Senado.','Capital y liquidez de los bancos, garantía de depósitos, mercado de valores.']],
+    lim:[
+      '<b>Independencia de la Fed.</b> El Presidente no puede fijar la tasa ni ordenarla. La ley permite remover a un gobernador solo «por causa» (falta grave), no por diferencias de política. La Fed rinde cuentas al Congreso dos veces por año.',
+      '<b>Sin financiamiento directo al Tesoro.</b> La Fed solo compra bonos del gobierno en el mercado, no cuando se emiten.',
+      '<b>Techo de deuda.</b> El Tesoro no puede pedir prestado más allá del límite legal; si el Congreso no lo sube a tiempo, hay riesgo de incumplir pagos. Es una negociación política recurrente.',
+      '<b>Presupuesto anual.</b> El gasto discrecional se aprueba cada año: si no hay acuerdo al 1 de octubre, cierra parte del gobierno (shutdown). En el Senado casi todo necesita 60 votos de 100; solo los paquetes de presupuesto por «reconciliación» pasan con mayoría simple.',
+      '<b>Calendario.</b> Elecciones legislativas cada 2 años. Con el Congreso dividido entre partidos, los grandes cambios fiscales son difíciles.',
+      '<b>Margen del dólar.</b> Al ser la moneda de reserva mundial, EE.UU. puede financiar déficits altos con más facilidad que otros países, pero el costo de los intereses ya condiciona el presupuesto.']},
+  br:{
+    quien:[
+      ['Tasa de interés','Banco Central do Brasil (Copom)','Presidente y 8 directores nombrados por el Presidente de la Nación con aprobación del Senado, por 4 años escalonados. El mandato del presidente del BCB empieza en el tercer año del gobierno.','Tasa SELIC, encajes y liquidez del sistema.'],
+      ['Meta de inflación','Consejo Monetario Nacional (CMN)','Lo integran el ministro de Hacienda (lo preside), la ministra de Planeamiento y el presidente del BCB.','Fija la meta (hoy 3% ± 1,5 pp) y normas del sistema financiero.'],
+      ['Presupuesto e impuestos','Poder Ejecutivo (Hacienda y Planeamiento) y Congreso','Presidente: 4 años, una reelección. Diputados: 4 años. Senadores: 8 años.','El Ejecutivo propone; el Congreso aprueba la ley de directrices (meta de resultado primario) y el presupuesto anual. Los legisladores manejan una parte del gasto con «enmiendas» que el Ejecutivo está obligado a pagar.'],
+      ['Deuda','Tesoro Nacional (Secretaría del Tesoro)','Depende del Ministerio de Hacienda.','Emisión de bonos (LFT atados a la SELIC, LTN tasa fija, NTN-B atados a la inflación).'],
+      ['Tipo de cambio','Banco Central do Brasil','—','Swaps cambiarios, subastas de dólares y reservas.'],
+      ['Bancos y mercados','BCB y CVM','Directorio de la CVM nombrado por el Presidente con aprobación del Senado.','Supervisión bancaria (BCB) y mercado de capitales (CVM).']],
+    lim:[
+      '<b>Autonomía del BCB (ley de 2021).</b> El Presidente no puede remover a los directores por diferencias de política: solo por motivos como condena, enfermedad o desempeño insuficiente con aprobación del Senado. El presidente del BCB actual siempre fue nombrado en parte por el gobierno anterior.',
+      '<b>Carta pública.</b> Si la inflación pasa 6 meses seguidos fuera de la banda (1,5%–4,5%), el presidente del BCB tiene que escribirle al ministro de Hacienda explicando por qué y qué va a hacer.',
+      '<b>Sin financiamiento del BCB al Tesoro.</b> Lo prohíbe la Constitución.',
+      '<b>Marco fiscal (2023).</b> El gasto solo puede crecer entre 0,6% y 2,5% real por año. Si el gobierno no cumple la meta de resultado primario, al año siguiente el gasto puede crecer menos (50% del aumento de la recaudación en vez de 70%) y se traban aumentos de personal y beneficios.',
+      '<b>Gasto muy rígido.</b> Más del 90% del gasto es obligatorio: jubilaciones, salarios, mínimos de salud y educación atados a la recaudación y las enmiendas de los legisladores. Al gobierno le queda poco margen para ajustar sin cambiar leyes o la Constitución.',
+      '<b>Calendario.</b> Elecciones generales cada 4 años (Lula fue reelecto en octubre de 2026; nuevo mandato 2027–2030). Los años electorales suelen traer más gasto y ruido en el real.']},
+  cn:{
+    quien:[
+      ['Rumbo de la economía','Partido Comunista (Comité Permanente del Politburó)','Lo renueva el Congreso del Partido cada 5 años (el próximo, en 2027).','Prioridades generales. La Conferencia Central de Trabajo Económico (diciembre) fija las del año siguiente y el Politburó revisa la economía en abril, julio y octubre. La Comisión Central de Asuntos Financieros coordina finanzas.'],
+      ['Ejecución y planificación','Consejo de Estado (primer ministro) y Comisión Nacional de Desarrollo y Reforma','El primer ministro lo designa la Asamblea Popular Nacional a propuesta del Partido, por 5 años.','Planes quinquenales (el 15.º rige 2026–2030), inversión, precios regulados y política industrial.'],
+      ['Tasa y crédito','Banco Popular de China (PBOC)','El gobernador lo designa la Asamblea a propuesta del primer ministro.','Tasas, encajes, líneas de crédito a bancos y orientación del crédito. Las decisiones importantes necesitan aval del Consejo de Estado.'],
+      ['Presupuesto y deuda','Ministerio de Finanzas; lo aprueba la Asamblea Popular Nacional en marzo','—','Meta de déficit, bonos especiales del gobierno central y cupos de deuda de cada provincia.'],
+      ['Tipo de cambio y capitales','PBOC y Administración Estatal de Divisas (SAFE)','—','Fixing diario del yuan, reservas y controles de capital.'],
+      ['Bancos y mercados','Administración Nacional de Regulación Financiera (desde 2023) y CSRC','—','Bancos y seguros; mercado de acciones (incluye cupos de salidas a bolsa y medidas de sostén).']],
+    lim:[
+      '<b>Sin independencia.</b> El banco central es una herramienta más del gobierno. Eso permite coordinar rápido tasas, crédito de bancos estatales y gasto, pero hace menos previsible el criterio.',
+      '<b>Límites formales.</b> La ley del PBOC le prohíbe prestarle al gobierno o comprarle bonos al emitirlos. El déficit oficial tiene un tope anual que se anuncia en marzo (en 2025 se subió a 4% del PIB), y las provincias solo pueden emitir dentro de los cupos que fija el centro.',
+      '<b>Límites prácticos para bajar tasas.</b> Si las tasas caen mucho, salen capitales y el yuan se debilita; además, los bancos ya tienen márgenes muy bajos, y recortes fuertes los debilitan.',
+      '<b>Deuda escondida.</b> La deuda de los vehículos de financiamiento de los gobiernos locales limita cuánto pueden gastar las provincias, que son las que hacen la mayor parte de la inversión pública.',
+      '<b>Prioridades no económicas.</b> Estabilidad social, empleo juvenil, seguridad nacional y autosuficiencia tecnológica pueden pesar más que el crecimiento de corto plazo.',
+      '<b>Calendario.</b> No hay elecciones competitivas: los hitos son la Asamblea de marzo, las reuniones del Politburó y los plenos del Comité Central.']},
+  jp:{
+    quien:[
+      ['Tasa de interés','Banco de Japón (Comité de Política)','Gobernador, 2 vicegobernadores y 6 miembros nombrados por el Gabinete con aprobación de las dos cámaras de la Dieta, por 5 años.','Tasa de corto plazo y compras o ventas de bonos (JGB).'],
+      ['Presupuesto e impuestos','Gabinete (Ministerio de Finanzas) y Dieta','La Cámara Baja dura hasta 4 años y puede disolverse antes; la Cámara Alta, 6 años, con mitad renovada cada 3. El primer ministro lo elige la Dieta.','Presupuesto anual (año fiscal de abril a marzo) y presupuestos extra, muy frecuentes. En el presupuesto prevalece la Cámara Baja.'],
+      ['Deuda','Ministerio de Finanzas','—','Emisión de JGB; los bonos para cubrir déficit necesitan autorización por ley.'],
+      ['Tipo de cambio','Ministerio de Finanzas; el BOJ ejecuta','—','Decide cuándo intervenir y con cuánto; usa reservas.'],
+      ['Bancos y mercados','Agencia de Servicios Financieros (FSA) y BOJ','—','Supervisión de bancos, seguros y mercados.']],
+    lim:[
+      '<b>Independencia con salvaguardas.</b> La ley del BOJ (1998) le da independencia, pero el gobierno puede mandar representantes a las reuniones (sin voto) y pedir que se posponga una decisión; el comité puede rechazarlo. En 2013 gobierno y BOJ firmaron un acuerdo conjunto por la meta de 2%.',
+      '<b>Sin financiamiento directo.</b> La ley prohíbe que el BOJ le compre bonos al gobierno al emitirlos, salvo casos que aprueba la Dieta.',
+      '<b>La deuda limita la suba de tasas.</b> Con deuda de más de 200% del PIB, cada suba encarece los intereses del gobierno; por eso el BOJ sube de a poco y vende bonos gradualmente.',
+      '<b>Metas fiscales flexibles.</b> La meta de superávit primario se posterga cada vez que hay una crisis o un presupuesto extra.',
+      '<b>Yen débil.</b> Encarece la energía y los alimentos importados; cuando cae rápido, el gobierno presiona y el Ministerio de Finanzas interviene.',
+      '<b>Calendario.</b> El primer ministro puede adelantar elecciones a la Cámara Baja; los cambios de primer ministro son frecuentes y suelen traer presupuestos extra.']},
+  uk:{
+    quien:[
+      ['Tasa de interés','Banco de Inglaterra (MPC)','Gobernador: lo nombra la Corona a propuesta del gobierno, por 8 años no renovables. El comité tiene 9 miembros: 5 del banco y 4 externos que elige el ministro de Hacienda.','Bank Rate y venta de bonos (QT).'],
+      ['Meta de inflación','Ministro de Hacienda (Chancellor of the Exchequer)','Integra el gabinete del primer ministro.','Fija la meta cada año (hoy 2% de IPC) en una carta al Banco de Inglaterra.'],
+      ['Presupuesto e impuestos','Tesoro (HM Treasury) y Cámara de los Comunes; la OBR controla','Elecciones generales al menos cada 5 años. La OBR es un organismo independiente.','El Tesoro presenta el presupuesto; los Comunes lo aprueban; la OBR proyecta y certifica si se cumplen las reglas fiscales.'],
+      ['Deuda','Debt Management Office (agencia del Tesoro)','—','Emisión de gilts, incluidos los indexados a la inflación (RPI).'],
+      ['Tipo de cambio','Tesoro (dueño de las reservas); el BoE las administra','—','No hay intervención: la libra flota.'],
+      ['Bancos y mercados','Banco de Inglaterra (FPC y PRA) y FCA','—','Estabilidad financiera (FPC), supervisión de bancos y aseguradoras (PRA) y conducta de mercado (FCA).']],
+    lim:[
+      '<b>Independencia operativa, meta del gobierno.</b> El banco decide la tasa, pero el objetivo lo pone el gobierno. La ley le reserva al Tesoro el poder de darle instrucciones en circunstancias económicas extremas, algo que nunca se usó.',
+      '<b>Carta pública.</b> Si la inflación se aleja más de 1 pp de la meta, el gobernador escribe al ministro explicando por qué y qué va a hacer, y repite cada 3 meses.',
+      '<b>Reglas fiscales con control externo.</b> Equilibrar el presupuesto corriente y que la deuda baje como % del PIB en 5 años. Como el margen («headroom») suele ser chico, una mala proyección de la OBR obliga a subir impuestos o recortar.',
+      '<b>Disciplina del mercado.</b> El mini-budget de 2022 mostró que un anuncio fiscal sin financiamiento puede disparar las tasas de los gilts y la libra en días; desde entonces los gobiernos cuidan mucho el respaldo de la OBR.',
+      '<b>Deuda indexada.</b> Cerca de un cuarto de los gilts ajusta por inflación: cuando la inflación sube, el costo de la deuda sube enseguida.',
+      '<b>Calendario.</b> El primer ministro puede adelantar las elecciones; con mayoría propia en los Comunes, un gobierno aprueba su presupuesto sin depender de otros partidos.']}
+};
 function cfHTML(cc){
   var I=PAIS_INFO[cc];if(!I)return '';
   var bx=function(t,L){return L&&L.length?'<div class="cf-i"><h4>'+t+'</h4>'+L.map(function(x){return '<p>'+x+'</p>';}).join('')+'</div>':'';};
-  return '<details class="cf"><summary><h3>Cómo funciona</h3><span class="t">'+I.t+': política monetaria, fiscal y cambiaria</span><span class="ar">&#9662;</span></summary>'+
-    '<div class="cf-g">'+bx('Política monetaria',I.mon)+bx('Política fiscal',I.fis)+bx('Tipo de cambio',I.fx)+bx('Particularidades',I.par)+'</div>'+
+  var G=PAIS_GOB[cc]||{};
+  var quien=G.quien?'<div class="cf-i cf-w"><h4>Quién decide qué</h4><div style="overflow-x:auto"><table class="cf-t"><tr><th>Área</th><th>Quién decide</th><th>Cómo se nombra y cuánto dura</th><th>Qué maneja</th></tr>'+
+    G.quien.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>';}).join('')+'</table></div></div>':'';
+  var lim=G.lim?'<div class="cf-i cf-w"><h4>Condiciones y límites de quien decide</h4>'+G.lim.map(function(x){return '<p>'+x+'</p>';}).join('')+'</div>':'';
+  return '<details class="cf"><summary><h3>Cómo funciona</h3><span class="t">'+I.t+': quién decide qué, con qué límites y cómo funcionan la política monetaria, fiscal y cambiaria</span><span class="ar">&#9662;</span></summary>'+
+    '<div class="cf-g">'+quien+lim+bx('Política monetaria',I.mon)+bx('Política fiscal',I.fis)+bx('Tipo de cambio',I.fx)+bx('Particularidades',I.par)+'</div>'+
     '<div class="cf-n"><b style="color:var(--wh);font-weight:500">Cómo lo lee el indicador:</b> '+I.ind+'</div></details>';
 }
 function pulsoHTML(cc){
