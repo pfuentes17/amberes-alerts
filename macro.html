@@ -173,6 +173,13 @@ footer{border-top:1px solid var(--br);padding:12px 44px;background:var(--nv2);di
 .at-r.ctx .at-bar i{background:var(--dm)!important;opacity:.55;}
 .at-r.ctx .at-n{color:var(--dm);}
 .at-ctx{font-size:8.5px;letter-spacing:1.2px;text-transform:uppercase;color:var(--dm);border:1px solid var(--ft);padding:1px 5px;margin-left:6px;vertical-align:1px;white-space:nowrap;}
+.at-z{font-size:10px;line-height:1.45;margin:-2px 0 8px;padding:4px 8px;border-left:2px solid;color:var(--dm);}
+.at-z b{font-weight:600;letter-spacing:.3px;}
+.at-z.t{border-color:#5cbf8a;}.at-z.t b{color:#5cbf8a;}
+.at-z.p{border-color:#d95f5f;}.at-z.p b{color:#d95f5f;}
+.at-z:not(.v){border-left-style:dashed;}
+.at-zm{font-size:8px;margin-left:5px;vertical-align:2px;cursor:help;}
+.at-zm.t{color:#5cbf8a;}.at-zm.p{color:#d95f5f;}.at-zm:not(.v){opacity:.65;}
 .at-r .at-ctx{display:block;width:fit-content;margin:3px 0 0;font-size:7.5px;letter-spacing:1px;padding:0 4px;line-height:1.5;}
 .cmp-t td.ctx{color:var(--dm)!important;opacity:.75;}
 .cf{margin-top:20px;background:var(--nv3);border:1px solid var(--br);}
@@ -1074,6 +1081,25 @@ function atrCalc(cc){
   return {mac:mac,pre:pre};
 }
 // Guía de lectura del indicador de atractivo (30/11/2026): explica en lenguaje llano cómo se arma y qué significa cada resultado
+// ══ ZONAS DE RIESGO (protocolo 3, 01/12/2026: zonas_peligro_protocolo.md) ══ «Caída fuerte» = la peor caída del activo en los
+// 6 meses siguientes entre el 20% más fuerte de la historia del país (tasa normal 20%). Datos 2000–2026 (China 2011, Brasil 2012).
+var ATR_ZONAS={
+  'pre_m|Muy atractivo':{k:'t',v:1,p:9,f:22,a:'la moneda'},
+  'mac_g|Desfavorable':{k:'p',v:0,p:39,f:19,a:'las acciones',why:'pocos meses en esta zona (56): no alcanza para descartar el azar'},
+  'mac_b|Desfavorable':{k:'p',v:0,p:35,f:18,a:'el bono',why:'se dio en los 4 pa&iacute;ses, pero casi todo desde 2013'},
+  'pre_b|Desfavorable':{k:'p',v:0,p:32,f:18,a:'el bono',why:'casi todo desde 2013'},
+  'pre_b|Muy atractivo':{k:'t',v:0,p:12,f:22,a:'el bono',why:'estable y en los 4 pa&iacute;ses, pero no lleg&oacute; al 10% exigido'},
+  'mac_b|Atractivo':{k:'t',v:0,p:13,f:23,a:'el bono',why:'no lleg&oacute; al 10% exigido'}
+};
+function atrZona(ver,nota,s){
+  if(s==null)return null;var z=ATR_ZONAS[ver+'_'+nota+'|'+atr_lab(s)[0]];return z||null;
+}
+function atrZchip(ver,nota,s){
+  var z=atrZona(ver,nota,s);if(!z)return '';
+  var t=z.k==='t'?(z.v?'Zona tranquila &middot; validada':'M&aacute;s tranquila &middot; indicio'):(z.v?'Zona de peligro &middot; validada':'Precauci&oacute;n &middot; indicio');
+  var tip='Desde 2000, con esta nota '+z.a+' tuvo una ca&iacute;da fuerte en los 6 meses siguientes el '+z.p+'% de las veces (normal: '+z.f+'%).'+(z.v?' Pas&oacute; todas las pruebas.':' Indicio, no validado: '+z.why+'.');
+  return '<div class="at-z '+z.k+(z.v?' v':'')+'" title="'+tip+'"><b>'+t+'</b> &middot; ca&iacute;da fuerte en 6 meses: '+z.p+'% de las veces vs '+z.f+'% normal</div>';
+}
 function atrGuide(open){
   var esc='<div class="gd-esc"><span class="g">70+ Muy atractivo</span><span class="g">57&ndash;69 Atractivo</span><span class="a">43&ndash;56 Neutral</span><span class="a">30&ndash;42 Poco atractivo</span><span class="r">menos de 30 Desfavorable</span></div>';
   var b=function(t,h){return '<div class="cf-i"><h4>'+t+'</h4>'+h+'</div>';};
@@ -1091,6 +1117,13 @@ function atrGuide(open){
       '<tr><td>Acciones <span class="at-ctx" style="display:inline-block;margin:0">contexto</span></td><td>Describe la situaci&oacute;n, pero <b>no anticip&oacute;</b> c&oacute;mo les fue a las acciones: el mercado se adelanta a los datos. Sirve como referencia, no como se&ntilde;al de compra.</td></tr>'+
       '<tr><td>Moneda</td><td>No anticip&oacute; hacia d&oacute;nde fue la moneda.</td></tr>'+
       '<tr><td>General</td><td>Como promedia las tres, tomarla con cautela.</td></tr></table>')+
+    b('Zonas de riesgo','<p>Probamos desde 2000 si alguna banda de nota viene con m&aacute;s (o menos) <b>ca&iacute;das fuertes</b> en los 6 meses siguientes: una ca&iacute;da entre el 20% m&aacute;s fuerte de la historia de ese pa&iacute;s y activo (normalmente pasa 1 de cada 5 veces). Reglas fijadas antes de mirar los resultados.</p><table class="gd-t">'+
+      '<tr><td class="g">Moneda con precio &middot; Muy atractivo</td><td><b>Zona tranquila validada:</b> ca&iacute;das fuertes el 9% de las veces (vs 22%). Pas&oacute; todas las pruebas.</td></tr>'+
+      '<tr><td class="g">Bonos &middot; notas altas</td><td><b>Indicio de calma:</b> con precio en &laquo;Muy atractivo&raquo; 12% y solo macro en &laquo;Atractivo&raquo; 13% (vs 22&ndash;23%). Firme, pero no lleg&oacute; al 10% que exigimos.</td></tr>'+
+      '<tr><td class="r">Bonos &middot; Desfavorable</td><td><b>Precauci&oacute;n (indicio):</b> 35% solo macro y 32% con precio (vs 18%). Se dio en casi todos los pa&iacute;ses, pero sobre todo desde 2013.</td></tr>'+
+      '<tr><td class="r">General macro &middot; Desfavorable</td><td><b>Precauci&oacute;n (indicio):</b> ca&iacute;das fuertes de las acciones el 39% de las veces (vs 19%), con pocos meses de muestra.</td></tr>'+
+      '<tr><td>Acciones</td><td>Ninguna banda distingue el riesgo. <b>No hay zonas de peligro validadas.</b></td></tr></table>'+
+      '<p style="margin-top:8px">Cuando la nota de hoy cae en una de estas zonas, aparece una marca debajo de la barra (&#9679; tranquila, &#9650; precauci&oacute;n).</p>')+
     '</div><div class="cf-n">Es un indicador anal&iacute;tico para ordenar la informaci&oacute;n, no una recomendaci&oacute;n de inversi&oacute;n. Las notas se recalculan solas con cada dato nuevo.</div></details>';
 }
 function atrHTML(cc){
@@ -1100,9 +1133,9 @@ function atrHTML(cc){
   var head=function(t,s){var lb=atr_lab(s);return '<div class="at-hd"><h3>'+t+'</h3><span class="at-l '+lb[1]+'">'+lb[0]+'</span><span class="at-g '+lb[1]+'">'+s+'</span></div>';};
   var pts=function(L){return L.map(function(z){return z[0]+' <b>'+(z[1]>0?'+':'')+(z[1]===0?'0':z[1]).toString().replace('-','&minus;')+'</b>';}).join(' &middot; ');};
   var m=R.mac,p=R.pre;
-  var h='<div class="at-w"><div class="at-bx">'+head('Atractivo &middot; solo macro',m.g)+bar('Bonos',m.b)+bar('Acciones',m.a,1)+bar('Moneda',m.m)+
+  var h='<div class="at-w"><div class="at-bx">'+head('Atractivo &middot; solo macro',m.g)+atrZchip('mac','g',m.g)+bar('Bonos',m.b)+atrZchip('mac','b',m.b)+bar('Acciones',m.a,1)+bar('Moneda',m.m)+atrZchip('mac','m',m.m)+
     '<div class="at-why"><b>Bonos:</b> '+pts(m.B)+'<br><b>Acciones (contexto):</b> '+pts(m.A)+'<br><b>Moneda:</b> '+pts(m.M)+'</div></div>';
-  h+=p?'<div class="at-bx">'+head('Atractivo &middot; con precio',p.g)+bar('Bonos',p.b)+bar('Acciones',p.a,1)+bar('Moneda',p.m)+
+  h+=p?'<div class="at-bx">'+head('Atractivo &middot; con precio',p.g)+atrZchip('pre','g',p.g)+bar('Bonos',p.b)+atrZchip('pre','b',p.b)+bar('Acciones',p.a,1)+bar('Moneda',p.m)+atrZchip('pre','m',p.m)+
     '<div class="at-why"><b>Bonos:</b> '+p.tb+' ('+(p.vb>0?'+':'')+p.vb+')<br><b>Acciones (contexto):</b> '+p.ta+(p.va!=null?' ('+(p.va>0?'+':'')+p.va+')':'')+'<br><b>Moneda:</b> '+p.tm+(p.vm!=null?' ('+(p.vm>0?'+':'')+p.vm+')':'')+
     '<br><span style="color:var(--dm)">Precios al '+p.upd.split('-').reverse().join('/')+'. Mitad macro, mitad valuaci&oacute;n.</span></div></div>':
     '<div class="at-bx"><div class="at-hd"><h3>Atractivo &middot; con precio</h3></div><div class="at-why">Sin datos de precio para este pa&iacute;s.</div></div>';
@@ -1113,11 +1146,11 @@ function buildCMP(){
   var L=['us','br','cn','jp','uk'],rows=L.map(function(cc){var r=null;try{r=atrCalc(cc);}catch(e){console.error(e);}return {cc:cc,r:r};}).filter(function(z){return z.r;});
   $('kstrip').innerHTML='';
   $('tabrow').innerHTML=tabs(['Comparar pa&iacute;ses'],'cmp');
-  var cell=function(s,ctx){if(s==null)return '<td>&mdash;</td>';var lb=atr_lab(s);return '<td class="sc '+lb[1]+(ctx?' ctx':'')+'">'+s+'</td>';};
+  var cell=function(s,ctx,ver,nota){if(s==null)return '<td>&mdash;</td>';var lb=atr_lab(s),z=ver?atrZona(ver,nota,s):null;return '<td class="sc '+lb[1]+(ctx?' ctx':'')+'">'+s+(z?'<span class="at-zm '+z.k+(z.v?' v':'')+'" title="'+(z.k==='t'?'Zona tranquila':'Precauci&oacute;n')+(z.v?' (validada)':' (indicio)')+': ca&iacute;da fuerte en 6 meses '+z.p+'% vs '+z.f+'% normal">'+(z.k==='t'?'&#9679;':'&#9650;')+'</span>':'')+'</td>';};
   var nm=function(cc){return ctries[cc].f+' '+ctries[cc].n;};
   var sorted=function(k1,k2){return rows.slice().sort(function(a,b){var x=a.r[k1]?a.r[k1][k2]:-1,y=b.r[k1]?b.r[k1][k2]:-1;return y-x;});};
   var tbl=function(k){return '<table class="cmp-t"><thead><tr><th>Pa&iacute;s</th><th>General</th><th>Bonos</th><th>Acciones <span class="at-ctx">contexto</span></th><th>Moneda</th></tr></thead><tbody>'+
-    sorted(k,'g').map(function(z){var o=z.r[k];return '<tr style="cursor:pointer" onclick="go(\''+z.cc+'\')"><td>'+nm(z.cc)+'</td>'+cell(o&&o.g)+cell(o&&o.b)+cell(o&&o.a,1)+cell(o&&o.m)+'</tr>';}).join('')+'</tbody></table>';};
+    sorted(k,'g').map(function(z){var o=z.r[k];return '<tr style="cursor:pointer" onclick="go(\''+z.cc+'\')"><td>'+nm(z.cc)+'</td>'+cell(o&&o.g,0,k,'g')+cell(o&&o.b,0,k,'b')+cell(o&&o.a,1)+cell(o&&o.m,0,k,'m')+'</tr>';}).join('')+'</tbody></table>';};
   var pt='<table class="cmp-t"><thead><tr><th>Pa&iacute;s</th><th>PER</th><th>Rinde acciones</th><th>10 a&ntilde;os</th><th>Tasa real 10a</th><th>Prima acciones</th><th>TCR vs 10a</th></tr></thead><tbody>'+
     rows.map(function(z){var p=z.r.pre&&z.r.pre.pr;if(!p)return '';var ey=p.pe?100/p.pe:null,dv=p.reer&&p.reer10?(p.reer/p.reer10-1)*100:null;
       return '<tr><td>'+nm(z.cc)+'</td><td>'+(p.pe?pu_f(p.pe):'&mdash;')+'</td><td>'+(ey?pu_f(ey)+'%':'&mdash;')+'</td><td>'+pu_f(p.y10,2)+'%</td><td>'+pu_f(p.r10,2)+'%</td><td>'+(ey?pu_s(ey-p.r10,1)+' pp':'&mdash;')+'</td><td>'+(dv!=null?pu_s(dv,0)+'%':'&mdash;')+'</td></tr>';}).join('')+'</tbody></table>';
