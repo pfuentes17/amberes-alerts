@@ -81,6 +81,53 @@ header{position:sticky;top:0;z-index:200;background:#1e1e22;border-bottom:3px so
 .tab.active{color:var(--cell);border-bottom-color:var(--cel);}
 
 /* Vista accent: cada vista pinta los tabs activos con su color */
+/* Resumen · Pulso + Atractivo Argentina (01/12/2026) */
+body.vista-pulso .tab.active{color:#c9a84c;border-bottom-color:#c9a84c;}
+.pa-wrap{padding:22px 28px 30px;}
+.pa-dx{border:1px solid var(--br);border-left:3px solid #c9a84c;background:linear-gradient(90deg,rgba(201,168,76,.07),transparent 70%);padding:22px 26px;margin-bottom:20px;}
+.pa-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px;}
+.pa-k{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:var(--dm);}
+.pa-chip{font-size:10px;letter-spacing:1.4px;text-transform:uppercase;padding:4px 10px;border:1px solid currentColor;}
+.pa-h{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:500;line-height:1.15;margin-bottom:10px;}
+.pa-p{font-size:14px;line-height:1.6;color:rgba(240,244,248,.82);max-width:1100px;}
+.pa-p b{font-weight:500;color:var(--wh);}
+.pa-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px;}
+.pa-c{background:var(--nv3);border:1px solid var(--br);padding:16px 16px 14px;display:flex;flex-direction:column;cursor:pointer;transition:border-color .2s;}
+.pa-c:hover{border-color:#c9a84c;}
+.pa-t{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:var(--dm);}
+.pa-s{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;line-height:1.05;margin:8px 0 4px;}
+.pa-d{font-size:11px;letter-spacing:.3px;margin-bottom:12px;color:var(--cell);}
+.pa-v{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.pa-n{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;}
+.pa-nl{font-size:10px;color:var(--dm);}
+.pa-x{font-size:11.5px;line-height:1.5;color:rgba(240,244,248,.72);flex:1;}
+.pa-x b{font-weight:500;color:var(--wh);}
+.pa-f{font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:#c9a84c;margin-top:10px;}
+.pa-aw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:20px;}
+.pa-bx{background:var(--nv3);border:1px solid var(--br);padding:16px 18px;}
+.pa-bx h3{font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:var(--dm);font-weight:400;margin:0 0 10px;}
+.pa-hd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+.pa-hd h3{margin:0;}
+.pa-g2{}
+.pa-l{font-size:10px;letter-spacing:1.2px;text-transform:uppercase;padding:3px 8px;border:1px solid currentColor;}
+.pa-hd .pa-g{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;line-height:1;margin-left:auto;display:block;}
+.pa-ar{display:grid;grid-template-columns:84px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:12px;padding:5px 0;}
+.pa-bar{height:8px;background:var(--ft);position:relative;}
+.pa-bar i{position:absolute;left:0;top:0;bottom:0;}
+.pa-bar:after{content:'';position:absolute;left:50%;top:-3px;bottom:-3px;border-left:1px dashed rgba(240,244,248,.35);}
+.pa-an{text-align:right;font-weight:500;}
+.pa-ar.ctx .pa-bar i{background:var(--dm)!important;opacity:.55;}
+.pa-ctx{display:block;width:fit-content;margin:3px 0 0;font-size:7.5px;letter-spacing:1px;text-transform:uppercase;color:var(--dm);border:1px solid var(--ft);padding:0 4px;line-height:1.5;}
+.pa-why{font-size:11px;line-height:1.55;color:rgba(240,244,248,.66);margin-top:10px;border-top:1px solid var(--ft);padding-top:8px;}
+.pa-why b{color:var(--wh);font-weight:500;}
+.pa-disc{font-size:10px;color:var(--dm);margin:-10px 0 20px;}
+.pa-b{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:12px;}
+.pa-row{display:grid;grid-template-columns:minmax(0,1fr) auto 84px;gap:4px 14px;align-items:baseline;font-size:12.5px;padding:7px 0;border-bottom:1px solid var(--ft);}
+.pa-row:last-child{border-bottom:none;}
+.pa-row b{font-weight:500;}
+.pa-row .m{color:var(--dm);font-size:11px;text-align:right;}
+@media(max-width:1000px){.pa-g{grid-template-columns:repeat(2,minmax(0,1fr));}.pa-aw,.pa-b{grid-template-columns:minmax(0,1fr);}}
+@media(max-width:640px){.pa-wrap{padding:14px 16px;}.pa-g{grid-template-columns:minmax(0,1fr);}.pa-h{font-size:24px;}.pa-dx{padding:18px;}}
 body.vista-bcra .tab.active{color:#4db87a;border-bottom-color:#4db87a;}
 body.vista-mecon .tab.active{color:#e8a044;border-bottom-color:#e8a044;}
 body.vista-real .tab.active{color:#9b7fe8;border-bottom-color:#9b7fe8;}
@@ -314,12 +361,16 @@ footer{border-top:1px solid var(--br);padding:10px 40px;background:var(--nv2);di
     <!-- SELECTOR INSTITUCIONAL -->
     <div class="vs" id="vs">
       <button class="vsb" id="vsb" onclick="toggleVS()">
-        <div class="vs-dot" id="vs-dot" style="background:var(--indec)"></div>
-        <span id="vs-name">INDEC</span>
+        <div class="vs-dot" id="vs-dot" style="background:#c9a84c"></div>
+        <span id="vs-name">Resumen</span>
         <span class="vs-arrow">&#9660;</span>
       </button>
       <div class="vsd" id="vsd">
-        <div class="vso active" onclick="setVista('indec')">
+        <div class="vso active" onclick="setVista('pulso')">
+          <div class="vs-dot" style="background:#c9a84c"></div>
+          <div><div class="vs-name">Resumen</div><div class="vs-sub">Situaci&#243;n y atractivo</div></div>
+        </div>
+        <div class="vso" onclick="setVista('indec')">
           <div class="vs-dot" style="background:var(--indec)"></div>
           <div><div class="vs-name">INDEC</div><div class="vs-sub">Estad&#237;sticas Oficiales</div></div>
         </div>
@@ -497,8 +548,188 @@ function showTab(i){
 }
 
 // ══ VISTA SWITCHER ══
-var VISTA='indec';
+// ══ RESUMEN · PULSO + ATRACTIVO ARGENTINA (01/12/2026, pedido de Pedro) ══════════════════════════════
+// Misma idea que el Pulso/Atractivo de macro.html, con reglas propias de Argentina. Todo sale de D (seed + datos en vivo),
+// D_RIN, LIQARS, EMAEADL, REM_SEED y PRECIO_AR (update_precio_arg.py: riesgo país, ITCRM, brecha). Umbrales fijos acá abajo.
+function par_avg(a){var v=a.filter(function(x){return x!=null&&!isNaN(x);});return v.length?v.reduce(function(t,x){return t+x;},0)/v.length:null;}
+function par_sum(a){return a.reduce(function(t,x){return t+(x||0);},0);}
+function par_f(v,d){if(v==null||isNaN(v))return '&mdash;';var t=Math.abs(Number(v)).toLocaleString('es-AR',{minimumFractionDigits:d==null?1:d,maximumFractionDigits:d==null?1:d});return (v<0&&t.replace(/[0,.]/g,'')!==''?'&minus;':'')+t;}
+function par_s(v,d){if(v==null||isNaN(v))return '&mdash;';return (v>0?'+':v<0?'&minus;':'')+par_f(Math.abs(v),d);}
+function par_cl(x){return Math.max(-2,Math.min(2,x));}
+function par_sc(L){var v=L.map(function(z){return z[1];}).filter(function(z){return z!=null;});return v.length?Math.round(50+25*par_avg(v)):null;}
+function par_lab(s){return s>=70?['Muy atractivo','g']:s>=57?['Atractivo','g']:s>=43?['Neutral','a']:s>=30?['Poco atractivo','a']:['Desfavorable','r'];}
+function par_mes(l){return String(l||'').replace('*','').toLowerCase().replace(' ','-');}
+
+function pulsoArCalc(){
+  var P={};
+  // 1. Actividad: EMAE desestacionalizado (promedio de 3 meses m/m) + a/a + adelanto propio
+  var e=D.emaeDesest.v,n=e.length,a3=par_avg(e.slice(n-3)),p3=par_avg(e.slice(n-6,n-3)),yoy=D.emae.v[D.emae.v.length-1];
+  var nc=(window.EMAEADL&&EMAEADL.meses&&EMAEADL.meses[0])||null;
+  P.act={l:D.emaeDesest.l[n-1],a3:a3,p3:p3,yoy:yoy,last:e[n-1],nc:nc,
+    s:a3>=0.25?'Crece':a3>-0.25?'Estancada':'En baja',dir:a3-p3>=0.3?'mejora':a3-p3<=-0.3?'empeora':'sin cambio claro'};
+  // 2. Inflación: IPC m/m (último, promedio 3 meses vs 3 anteriores), a/a y núcleo
+  var ip=D.ipc.v,m=ip.length,i3=par_avg(ip.slice(m-3)),ip3=par_avg(ip.slice(m-6,m-3)),last=ip[m-1];
+  var nuc=D.ipcComp&&D.ipcComp.nucleo?D.ipcComp.nucleo[D.ipcComp.nucleo.length-1]:null;
+  P.inf={l:D.ipc.l[m-1],last:last,i3:i3,ip3:ip3,yoy:D.ipcYoY.v[D.ipcYoY.v.length-1],nuc:nuc,
+    s:i3<=1.5?'Baja':i3<=2.5?'Moderada':i3<=4?'Alta':'Muy alta',
+    dir:i3-ip3<=-0.2?'bajando':i3-ip3>=0.2?'subiendo':'estable',rem12:window.REM_SEED?REM_SEED.ipc_12m:null};
+  // 3. Empleo e ingresos: asalariados privados SIPA (m/m desest. y a/a) + salario real (índice de salarios / IPC, m/m)
+  var sp=D.sipa,k=sp.privado.length,s3=par_avg(sp.privado.slice(k-3)),sr=D.salRealIS,j=sr.v.length,sr3=par_sum(sr.v.slice(j-3));
+  P.emp={l:sp.l[k-1],s3:s3,yoy:sp.yoy[k-1],srl:sr.l[j-1],sr3:sr3,
+    s:sp.yoy[k-1]<=-1&&s3<0?'Pierde empleo':s3>0.1?'Crece':'Estancado',sal:sr3>=0.5?'sube':sr3<=-0.5?'baja':'estable'};
+  // 4. Tasas y liquidez: TAMAR (TNA, depósitos 30 días) vs inflación esperada 12 meses (REM) → tasa real ex-ante anual
+  // TAMAR diaria del bloque LIQARS (cierre diario); la serie mensual D.tamar llega con los datos en vivo del BCRA
+  var lt=window.LIQARS&&LIQARS.cur&&LIQARS.cur.tamar?LIQARS.cur.tamar:null,t=D.tamar&&D.tamar.v?D.tamar.v:null,q=t?t.length:0;
+  var tna=lt?lt.v:t?t[q-1]:null,d3=t&&q>=4?(lt?lt.v:t[q-1])-t[q-4]:null;
+  var tea=tna==null?null:(Math.pow(1+tna/100*30/365,365/30)-1)*100,rem=P.inf.rem12;
+  var real=rem!=null&&tea!=null?((1+tea/100)/(1+rem/100)-1)*100:null,lq=window.LIQARS&&LIQARS.idx?LIQARS.idx:null;
+  var tl=lt?lt.d.split('-').reverse().join('/'):t?D.tamar.l[q-1]:'';
+  P.pm={l:tl,tna:tna,tea:tea,real:real,d3:d3,lq:lq,
+    s:real==null?'Sin dato':real>=8?'Tasa real alta':real>=2?'Tasa real positiva':real>=-2?'Tasa real cerca de cero':'Tasa real negativa',
+    dir:d3==null?'':d3>=2?'subiendo':d3<=-2?'bajando':'estable'};
+  // 5. Fiscal: resultado primario y financiero del Sector Público Nacional (últimos 12 meses, $ miles de millones) + % PBI anual
+  var fi=D.fiscal,h=D.fiscalHistPBI,u=fi.l.length,p12=par_sum(fi.primario.slice(u-12)),f12=par_sum(fi.financiero.slice(u-12));
+  var hp=h.primario[h.primario.length-1],hpp=h.primario[h.primario.length-2],hf=h.financiero[h.financiero.length-1];
+  P.fis={l:fi.l[u-1],p12:p12,f12:f12,pbiP:hp,pbiPprev:hpp,pbiF:hf,anio:h.l[h.l.length-1],
+    s:f12>0&&p12>0?'Superávit':p12>0?'Superávit primario':'Déficit',dir:hp-hpp<=-0.3?'menor que el año pasado':hp-hpp>=0.3?'mayor que el año pasado':'similar al año pasado'};
+  // 6. Sector externo y reservas: reservas netas (RIN), compras del BCRA, saldo comercial (ICA)
+  var R=window.D_RIN||{},cm=D.comprasMes2026,cn=cm.v.length,ic=D.ica,w=ic.saldo.length;
+  var c3=par_avg(cm.v.slice(cn-3)),sc3=par_sum(ic.saldo.slice(w-3)),sc3a=w>=15?par_sum(ic.saldo.slice(w-15,w-12)):null;
+  P.ext={rin:R.v,rinF:R.f,rinPrev:R.prev,rinD:R.v!=null&&R.prev!=null?R.v-R.prev:null,brut:(function(b){return b>1000?b/1000:b;})(D.reservas.brutas[D.reservas.brutas.length-1]),   // el seed viene en miles de M, el BCRA en vivo en M
+    
+    comp:cm.acum[cn-1],compL:cm.l[cn-1],c3:c3,sal12:par_sum(ic.saldo.slice(w-12)),sc3:sc3,sc3a:sc3a,icl:ic.l[w-1],
+    s:R.v==null?'Sin dato':R.v<0?'Reservas netas negativas':R.v<10000?'Reservas netas bajas':'Reservas netas en mejora',
+    dir:R.v==null||R.prev==null?'':R.v-R.prev<=-1000?'cayendo':R.v-R.prev>=1000?'subiendo':'estables'};
+  P.pr=window.PRECIO_AR||null;
+  return P;
+}
+
+function atrArCalc(P){
+  var a=P.act,i=P.inf,e=P.emp,m=P.pm,f=P.fis,x=P.ext,pr=P.pr;
+  var as=a.s==='Crece'?2:a.s==='Estancada'?0:-2,ad=a.dir==='mejora'?1:a.dir==='empeora'?-1:0;
+  var fs=f.s==='Superávit'?2:f.s==='Superávit primario'?1:-2;
+  var rs=x.rin==null?null:par_cl((x.rin<0?-2:x.rin<10000?-1:x.rin<20000?0:1)+(x.rinD!=null&&x.rinD<=-2000?-1:x.rinD>=2000?1:0));
+  var cs=x.c3>=1000?1:x.c3>0?0:-1;
+  var ts=par_cl((x.sal12>0?1:-1)+(x.sc3a!=null?(x.sc3>x.sc3a?1:-1):0));
+  var ils=i.s==='Baja'?1:i.s==='Moderada'?0:i.s==='Alta'?-1:-2,ids=i.dir==='bajando'?1:i.dir==='subiendo'?-2:0;
+  var lz=m.lq?({'HOLGADA':1,'NORMAL':0,'AJUSTADA':-1,'TENSIÓN':-2})[m.lq.z]:null;
+  var B=[],BP=[],A=[],M=[];
+  // Bonos en dólares (riesgo de crédito soberano)
+  B.push(['Fiscal: '+f.s.toLowerCase(),fs]);
+  if(rs!=null)B.push(['Reservas netas US$ '+par_f(x.rin/1000,1)+' mil M ('+x.dir+')',rs]);
+  B.push(['Compras del BCRA: US$ '+par_f(x.c3,0)+' M/mes (3 meses)',cs]);
+  B.push(['Comercio: saldo 12 meses US$ '+par_f(x.sal12/1000,1)+' mil M',ts]);
+  B.push(['Actividad '+a.s.toLowerCase(),as>0?1:as<0?-1:0]);
+  // Bonos en pesos (LECAP/CER/TAMAR): la tasa real va en «con precio»
+  BP.push(['Inflaci&oacute;n '+i.s.toLowerCase()+' ('+par_f(i.i3)+'% mensual)',ils]);
+  BP.push(['Inflaci&oacute;n '+i.dir,ids]);
+  if(lz!=null)BP.push(['Liquidez en pesos '+m.lq.z.toLowerCase(),lz]);
+  BP.push(['Fiscal: '+f.s.toLowerCase(),fs>0?1:-1]);
+  // Acciones (contexto)
+  A.push(['Actividad '+a.s.toLowerCase(),as]);
+  A.push(['Direcci&oacute;n: '+a.dir,ad]);
+  A.push(['Empleo: '+e.s.toLowerCase(),e.s==='Crece'?1:e.s==='Pierde empleo'?-1:0]);
+  A.push(['Salario real '+e.sal,e.sal==='sube'?1:e.sal==='baja'?-1:0]);
+  if(m.real!=null)A.push(['Tasa real '+par_s(m.real)+'% anual',m.real>=8?-1:m.real<=0?1:0]);
+  // Peso (moneda)
+  if(rs!=null)M.push(['Reservas netas ('+x.dir+')',rs]);
+  M.push(['Compras del BCRA',cs]);
+  M.push(['Comercio',ts]);
+  if(m.real!=null)M.push(['Tasa real '+par_s(m.real)+'% ('+(m.real>=3?'premia estar en pesos':m.real>=0?'premia poco':'castiga estar en pesos')+')',m.real>=6?2:m.real>=3?1:m.real>=0?0:m.real>=-3?-1:-2]);
+  M.push(['Inflaci&oacute;n '+i.s.toLowerCase(),ils]);
+  var mac={b:par_sc(B),bp:par_sc(BP),a:par_sc(A),m:par_sc(M),B:B,BP:BP,A:A,M:M};
+  mac.g=Math.round((mac.b+mac.bp+mac.a+mac.m)/4);
+  // Con precio: mitad macro, mitad valuación
+  var pre=null;
+  if(pr){
+    var rp=pr.rp?pr.rp.v:null,vb=rp==null?null:rp>=1400?2:rp>=900?1:rp>=650?0:rp>=450?-1:-2;
+    var vp=m.real==null?null:m.real>=8?2:m.real>=3?1:m.real>=0?0:m.real>=-3?-1:-2;
+    var dv=pr.itcrm?(pr.itcrm.v/pr.itcrm.avg10-1)*100:null,br=pr.fx?pr.fx.brecha:null;
+    var vm=dv==null?null:par_cl((dv>=15?2:dv>=5?1:dv>-5?0:dv>-15?-1:-2)+(br!=null&&br>=25?-1:0));
+    var mix=function(L,v){var s=par_avg(L.map(function(z){return z[1];}));return v==null?Math.round(50+25*s):Math.round(50+25*(0.5*s+0.5*v));};
+    pre={b:mix(B,vb),bp:mix(BP,vp),a:mac.a,m:mix(M,vm),vb:vb,vp:vp,vm:vm,dv:dv,br:br,
+      tb:rp==null?'Sin riesgo pa&iacute;s':'Riesgo pa&iacute;s <b>'+par_f(rp,0)+' pb</b> ('+pr.rp.f+'; hace un mes '+par_f(pr.rp.prev,0)+'; promedio 10 a&ntilde;os '+par_f(pr.rp.avg10,0)+')',
+      tp:m.real==null?'Sin tasa real':'TAMAR '+par_f(m.tna)+'% TNA &rarr; '+par_f(m.tea)+'% efectiva vs inflaci&oacute;n esperada 12 meses (REM) '+par_f(i.rem12)+'%: tasa real <b>'+par_s(m.real)+'%</b>',
+      tm:dv==null?'Sin tipo de cambio real':'Tipo de cambio real multilateral '+par_f(pr.itcrm.v)+' ('+pr.itcrm.f+') vs promedio 10 a&ntilde;os '+par_f(pr.itcrm.avg10)+': peso <b>'+(dv<0?'apreciado ':'depreciado ')+par_f(Math.abs(dv),0)+'%</b>'+(br!=null?' &middot; brecha CCL '+par_f(br)+'%':''),
+      upd:pr.upd};
+    pre.g=Math.round((pre.b+pre.bp+pre.a+pre.m)/4);
+  }
+  return {mac:mac,pre:pre};
+}
+
+function pulsoArText(P,R){
+  var a=P.act,i=P.inf,e=P.emp,m=P.pm,f=P.fis,x=P.ext,pr=P.pr;
+  var reg=i.dir==='bajando'?(a.s==='Crece'?'Desinflación con crecimiento':'Desinflación con economía frenada'):
+          i.dir==='subiendo'?(a.s==='Crece'?'Recalentamiento':'Inflación en alza con economía frenada'):
+          (a.s==='Crece'?'Crecimiento con inflación estable':'Economía frenada, inflación sin bajar');
+  var col=reg.indexOf('Desinflación con crec')===0||reg.indexOf('Crecimiento')===0?'#4db87a':reg.indexOf('Recalent')===0||reg.indexOf('alza')>0?'#d95f5f':'#e8a044';
+  var tit=(a.s==='Crece'?'La actividad crece':a.s==='Estancada'?'La actividad no arranca':'La actividad cae')+
+          (i.dir==='bajando'?' y la inflación baja':i.dir==='subiendo'?' y la inflación sube':' y la inflación se estancó')+' en torno a '+par_f(i.i3)+'% mensual'+
+          (x.rin!=null&&x.rin<0?'; las reservas netas siguen negativas':'');
+  var p=[];
+  p.push('El EMAE desestacionalizado promedia <b>'+par_s(a.a3)+'%</b> mensual en los últimos 3 meses (a '+par_mes(a.l)+'; '+par_s(a.yoy)+'% interanual)'+
+    (a.nc?' y el adelanto propio estima <b>'+par_s(a.nc.est)+'%</b> interanual para '+a.nc.mn:'')+'.');
+  p.push('La inflación de '+par_mes(i.l)+' fue <b>'+par_f(i.last)+'%</b> (núcleo '+par_f(i.nuc)+'%), '+par_f(i.yoy)+'% interanual; el promedio de 3 meses está '+i.dir+' ('+par_f(i.ip3)+'% &rarr; '+par_f(i.i3)+'%).');
+  p.push('El empleo privado registrado '+(e.s==='Pierde empleo'?'sigue cayendo':e.s==='Crece'?'crece':'no crece')+' ('+par_s(e.yoy)+'% interanual a '+par_mes(e.l)+') y el salario real '+e.sal+'.');
+  if(m.real!=null)p.push('Con la TAMAR en '+par_f(m.tna)+'% y una inflación esperada de '+par_f(i.rem12)+'% a 12 meses, la tasa real es <b>'+par_s(m.real)+'%</b> anual'+(m.lq?'; la liquidez en pesos está '+m.lq.z.toLowerCase():'')+'.');
+  p.push('El fisco tiene '+f.s.toLowerCase()+' ('+par_f(f.pbiP,2)+'% del PBI de primario estimado para '+String(f.anio).replace(' (e)','')+', '+f.dir+')'+
+    (x.rin!=null?' y las reservas netas están en <b>US$ '+par_f(x.rin/1000,1)+' mil millones</b> ('+x.rinF+', '+par_s(x.rinD/1000,1)+' mil M en 30 días) pese a compras del BCRA por US$ '+par_f(x.comp/1000,1)+' mil M en el año':'')+'.');
+  if(pr&&pr.rp)p.push('El mercado lo refleja: riesgo país <b>'+par_f(pr.rp.v,0)+' pb</b> ('+par_s(pr.rp.v-pr.rp.prev,0)+' en un mes)'+(pr.fx?', brecha CCL '+par_f(pr.fx.brecha)+'%':'')+'.');
+  return {reg:reg,col:col,tit:tit,par:p.join(' ')};
+}
+
+function buildPULSO(){
+  var P,R,T;
+  try{P=pulsoArCalc();R=atrArCalc(P);T=pulsoArText(P,R);}catch(err){console.error('pulso AR',err);$('main').innerHTML='<div class="panel active"><div style="padding:30px;color:var(--dm)">No se pudo armar el resumen: '+err.message+'</div></div>';return;}
+  $('kstrip').innerHTML='';$('tabrow').innerHTML='';
+  var a=P.act,i=P.inf,e=P.emp,m=P.pm,f=P.fis,x=P.ext,pr=P.pr;
+  var col={g:'#4db87a',a:'#e8a044',r:'#d95f5f'};
+  var card=function(t,s,c,dir,num,nl,txt,go){return '<div class="pa-c" onclick="'+go+'"><div class="pa-t">'+t+'</div><div class="pa-s" style="color:'+col[c]+'">'+s+'</div><div class="pa-d">'+dir+'</div>'+
+    '<div class="pa-v"><span class="pa-n">'+num+'</span><span class="pa-nl">'+nl+'</span></div><div class="pa-x">'+txt+'</div><div class="pa-f">Ver detalle &rarr;</div></div>';};
+  var cards=
+    card('Actividad',a.s,a.s==='Crece'?'g':a.s==='Estancada'?'a':'r',a.dir,par_s(a.a3)+'%','m/m prom. 3 meses','EMAE '+par_mes(a.l)+': '+par_s(a.last)+'% m/m, '+par_s(a.yoy)+'% a/a.'+(a.nc?' Adelanto '+a.nc.mn+': <b>'+par_s(a.nc.est)+'%</b> a/a.':''),"setVista('indec');setTimeout(function(){showTab(2)},60)")+
+    card('Inflaci&oacute;n',i.s,i.s==='Baja'?'g':i.s==='Moderada'?'a':'r',i.dir,par_f(i.last)+'%',par_mes(i.l)+' m/m','Promedio 3 meses '+par_f(i.i3)+'% (antes '+par_f(i.ip3)+'%). Núcleo '+par_f(i.nuc)+'%. Interanual '+par_f(i.yoy)+'%. REM 12 meses: '+par_f(i.rem12)+'%.',"setVista('indec');setTimeout(function(){showTab(1)},60)")+
+    card('Empleo e ingresos',e.s,e.s==='Crece'?'g':e.s==='Estancado'?'a':'r','salario real '+e.sal,par_s(e.yoy)+'%','asalariados privados a/a','SIPA '+par_mes(e.l)+': '+par_s(e.s3,2)+'% m/m promedio 3 meses. Salario real '+par_s(e.sr3)+'% en 3 meses (a '+par_mes(e.srl)+').',"setVista('real')")+
+    card('Tasas y pesos',m.s,m.real==null?'a':m.real>=2?'g':m.real>=-2?'a':'r',m.dir?'TAMAR '+m.dir:'TAMAR',par_s(m.real)+'%','tasa real anual (ex-ante)','TAMAR '+par_f(m.tna)+'% TNA ('+m.l+')'+(m.d3!=null?', '+par_s(m.d3)+' pp en 3 meses':'')+'.'+(m.lq?' Índice de liquidez en pesos <b>'+par_f(m.lq.v,0)+'</b> ('+m.lq.z.toLowerCase()+').':''),"setVista('bcra')")+
+    card('Fiscal',f.s,f.s==='Superávit'?'g':f.s==='Superávit primario'?'a':'r','primario '+f.dir,par_f(f.pbiP,2)+'%','primario % PBI '+String(f.anio).replace(' (e)',' (est.)'),'Últimos 12 meses a '+par_mes(f.l)+': primario $'+par_f(f.p12/1000,1)+' billones, financiero $'+par_f(f.f12/1000,1)+' billones.',"setVista('mecon')")+
+    card('Reservas y sector externo',x.s,x.rin==null?'a':x.rin<0?'r':x.rin<10000?'a':'g','RIN '+x.dir,x.rin==null?'&mdash;':'US$ '+par_f(x.rin/1000,1)+' mil M','reservas netas '+(x.rinF||''),'Brutas US$ '+par_f(x.brut,1)+' mil M. Compras BCRA 2026: US$ '+par_f(x.comp/1000,1)+' mil M (últ. 3 meses '+par_f(x.c3,0)+' M/mes). Saldo comercial 12 meses US$ '+par_f(x.sal12/1000,1)+' mil M (a '+par_mes(x.icl)+').',"setVista('bcra')");
+  // Atractivo
+  var bar=function(n,s,ctx){if(s==null)return '';var lb=par_lab(s);return '<div class="pa-ar'+(ctx?' ctx':'')+'"><span>'+n+(ctx?'<span class="pa-ctx">contexto</span>':'')+'</span><div class="pa-bar"><i style="width:'+s+'%;background:'+col[lb[1]]+'"></i></div><span class="pa-an" style="color:'+(ctx?'var(--dm)':col[lb[1]])+'">'+s+'</span></div>';};
+  var head=function(t,s){var lb=par_lab(s);return '<div class="pa-hd"><h3>'+t+'</h3><span class="pa-l" style="color:'+col[lb[1]]+'">'+lb[0]+'</span><span class="pa-g" style="color:'+col[lb[1]]+'">'+s+'</span></div>';};
+  var pts=function(L){return L.map(function(z){return z[0]+' <b>'+(z[1]>0?'+':'')+String(z[1]).replace('-','&minus;')+'</b>';}).join(' &middot; ');};
+  var sg=function(v){return v==null?'':' ('+(v>0?'+':'')+String(v).replace('-','&minus;')+')';};
+  var M=R.mac,Q=R.pre;
+  var at='<div class="pa-aw"><div class="pa-bx">'+head('Atractivo &middot; solo macro',M.g)+bar('Bonos US$',M.b)+bar('Bonos $',M.bp)+bar('Acciones',M.a,1)+bar('Peso',M.m)+
+    '<div class="pa-why"><b>Bonos en d&oacute;lares:</b> '+pts(M.B)+'<br><b>Bonos en pesos:</b> '+pts(M.BP)+'<br><b>Acciones (contexto):</b> '+pts(M.A)+'<br><b>Peso:</b> '+pts(M.M)+'</div></div>';
+  at+=Q?'<div class="pa-bx">'+head('Atractivo &middot; con precio',Q.g)+bar('Bonos US$',Q.b)+bar('Bonos $',Q.bp)+bar('Acciones',Q.a,1)+bar('Peso',Q.m)+
+    '<div class="pa-why"><b>Bonos en d&oacute;lares:</b> '+Q.tb+sg(Q.vb)+'<br><b>Bonos en pesos:</b> '+Q.tp+sg(Q.vp)+'<br><b>Acciones (contexto):</b> sin medida de valuaci&oacute;n (no hay PER hist&oacute;rico del Merval); queda la nota macro.<br><b>Peso:</b> '+Q.tm+sg(Q.vm)+
+    '<br><span style="color:var(--dm)">Precios al '+Q.upd.split('-').reverse().join('/')+'. Mitad macro, mitad valuaci&oacute;n.</span></div></div>':
+    '<div class="pa-bx"><div class="pa-hd"><h3>Atractivo &middot; con precio</h3></div><div class="pa-why">Sin datos de precio.</div></div>';
+  at+='</div><div class="pa-disc">0&ndash;100: 50 = neutral. Indicador anal&iacute;tico, no es una recomendaci&oacute;n de inversi&oacute;n. Todav&iacute;a sin backtest para Argentina.</div>';
+  // Últimos datos
+  var rows=[['Riesgo pa&iacute;s',pr&&pr.rp?par_f(pr.rp.v,0)+' pb':'&mdash;',pr&&pr.rp?pr.rp.f:''],['Reservas netas (RIN)',x.rin==null?'&mdash;':'US$ '+par_f(x.rin,0)+' M',x.rinF||''],
+    ['Brecha CCL',pr&&pr.fx?par_f(pr.fx.brecha)+'%':'&mdash;',pr&&pr.fx?pr.fx.ccl_f:''],['TAMAR',par_f(m.tna)+'% TNA',m.l],
+    ['IPC',par_f(i.last)+'% m/m',par_mes(i.l)],['Fiscal (primario del mes)','$'+par_f(D.fiscal.primario[D.fiscal.primario.length-1],0)+' mil M',par_mes(f.l)],
+    ['Saldo comercial','US$ '+par_f(D.ica.saldo[D.ica.saldo.length-1],0)+' M',par_mes(x.icl)],['EMAE desest.',par_s(a.last)+'% m/m',par_mes(a.l)],
+    ['Asalariados privados (SIPA)',par_s(D.sipa.privado[D.sipa.privado.length-1])+'% m/m',par_mes(e.l)],
+    ['Tipo de cambio real',pr&&pr.itcrm?par_f(pr.itcrm.v):'&mdash;',pr&&pr.itcrm?pr.itcrm.f:'']];
+  var tb='<div class="pa-bx"><h3>&Uacute;ltimo dato de cada indicador</h3>'+rows.map(function(r){return '<div class="pa-row"><span>'+r[0]+'</span><b>'+r[1]+'</b><span class="m">'+r[2]+'</span></div>';}).join('')+'</div>';
+  var how='<div class="pa-bx"><h3>C&oacute;mo leerlo</h3><div class="pa-why" style="border:none;margin:0;padding:0">'+
+    '<b>Diagn&oacute;stico:</b> sale de cruzar actividad (EMAE desestacionalizado, promedio de 3 meses: crece &ge;+0,25%, cae &le;&minus;0,25%) con la direcci&oacute;n de la inflaci&oacute;n (promedio de 3 meses contra los 3 anteriores, &plusmn;0,2 pp).<br>'+
+    '<b>Atractivo:</b> cada pilar suma entre &minus;2 y +2 por activo; nota = 50 + 25 &times; promedio. <b>Bonos en d&oacute;lares</b> miran la capacidad de pago (fiscal, reservas, compras del BCRA, comercio); <b>bonos en pesos</b>, inflaci&oacute;n y liquidez; el <b>peso</b>, reservas, comercio, tasa real e inflaci&oacute;n. Con precio: riesgo pa&iacute;s (m&aacute;s alto = m&aacute;s barato), tasa real ex-ante y tipo de cambio real (peso apreciado resta).<br>'+
+    '<b>Se actualiza solo</b> con cada dato nuevo del tablero; los precios, en el cierre diario.</div></div>';
+  $('main').innerHTML='<div class="panel active" id="p0"><div class="pa-wrap">'+
+    '<div class="pa-dx" style="border-left-color:'+T.col+'"><div class="pa-top"><span class="pa-k">Argentina &middot; Resumen de situaci&oacute;n</span><span class="pa-chip" style="color:'+T.col+'">'+T.reg+'</span></div>'+
+    '<div class="pa-h">'+T.tit+'</div><div class="pa-p">'+T.par+'</div></div>'+
+    '<div class="pa-g">'+cards+'</div>'+at+'<div class="pa-b">'+tb+how+'</div></div></div>';
+}
+
+// ══ VISTA SWITCHER ══ (Resumen = vista por defecto desde 01/12/2026)
+var VISTA='pulso';
 var vistaMeta={
+  pulso:{name:'Resumen',sub:'Situaci\u00f3n y atractivo',col:'#c9a84c',
+    footer:'Resumen \u00b7 Pulso de la econom\u00eda y atractivo por activo \u00b7 elaboraci\u00f3n propia con INDEC, BCRA, Mecon y mercado',
+    label:'Resumen \u00b7 Situaci\u00f3n de la econom\u00eda y atractivo para invertir'},
   indec:{name:'INDEC',sub:'Estad\u00edsticas Oficiales',col:C.INDEC,
     footer:'INDEC \u00b7 IPC \u00b7 EMAE \u00b7 EPH \u00b7 ICA \u00b7 ISAC \u00b7 IPI \u00b7 Octubre 2026',
     label:'INDEC \u00b7 Estad\u00edsticas Oficiales'},
@@ -524,7 +755,7 @@ document.addEventListener('click',function(e){if(!$('vs').contains(e.target)){$(
 function setVista(v){
   VISTA=v;
   $('vsb').classList.remove('open');$('vsd').classList.remove('open');
-  document.querySelectorAll('.vso').forEach(function(el,i){el.classList.toggle('active',['indec','bcra','mecon','real','rem','mkt'][i]===v);});
+  document.querySelectorAll('.vso').forEach(function(el,i){el.classList.toggle('active',['pulso','indec','bcra','mecon','real','rem','mkt'][i]===v);});
   var m=vistaMeta[v];
   $('vs-dot').style.background=m.col;
   $('vs-name').textContent=m.name;
@@ -533,6 +764,7 @@ function setVista(v){
   document.body.className='vista-'+v;
   destroyAll();
   Promise.resolve(
+    v==='pulso'?buildPULSO():
     v==='indec'?buildINDEC():
     v==='bcra'?buildBCRA():
     v==='mecon'?buildMECON():
@@ -1363,6 +1595,9 @@ function emiCharts(){
     scales:{x:{stacked:true,grid:gc,ticks:tk,border:{color:'transparent'}},y:{stacked:true,grid:gc,ticks:{color:C.DM,font:{size:10},callback:function(v){return v.toLocaleString('es-AR');}},border:{color:'transparent'}}}}});
   emiTbl();
 }
+/*PRECIOAR-START*/
+var PRECIO_AR={"upd":"2026-12-01","rp":{"v":985.0,"f":"30/11/2026","prev":787.0,"prev_f":"30/10/2026","avg10":1413.11,"pct10":40,"min10":342.0,"max10":4362.0},"itcrm":{"v":85.42,"f":"16/10/2026","prev":85.85,"prev_f":"16/09/2026","avg10":101.34,"pct10":13,"min10":74.47,"max10":162.2},"fx":{"ccl":1752.6,"ccl_f":"01/12/2026","of":1608.4695,"of_f":"30/11/2026","brecha":9.0}};
+/*PRECIOAR-END*/
 /*RIN-START*/
 var D_RIN={"f":"26/11/2026","v":-1125,"prev_f":"27/10/2026","prev":3070,"bop":4221.5,"bop_f":"31/10/2026"};
 /*RIN-END*/
@@ -3174,9 +3409,10 @@ $('upd').textContent='Datos al '+new Date().toLocaleDateString('es-AR',{day:'num
     });
     if(s._meta) console.info('[seed] actualizado:', s._meta.updated);
   }).catch(function(){}).finally(function(){
-    buildINDEC();
-    setTimeout(function(){ loadLiveData().catch(function(){}); }, 300);
-    setTimeout(function(){ loadBCRAData().catch(function(){}); }, 2000);
+    setVista('pulso');
+    var rePulso=function(){ if(VISTA==='pulso') try{ buildPULSO(); }catch(e){} };
+    setTimeout(function(){ loadLiveData().catch(function(){}).then(rePulso); }, 300);
+    setTimeout(function(){ loadBCRAData().catch(function(){}).then(rePulso); }, 2000);
   });
 })();
 </script>
