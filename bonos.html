@@ -2066,23 +2066,14 @@ function renderTFBandChart() {
              tcBK, protegido, sobreTC, pisoVto:banda.piso, techoVto:banda.techo, tem:d.tem };
   }).filter(Boolean);
 
-  // ── Línea TC según inflación breakeven promedio (de cerRegFn) ─
+  // ── Línea TC según inflación breakeven (método v2, 01/12/2026) ─
+  // Para cada bono CER con IPC por conocer: TC de hoy creciendo a su inflación mensual breakeven v2 (la de la tabla
+  // Breakeven, BK_PATH lo arma bkevRender) hasta su vencimiento. Antes (v1) era una sola inflación promedio desde la TIR
+  // real con el CER de hoy, que en el tramo corto daba breakevens artificialmente altos.
   const bkevLine = [];
-  const hasCerRegFn = cerZcPts.length>0 || (typeof cerRegFn==='function' && cerRegFn(100) !== 0);
-  if (hasCerRegFn) {
-    const bkPoints = base.map(d => {
-      const dtm = getDTM(TF_VTO[d.symbol]) ?? d.dtm;
-      if (!dtm || dtm <= 0) return null;
-      const tirRealAnual = cerCurveReal(Math.max(dtm, 30));
-      const tirRealMens  = Math.pow(1 + tirRealAnual/100, 30/365) - 1;
-      const infBK        = (1 + d.tem/100) / (1 + tirRealMens) - 1;
-      return { dtm, infBK };
-    }).filter(Boolean);
-    if (bkPoints.length) {
-      const avgInfBK = bkPoints.reduce((s,p)=>s+p.infBK,0) / bkPoints.length;
-      for (let d = 0; d <= maxDTM; d += 5)
-        bkevLine.push({x:d, y: tc * Math.pow(1 + avgInfBK, d/30)});
-    }
+  if (window.BK_PATH && BK_PATH.length) {
+    bkevLine.push({x:0, y:tc});
+    BK_PATH.filter(p=>p.x>0 && p.x<=maxDTM).forEach(p=>bkevLine.push({x:p.x, y:tc*p.g, bkSym:p.sym, pi:p.pi}));
   }
 
   // ── Chart ────────────────────────────────────────────────────
@@ -2109,7 +2100,7 @@ function renderTFBandChart() {
     datasets.push({
       label:'TC según breakeven CER', data:bkevLine, type:'line',
       borderColor:'rgba(251,146,60,.75)', borderWidth:2, borderDash:[3,3],
-      pointRadius:0, fill:false, tension:0.3, order:17,
+      pointRadius:0, fill:false, tension:0.2, order:17,
     });
   }
   datasets.push({
@@ -2141,7 +2132,8 @@ function renderTFBandChart() {
           callbacks:{
             title(i){return i[0].raw.sym||'';},
             label(i){
-              const d=i.raw; if(!d.sym) return `TC: $${i.parsed.y.toFixed(0)}`;
+              const d=i.raw; if(d.bkSym) return [`TC si acompaña la inflación breakeven: $${i.parsed.y.toFixed(0)}`, `${d.bkSym}: breakeven ${d.pi.toFixed(2)}% mensual · ${d.x}d`];
+              if(!d.sym) return `TC: $${i.parsed.y.toFixed(0)}`;
               const prot = d.protegido ? '✓ BANDA CUBRE: techo < TC breakeven (el dólar no puede ganarle)' : '⚠ RIESGO: el dólar puede superar el breakeven dentro de la banda';
               return [
                 `TC breakeven: $${d.tcBK.toFixed(2)}/USD`,
@@ -3371,11 +3363,13 @@ let bkevChart = null;
 //  Antes (v1): TIR real anualizada con el CER de hoy (T−10), que en el tramo corto mezclaba inflación ya conocida
 //  y producía TIR reales absurdas (X30N6 −0,9%, X29E7 −5,5%) → breakevens corto plazo artificialmente altos.
 // ═══════════════════════════════════════════════════════════════
-const FERIADOS_AR = new Set([ // nacionales (incl. puentes) — aproximado, revisar cada año
+const FERIADOS_AR = new Set([ // nacionales + puentes, fuente api.argentinadatos.com/v1/feriados (revisado 01/12/2026). Trasladables 2027 ya corridos
+  // según Ley 27.399 (mar/mié → lunes anterior, jue/vie → lunes siguiente; sáb/dom no se mueven). Puentes 2027: el Gobierno todavía no los decretó.
+  // Jueves Santo (no laborable) se cuenta como inhábil: no hay operatoria bancaria.
   '2026-01-01','2026-02-16','2026-02-17','2026-03-23','2026-03-24','2026-04-02','2026-04-03','2026-05-01','2026-05-25','2026-06-15','2026-06-20',
-  '2026-07-09','2026-07-10','2026-08-17','2026-10-12','2026-11-23','2026-12-07','2026-12-08','2026-12-25',
-  '2027-01-01','2027-02-08','2027-02-09','2027-03-24','2027-03-25','2027-03-26','2027-04-02','2027-05-01','2027-05-25','2027-06-14','2027-06-20',
-  '2027-07-09','2027-08-16','2027-10-11','2027-11-22','2027-12-08','2027-12-25']);
+  '2026-07-09','2026-07-10','2026-08-17','2026-10-12','2026-11-09','2026-11-23','2026-12-07','2026-12-08','2026-12-25',
+  '2027-01-01','2027-02-08','2027-02-09','2027-03-24','2027-03-25','2027-03-26','2027-04-02','2027-05-01','2027-05-25','2027-06-20','2027-06-21',
+  '2027-07-09','2027-08-16','2027-10-11','2027-12-08','2027-12-25']);
 const MES_C=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 function bkIso(d){ return d.toISOString().slice(0,10); }
 function bkIsBiz(d){ const w=d.getUTCDay(); return w!==0 && w!==6 && !FERIADOS_AR.has(bkIso(d)); }
@@ -3412,7 +3406,7 @@ function bkevRender() {
   const lastPub = bkCerSerie ? bkCerSerie.at(-1) : (cerOf ? {fecha:todayIso, valor:cerOf} : null);
   if(!lastPub || !cerPriceMap){ st.textContent='cargando curva CER…'; return; }
   const remAvg=(a,b)=>{ const v=[]; let {y,m}=a; while(y<b.y||(y===b.y&&m<=b.m)){ v.push(bandIpcDefault(y*100+m)); m++; if(m>12){m=1;y++;} } return v.length?v.reduce((s,x)=>s+x,0)/v.length:null; };
-  const rows=[], known=[];
+  const rows=[], known=[], path=[];
   CER_INSTR.filter(i=>i.tipo==='ZC').forEach(i=>{
     const p=cerPriceMap[i.sym]; const P=p&&(p.c||p.price); if(!(P>0)||!i.cer0) return;
     const ds=bkDays(settle,i.vtoi); if(ds<=0) return;
@@ -3427,6 +3421,7 @@ function bkevRender() {
     const extra=bkDays(lastPub.fecha,tadj);
     const need=P*Math.pow(1+temNom/100,ds/30)*i.cer0/100/lastPub.valor;
     const bk=(Math.pow(need,30/extra)-1)*100;
+    { const x=bkDays(todayIso,i.vtoi); path.push({sym:i.sym, x, pi:bk, g:Math.pow(1+bk/100,x/30)}); }
     const _d1=new Date(lastPub.fecha+'T00:00:00Z'); _d1.setUTCDate(_d1.getUTCDate()+1); const m0n=bkIpcMonthOf(bkIso(_d1)); // primer IPC no incorporado al CER publicado
     const m1=bkIpcMonthOf(tadj);
     const rem=remAvg(m0n,m1);
@@ -3434,6 +3429,8 @@ function bkevRender() {
       ipcDesde:bkYmLabel(m0n), ipcHasta:bkYmLabel(m1), rem, vsRem:rem==null?null:bk-rem});
   });
   rows.sort((a,b)=>a.ds-b.ds); known.sort((a,b)=>a.ds-b.ds);
+  window.BK_PATH = path.sort((a,b)=>a.x-b.x);
+  if(typeof tfBandChart!=='undefined' && tfBandChart) try{ renderTFBandChart(); }catch(e){}
   st.textContent=`CER publicado hasta ${lastPub.fecha.split('-').reverse().join('/')} (${lastPub.valor.toFixed(2)}) · liquidación ${settle.split('-').reverse().join('/')}`+(bkCerSerie?'':' · ⚠ sin serie BCRA, usando CER T−10');
   // ── Tabla principal
   document.getElementById('bk-count').textContent='· '+rows.length+' bonos CER con IPC por conocer';
