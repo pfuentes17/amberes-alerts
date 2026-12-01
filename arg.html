@@ -509,7 +509,7 @@ var vistaMeta={
     footer:'Mecon \u00b7 Finanzas \u00b7 AFIP \u00b7 Resultado fiscal \u00b7 Deuda \u00b7 Septiembre 2026',
     label:'Ministerio de Econom\u00eda \u00b7 Hacienda \u00b7 Finanzas'},
   real:{name:'Econom\u00eda Real',sub:'SIPA \u00b7 Construya \u00b7 ACARA',col:C.REAL,
-    footer:'SIPA \u00b7 \u00cdndice Construya \u00b7 ACARA patentamientos \u00b7 Julio 2026',
+    footer:'SIPA \u00b7 \u00cdndice Construya \u00b7 ACARA patentamientos \u00b7 Agosto 2026',
     label:'Econom\u00eda Real \u00b7 SIPA \u00b7 Construya \u00b7 ACARA'},
   rem:{name:'REM',sub:'Expectativas de Mercado',col:'#38bdf8',
     footer:'BCRA \u00b7 Relevamiento de Expectativas de Mercado (REM) \u00b7 Mensual',
@@ -921,23 +921,23 @@ var D={
          venc:[{l:'2026',v:27.1},{l:'2027',v:26.5},{l:'2028',v:33.0},{l:'2029',v:29.1},{l:'2030+',v:155.5}],
          finan:{l:["Ene 26","Feb 26","Mar 26","Abr 26"],letes:[3200,2800,3500,2900],bonos:[1800,2100,1600,2200]}},
   // ── ECONOMIA REAL ──────────────────────
-  sipa:{l:["Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26"],
-        privado:[-0.2,-0.2,-0.2,-0.3,-0.2,-0.2,0.0,-0.1,-0.2,-0.2,-0.1,-0.2],  // Asalariados privados, var. m/m desestacionalizada — Tabla 5 SIPA (trabajoregistrado_2607_informe.pdf, datos jul-26, publicado oct-26)
-        yoy:   [-0.2,-0.4,-0.8,-1.2,-1.4,-1.6,-1.7,-1.6,-2.1,-2.3,-2.0,-2.2], // YoY (Tabla 5)
-        salReal:[0.34,-0.71,-0.22,-0.36,-0.26,-0.75,-1.30,-1.30,1.36,-0.10,0.0,0.2]}, // (histórico, ver D.salRealIS que llega a sep-26) // IS INDEC priv.reg (id:149.1_SOR_PRIADO_OCTU_0_25) MoM nominal / IPC MoM — datos.gob.ar. Jun26: INDEC salarios_08_26 (nom priv.reg +1.9%) / IPC Jun26 (+1.9%)
+  sipa:{l:["Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26"],
+        privado:[-0.2,-0.3,-0.3,-0.2,-0.2,-0.1,-0.1,-0.2,-0.2,-0.1,-0.2,-0.1],  // Asalariados privados, var. m/m desestacionalizada — Tabla 5 SIPA (trabajoregistrado_2608_informe.pdf, datos ago-26, publicado nov-26; serie revisada)
+        yoy:   [-0.4,-0.8,-1.2,-1.4,-1.6,-1.7,-1.6,-2.1,-2.3,-2.1,-2.2,-2.1], // YoY (Tabla 5)
+        salReal:[-0.71,-0.22,-0.36,-0.26,-0.75,-1.30,-1.30,1.36,-0.10,0.04,0.15,1.11]}, // = D.salRealIS sep-25→ago-26 (IS INDEC priv. reg. real m/m)
   // Salario real IS INDEC priv. registrado, var. mensual real = (1+IS m/m)/(1+IPC m/m)-1 — INDEC salarios_11_26 (publicado 13/11/2026): sep-26 IS +1,94% vs IPC +1,9% (≈0,0% real); total +1,25% m/m, +34,3% a/a
   salRealIS:{l:["Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26"],v:[-0.71,-0.22,-0.36,-0.26,-0.75,-1.3,-1.3,1.36,-0.1,0.04,0.15,1.11,0.04]},
-  // ── SIPA COMPLETO — Fuente: "Situación y evolución del trabajo registrado" MCyH Jul 2026 (trabajoregistrado_2607_informe.pdf, publicado oct-2026)
+  // ── SIPA COMPLETO — Fuente: "Situación y evolución del trabajo registrado" MCyH Ago 2026 (trabajoregistrado_2608_informe.pdf, publicado nov-2026)
   sipaFull:{
-    // Snapshot Jul 2026 (en miles de trabajadores) — Tabla 1 informe SIPA jul 2026 (claves feb26/feb25 = ahora jul-26 / jul-25)
+    // Snapshot Ago 2026 (en miles de trabajadores) — Tabla 1 informe SIPA ago 2026 (claves feb26/feb25 = ahora ago-26 / ago-25)
     cats:['Asal. Privados','Monotributistas','Asal. Públicos','Casas Part.','Autónomos','M. Social'],
-    feb26:[6082.3,2214.9,3384.8,442.0,381.3,220.7],
-    feb25:[6216.8,2156.1,3407.6,440.0,393.0,248.9],
-    varAbs:[-134.5,58.8,-22.8,2.0,-11.7,-28.2],   // variación absoluta en miles (YoY Jul26 vs Jul25)
-    varPct:[-2.2,2.7,-0.7,0.5,-3.0,-11.3],        // variación % YoY
-    // Serie mensual nominales asalariados privados (en miles) — Tabla 5 informe SIPA
-    lPriv:["Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26"],
-    privNom:[6204.9,6199.4,6197.8,6193.2,6197.1,6190.0,6189.6,6181.5,6128.4,6100.3,6089.9,6082.3]
+    feb26:[6072.9,2239.0,3378.3,443.1,381.5,218.2],
+    feb25:[6204.9,2165.8,3406.4,440.8,393.4,248.0],
+    varAbs:[-132.0,73.2,-28.1,2.3,-11.9,-29.8],   // variación absoluta en miles (YoY Ago26 vs Ago25)
+    varPct:[-2.1,3.4,-0.8,0.5,-3.0,-12.0],        // variación % YoY
+    // Serie mensual nominales asalariados privados (en miles) — Tabla 5 informe SIPA (revisada)
+    lPriv:["Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26"],
+    privNom:[6199.4,6197.8,6193.3,6197.4,6190.5,6190.2,6182.4,6129.9,6102.1,6088.4,6080.9,6072.9]
   },
   construya:{l:["Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26"],
               mom:[-2.2,-7.1,3.3,-11.6,15.9,1.3,5.0,1.9,-2.0,-0.8,-3.5,-0.7],   // var. mensual del índice desestacionalizado — tabla oficial Grupo Construya (compartida por Pedro 02/11/2026); reemplaza la serie anterior
@@ -2488,16 +2488,16 @@ function buildREAL(){
   var pMes=PA.l[nP].split(' ')[0].toLowerCase();
   var CE=D.cemento, nE=CE.l.length-1, mE=mesLargo(CE.l[nE]), mPrevE=nE>0?mesLargo(CE.l[nE-1]):'mes anterior';
   $('kstrip').innerHTML=kpis([
-    {l:'SIPA Priv. Jul 26 MoM',v:'-0.2%',c:'r',n:'SIPA · MCyH (desest.)'},
-    {l:'SIPA Priv. YoY Jul 26',v:'-2.2%',c:'r',n:'vs julio 2025'},
+    {l:'SIPA Priv. Ago 26 MoM',v:'-0.1%',c:'r',n:'SIPA · MCyH (desest.)'},
+    {l:'SIPA Priv. YoY Ago 26',v:'-2.1%',c:'r',n:'vs agosto 2025'},
     {l:'\u00cdndice Construya '+CY.l[nC],v:pf(CY.mom[nC]),c:cl(CY.mom[nC]),n:'MoM desestacionalizado'},
     {l:'Construya YoY '+CY.l[nC],v:pf(CY.yoy[nC]),c:cl(CY.yoy[nC]),n:'Acum. ene-'+mcC+' '+pf(CY.acum)},
     {l:'Patentamientos '+PA.l[nP],v:nf(PA.unidades[nP]),c:cl(PA.yoy[nP]),n:pf(PA.yoy[nP])+' YoY \u00b7 DNRPA'},
     {l:'Acum. Patent. 20'+PA.l[nP].split(' ')[1],v:nf(pTot),c:cl(PA.acumYoy),n:'Ene-'+pMes+' '+pf(PA.acumYoy)+' a/a \u00b7 DNRPA'},
     {l:'ISAC Sep 26 YoY',v:'+5.1%',c:'g',n:'INDEC \u00b7 MoM +7.8%'},
     {l:'Sal. Real Jul 26 (IS)',v:'+0.2%',c:'g',n:'Priv. reg. · MoM real'},
-    {l:'Monot. YoY Jul 26',v:'+58.800',c:'g',n:'SIPA · compensa priv. formal'},
-    {l:'Asal.Priv. YoY Jul 26',v:'−134.500',c:'r',n:'SIPA · destrucción formal'},
+    {l:'Monot. YoY Ago 26',v:'+73.200',c:'g',n:'SIPA · compensa priv. formal'},
+    {l:'Asal.Priv. YoY Ago 26',v:'−132.000',c:'r',n:'SIPA · destrucción formal'},
     {l:'Cemento '+CE.l[nE]+' YoY',v:pf(CE.yoy[nE]),c:cl(CE.yoy[nE]),n:nf(CE.desp[nE])+' t \u00b7 AFCP'},
     {l:'Cemento MoM',v:pf(CE.mom),c:cl(CE.mom),n:'vs '+mPrevE},
     {l:'Ventas Pyme '+CA.l[nM],v:pf(CA.yoy[nM]),c:cl(CA.yoy[nM]),n:'YoY \u00b7 CAME'},
@@ -2509,7 +2509,7 @@ function buildREAL(){
     panel2col('p0',
       shdr('Econom\u00eda Real \u2014 Actividad e Industria','SIPA \u00b7 \u00cdndice Construya \u00b7 ACARA \u00b7 Octubre 2026','')+
       '<div class="og">'+
-        ocard('rm0','SIPA \u00b7 Empleo','Empleo Registrado Privado','Variaci\u00f3n mensual s/e','-0.2%','r','Jul 2026','YoY: -2.2%<br>5 meses de ca\u00edda',1)+
+        ocard('rm0','SIPA \u00b7 Empleo','Empleo Registrado Privado','Variaci\u00f3n mensual s/e','-0.1%','r','Ago 2026','YoY: -2.1%<br>15 meses de ca\u00edda',1)+
         ocard('rm1','\u00cdndice Construya','Construcci\u00f3n Privada','Despachos insumos sectoriales',pf(CY.mom[nC]),cl(CY.mom[nC]),mC+' MoM','YoY: '+pf(CY.yoy[nC])+'<br>Acum: '+pf(CY.acum),2)+
         ocard('rm2','DNRPA \u00b7 Patentamientos','Autos 0km \u2014 DNRPA','Unidades patentadas mensuales',nf(PA.unidades[nP]),cl(PA.yoy[nP]),mP,pf(PA.yoy[nP])+' YoY<br>'+pf(pMom)+' vs mes anterior',3)+
         ocard('rm3','ISAC \u00b7 INDEC','Ind. Sint. Construcci\u00f3n','Variaci\u00f3n YoY INDEC','+5.1%','g','Sep 2026','MoM +7.8% \u00b7 acum +1.3%',4)+
@@ -2517,23 +2517,23 @@ function buildREAL(){
         ocard('rm5','Cemento \u00b7 AFCP','Despacho mensual nacional','Variaci\u00f3n interanual YoY',pf(CE.yoy[nE]),cl(CE.yoy[nE]),mE,nf(CE.desp[nE])+' t<br>MoM: '+pf(CE.mom),2)+
         ocard('rm6','Ventas Pyme \u00b7 CAME','\u00cdndice Ventas Minoristas','Variaci\u00f3n interanual real',pf(CA.yoy[nM]),cl(CA.yoy[nM]),mM,'MoM: '+pf(CA.mom[nM])+'<br>Acum: '+pf(CA.acum[nM]),2)+
         ocard('rm7','ADEFA \u00b7 Producci\u00f3n','Autom\u00f3viles y com. livianos','Unidades producidas',nf(AD.prod[nA]),cl(AD.yoyProd[nA]),mA,pf(AD.yoyProd[nA])+' YoY<br>Acum: '+pf(AD.acumProd),3)+
-        ocard('rm8','SIPA \u00b7 Composici\u00f3n','Empleo registrado Jul 2026','Asalariados priv. vs Monotributistas','-135K/+59K','r','Jul 2026','Sustituci\u00f3n formal<br>12.726.000 totales',3)+
+        ocard('rm8','SIPA \u00b7 Composici\u00f3n','Empleo registrado Ago 2026','Asalariados priv. vs Monotributistas','-132K/+73K','r','Ago 2026','Sustituci\u00f3n formal<br>12.733.000 totales',3)+
       '</div>',
       cal,true)+
     panel2col('p1',
-      shdr('SIPA \u00b7 Empleo Registrado Privado','Ministerio de Capital Humano \u2014 SIPA (trabajo registrado)','-0.2%','MoM Jul 2026 \u00b7 Privado','r')+
-      src('SIPA \u00b7 Secretar\u00eda de Trabajo, Empleo y Seguridad Social \u00b7 Datos julio 2026 (provisorios)')+
-      sr4([{l:'MoM Jul 26 (privado)',v:'-0.2%',c:'r',n:'5 meses de ca\u00edda (mar-jul)',x:'real'},{l:'YoY Jul 26 (priv.)',v:'-2.2%',c:'r',n:'Construc. -0.6% \u00b7 Ind. -4.4%',x:'real'},{l:'MoM Jun 26',v:'-0.1%',c:'r',n:'YoY: -2.0%',x:'real'},{l:'MoM May 26',v:'-0.2%',c:'r',n:'YoY: -2.3%',x:'real'}])+
-      bx1('sp1','h240','SIPA \u2014 Empleo Registrado Privado MoM \u2014 Ago 2025\u2013Jul 2026','c-real')+
-      bx2(['sp2','sp3'],['IS INDEC \u2014 Salario Real Priv. Registrado MoM (Sep 25\u2013Sep 26)','SIPA \u2014 Variaci\u00f3n YoY por Sector \u00b7 Jul 2026 (SIPA)'],'h320',['c-real',''])+
-      src('SIPA \u00b7 Min. Capital Humano \u2014 \u201cSituaci\u00f3n y evoluci\u00f3n del trabajo registrado\u201d \u00b7 Datos Jul 2026')+
+      shdr('SIPA \u00b7 Empleo Registrado Privado','Ministerio de Capital Humano \u2014 SIPA (trabajo registrado)','-0.1%','MoM Ago 2026 \u00b7 Privado','r')+
+      src('SIPA \u00b7 Secretar\u00eda de Trabajo, Empleo y Seguridad Social \u00b7 Datos agosto 2026 (provisorios)')+
+      sr4([{l:'MoM Ago 26 (privado)',v:'-0.1%',c:'r',n:'15 meses de ca\u00edda (desde jun-25)',x:'real'},{l:'YoY Ago 26 (priv.)',v:'-2.1%',c:'r',n:'Construc. -0.4% \u00b7 Ind. -4.4%',x:'real'},{l:'MoM Jul 26',v:'-0.2%',c:'r',n:'YoY: -2.2%',x:'real'},{l:'MoM Jun 26',v:'-0.1%',c:'r',n:'YoY: -2.1%',x:'real'}])+
+      bx1('sp1','h240','SIPA \u2014 Empleo Registrado Privado MoM \u2014 Sep 2025\u2013Ago 2026','c-real')+
+      bx2(['sp2','sp3'],['IS INDEC \u2014 Salario Real Priv. Registrado MoM (Sep 25\u2013Sep 26)','SIPA \u2014 Variaci\u00f3n YoY por Sector \u00b7 Ago 2026 (SIPA)'],'h320',['c-real',''])+
+      src('SIPA \u00b7 Min. Capital Humano \u2014 \u201cSituaci\u00f3n y evoluci\u00f3n del trabajo registrado\u201d \u00b7 Datos Ago 2026')+
       sr4([
-        {l:'Asal. Priv. YoY Jul 26',v:'\u2212134.500',c:'r',n:'6.082.300 registrados',x:'real'},
-        {l:'Monotributistas YoY',v:'+58.800',c:'g',n:'2.214.900 monotribut.',x:'real'},
-        {l:'Total Registrados Jul 26',v:'12.726.000',c:'a',n:'YoY: \u2212136.500 personas',x:'real'},
-        {l:'Efecto Sustituci\u00f3n',v:'\u221244%',c:'r',n:'Monot. compensa p\u00e9rdida formal',x:'real'}
+        {l:'Asal. Priv. YoY Ago 26',v:'\u2212132.000',c:'r',n:'6.072.900 registrados',x:'real'},
+        {l:'Monotributistas YoY',v:'+73.200',c:'g',n:'2.239.000 monotribut.',x:'real'},
+        {l:'Total Registrados Ago 26',v:'12.733.000',c:'a',n:'YoY: \u2212126.400 personas',x:'real'},
+        {l:'Efecto Sustituci\u00f3n',v:'\u221255%',c:'r',n:'Monot. compensa p\u00e9rdida formal',x:'real'}
       ])+
-      bx2(['sp4','sp5'],['SIPA \u2014 Variaci\u00f3n Absoluta YoY por Categor\u00eda (miles \u00b7 Jul26 vs Jul25)','SIPA \u2014 Asalariados Privados Nominales en miles \u00b7 Ago 25\u2013Jul 26'],'h230',['c-real','c-real']),
+      bx2(['sp4','sp5'],['SIPA \u2014 Variaci\u00f3n Absoluta YoY por Categor\u00eda (miles \u00b7 Ago26 vs Ago25)','SIPA \u2014 Asalariados Privados Nominales en miles \u00b7 Sep 25\u2013Ago 26'],'h230',['c-real','c-real']),
       cal)+
     panel2col('p2',
       shdr('\u00cdndice Construya','Despachos de insumos para la construcci\u00f3n privada',pf(CY.mom[nC]),mC+' \u00b7 MoM Desest.',cl(CY.mom[nC]))+
@@ -2646,9 +2646,9 @@ function buildREAL(){
     // SIPA
     bar('sp1',D.sipa.l,D.sipa.privado,{cf:function(v){return v>=0?ar:C.RD;},ac:ar});
     bar('sp2',D.salRealIS.l,D.salRealIS.v,{cf:function(v){return v>=0?C.G4:C.RD;},ac:ar});
-    // sp3: YoY por sector Jul 2026 — Tabla 1 SIPA "Situación y evolución del trabajo registrado" jul 2026
-    barH('sp3',['Pesca','Agro','Elec./Gas/Agua','Enseñanza','Serv.Soc./Salud','Construc.','Act.Inmob./Emp.','Minería','Serv.Com./Pers.','Hoteles/Rest.','Transporte','Comercio','Industria','Intermed.Fin.'],
-      [5.8,0.4,0.3,0.1,0.0,-0.6,-1.1,-1.4,-1.6,-1.8,-2.4,-3.4,-4.4,-4.8],
+    // sp3: YoY por sector Ago 2026 — Tabla 1 SIPA "Situación y evolución del trabajo registrado" ago 2026
+    barH('sp3',['Pesca','Agro','Elec./Gas/Agua','Enseñanza','Serv.Soc./Salud','Minería','Construc.','Act.Inmob./Emp.','Serv.Com./Pers.','Hoteles/Rest.','Transporte','Comercio','Intermed.Fin.','Industria'],
+      [2.0,0.3,0.2,0.2,0.2,-0.1,-0.4,-1.1,-1.1,-2.0,-2.7,-3.5,-3.9,-4.4],
       {cf:function(v){return v>0?C.G4:v===0?C.OR:C.RD;},s:'%',ac:ar});
     // SIPA Full breakdown
     barH('sp4',D.sipaFull.cats,D.sipaFull.varAbs,{cf:function(v){return v>=0?C.G4:C.RD;},ac:ar});
