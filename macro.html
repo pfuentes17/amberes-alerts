@@ -248,6 +248,7 @@ footer{border-top:1px solid var(--br);padding:12px 44px;background:var(--nv2);di
         <div class="cso" onclick="go('eu')"><span class="fl">&#127466;&#127482;</span><div>Europa (EA)</div></div>
         <div class="cso" onclick="go('jp')"><span class="fl">&#127471;&#127477;</span><div>Jap&#243;n</div></div>
         <div class="cso" onclick="go('uk')"><span class="fl">&#127468;&#127463;</span><div>Reino Unido</div></div>
+        <div class="cso" onclick="go('de')"><span class="fl">&#127465;&#127466;</span><div>Alemania</div></div>
         <div class="cso" onclick="go('cmp')"><span class="fl">&#9878;&#65039;</span><div>Comparar pa&iacute;ses</div></div>
       </div>
     </div>
@@ -297,7 +298,7 @@ function mini(id,vals,color){
 }
 
 // ══ COUNTRY SWITCHER ══
-var ctries={us:{f:'&#127482;&#127480;',n:'EE.UU.'},br:{f:'&#127463;&#127479;',n:'Brasil'},cn:{f:'&#127464;&#127475;',n:'China'},eu:{f:'&#127466;&#127482;',n:'Europa'},jp:{f:'&#127471;&#127477;',n:'Jap&#243;n'},uk:{f:'&#127468;&#127463;',n:'Reino Unido'},cmp:{f:'&#9878;&#65039;',n:'Comparar pa&iacute;ses'},cal:{f:'&#128197;',n:'Calendario'}};
+var ctries={us:{f:'&#127482;&#127480;',n:'EE.UU.'},br:{f:'&#127463;&#127479;',n:'Brasil'},cn:{f:'&#127464;&#127475;',n:'China'},eu:{f:'&#127466;&#127482;',n:'Europa'},jp:{f:'&#127471;&#127477;',n:'Jap&#243;n'},uk:{f:'&#127468;&#127463;',n:'Reino Unido'},de:{f:'&#127465;&#127466;',n:'Alemania'},cmp:{f:'&#9878;&#65039;',n:'Comparar pa&iacute;ses'},cal:{f:'&#128197;',n:'Calendario'}};
 function toggleCS(){$('csb').classList.toggle('open');$('csd').classList.toggle('open');}
 document.addEventListener('click',function(e){if(!$('cs').contains(e.target)){$('csb').classList.remove('open');$('csd').classList.remove('open');}});
 function go(c){
@@ -305,7 +306,7 @@ function go(c){
   document.querySelectorAll('.cso').forEach(function(el,i){el.classList.toggle('active',Object.keys(ctries)[i]===c);});
   $('csf').innerHTML=ctries[c].f;$('csn').innerHTML=ctries[c].n;
   destroyAll();
-  var fns={us:buildUS,br:buildBR,cn:buildCN,eu:buildEU,jp:buildJP,uk:buildUK,cmp:buildCMP,cal:buildCAL};
+  var fns={us:buildUS,br:buildBR,cn:buildCN,eu:buildEU,jp:buildJP,uk:buildUK,de:buildDE,cmp:buildCMP,cal:buildCAL};
   fns[c]();
 }
 function showTab(i,pref){
@@ -839,6 +840,8 @@ function erHeat(id,key,dec,lo,mid,hi){
 // (después de 'hasta' vuelve solo al texto automático).
 // Reino Unido: respaldo con el seed del 30/11/2026 (ONS + Banco de Inglaterra); update_macro_paises.py uk() lo actualiza en seed.json
 D.uk={"cpi":{"l":["Oct 24","Nov 24","Dic 24","Ene 25","Feb 25","Mar 25","Abr 25","May 25","Jun 25","Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26","Oct 26"],"v":[2.3,2.6,2.5,3.0,2.8,2.6,3.5,3.4,3.6,3.8,3.8,3.8,3.6,3.2,3.4,3.0,3.0,3.3,2.8,2.8,2.6,2.9,3.1,3.5,3.6]},"cpiCore":[3.3,3.5,3.2,3.7,3.5,3.4,3.8,3.5,3.7,3.8,3.6,3.5,3.4,3.2,3.2,3.1,3.2,3.1,2.5,2.6,2.6,2.6,2.6,2.8,2.8],"cpiServ":[5.0,5.0,4.4,5.0,5.0,4.7,5.4,4.7,4.7,5.0,4.7,4.7,4.5,4.4,4.5,4.4,4.3,4.5,3.2,3.7,3.6,3.4,3.4,3.7,3.7],"gdp":{"l":["Q2 24","Q3 24","Q4 24","Q1 25","Q2 25","Q3 25","Q4 25","Q1 26","Q2 26","Q3 26"],"v":[0.6,0.2,0.4,0.6,0.0,0.2,0.0,0.6,0.5,0.7]},"gdpYoy":{"l":["Q2 24","Q3 24","Q4 24","Q1 25","Q2 25","Q3 25","Q4 25","Q1 26","Q2 26","Q3 26"],"v":[0.9,1.3,1.9,1.8,1.1,1.2,0.8,0.8,1.4,1.9]},"ind":{"l":["Sep 24","Oct 24","Nov 24","Dic 24","Ene 25","Feb 25","Mar 25","Abr 25","May 25","Jun 25","Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26"],"yoy":[1.4,1.9,1.4,1.7,1.9,1.6,1.2,1.2,0.6,1.2,1.3,0.9,0.9,0.7,0.8,0.6,0.6,0.7,1.1,1.2,1.4,1.4,1.8,1.9,2.1],"mom":[0.1,0.0,0.0,0.4,0.0,0.4,0.1,-0.2,-0.2,0.4,0.0,-0.1,0.1,-0.2,0.1,0.2,0.0,0.5,0.5,-0.1,0.0,0.4,0.4,0.0,0.3]},"ur":{"l":["Ago 24","Sep 24","Oct 24","Nov 24","Dic 24","Ene 25","Feb 25","Mar 25","Abr 25","May 25","Jun 25","Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26"],"v":[4.3,4.2,4.4,4.4,4.4,4.5,4.6,4.6,4.7,4.7,4.7,4.8,5.0,5.1,5.1,5.2,5.2,4.9,5.0,4.9,4.9,4.9,4.9,4.7,4.6]},"wages":{"l":["Sep 24","Oct 24","Nov 24","Dic 24","Ene 25","Feb 25","Mar 25","Abr 25","May 25","Jun 25","Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26"],"v":[5.1,5.4,5.6,5.9,5.8,5.9,5.6,5.3,5.0,4.9,4.8,4.7,4.7,4.6,4.4,4.1,3.8,3.6,3.4,3.4,3.4,3.5,3.6,3.7,3.5]},"trade":{"l":["Sep 24","Oct 24","Nov 24","Dic 24","Ene 25","Feb 25","Mar 25","Abr 25","May 25","Jun 25","Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26"],"v":[2176.0,-4103.0,-4614.0,-1290.0,-1300.0,-3947.0,-2399.0,-3520.0,-3572.0,-3822.0,-2174.0,-2110.0,-4282.0,-6108.0,-4863.0,-1350.0,852.0,-6573.0,-10433.0,-6059.0,-2494.0,-4221.0,-2802.0,-2567.0,-5134.0]},"boe":{"l":["Ene 21","Dic 21","Feb 22","Mar 22","May 22","Jun 22","Ago 22","Sep 22","Nov 22","Dic 22","Feb 23","Mar 23","May 23","Jun 23","Ago 23","Ago 24","Nov 24","Feb 25","May 25","Ago 25","Dic 25","Nov 26"],"v":[0.1,0.25,0.5,0.75,1.0,1.25,1.75,2.25,3.0,3.5,4.0,4.25,4.5,5.0,5.25,5.0,4.75,4.5,4.25,4.0,3.75,4.0]}};
+// Alemania: respaldo con el seed del 02/12/2026 (Eurostat geo=DE + BCE); update_macro_paises.py de() lo actualiza en seed.json
+D.de={"cpi":{"l":["Nov 24","Dic 24","Ene 25","Feb 25","Mar 25","Abr 25","May 25","Jun 25","Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26","Oct 26","Nov 26"],"v":[2.4,2.8,2.8,2.6,2.3,2.2,2.1,2.0,1.9,2.0,2.3,2.3,2.5,2.0,2.1,2.0,2.8,2.9,2.7,2.4,2.8,2.9,3.3,2.9,2.7]},"cpiCore":[3.1,3.4,3.6,3.1,2.8,3.1,2.7,2.6,2.3,2.4,2.6,2.7,3.0,2.5,2.4,2.5,2.5,2.3,2.6,2.5,2.6,2.6,2.5,2.3,2.3],"ppi":{"l":["Oct 24","Nov 24","Dic 24","Ene 25","Feb 25","Mar 25","Abr 25","May 25","Jun 25","Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26","Oct 26"],"v":[-0.2,0.7,1.3,1.2,1.5,0.7,-0.2,-0.2,-0.3,-0.6,-0.9,-0.7,-0.7,-1.2,-1.5,-1.8,-2.0,0.4,2.0,2.4,2.3,3.2,4.3,5.8,6.9]},"ur":{"l":["Oct 24","Nov 24","Dic 24","Ene 25","Feb 25","Mar 25","Abr 25","May 25","Jun 25","Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26","Oct 26"],"v":[3.4,3.4,3.5,3.5,3.6,3.6,3.7,3.7,3.7,3.7,3.8,3.8,3.8,3.9,3.9,3.9,3.9,3.9,3.9,4.0,4.0,4.0,4.0,4.1,4.1]},"gdp":{"l":["Q2 24","Q3 24","Q4 24","Q1 25","Q2 25","Q3 25","Q4 25","Q1 26","Q2 26","Q3 26"],"v":[-0.1,0.1,0.2,0.1,0.0,0.0,0.3,0.4,0.3,0.1]},"gdpYoy":{"l":["Q2 24","Q3 24","Q4 24","Q1 25","Q2 25","Q3 25","Q4 25","Q1 26","Q2 26","Q3 26"],"v":[-0.1,-0.1,0.4,0.3,0.4,0.3,0.3,0.6,1.0,1.1]},"ind":{"l":["Sep 24","Oct 24","Nov 24","Dic 24","Ene 25","Feb 25","Mar 25","Abr 25","May 25","Jun 25","Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26"],"yoy":[-4.1,-4.2,-2.8,-2.9,-1.2,-3.2,1.2,-2.4,1.5,-1.4,1.0,-3.3,-0.4,0.5,0.5,0.9,-1.4,-0.6,-4.5,-1.4,-1.0,-1.0,-2.6,0.6,0.7],"mom":[-2.0,-0.3,1.1,-1.6,2.3,-1.0,3.1,-3.1,0.4,0.0,0.0,-2.3,1.1,0.4,1.0,-1.0,-0.4,0.1,-0.9,0.0,0.9,0.2,-1.7,1.0,1.3]},"trade":{"l":["Sep 24","Oct 24","Nov 24","Dic 24","Ene 25","Feb 25","Mar 25","Abr 25","May 25","Jun 25","Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26"],"v":[17059,13796,19093,18689,14275,16896,19586,16533,18233,15603,14889,16126,15892,17010,16318,17859,18422,17972,15991,13998,18253,14949,18580,18242,15487]},"ecb":{"l":["Ene 21","Jul 22","Sep 22","Nov 22","Dic 22","Feb 23","Mar 23","May 23","Jun 23","Ago 23","Sep 23","Jun 24","Sep 24","Oct 24","Dic 24","Feb 25","Mar 25","Abr 25","Jun 25","Jun 26","Sep 26"],"v":[-0.5,0.0,0.75,1.5,2.0,2.5,3.0,3.25,3.5,3.75,4.0,3.75,3.5,3.25,3.0,2.75,2.5,2.25,2.0,2.25,2.5]}};
 var PULSO_MANUAL={};
 var PULSO_CFG={
   us:{pais:'EE.UU.',cal:'EE.UU.',meta:2.0,pot:2.0,banco:'la Fed',infl:'pce',inflN:'PCE',core:'pceCore',mom:'pceMoM',tasa:'fed',tasaN:'tasa Fed efectiva',mon:'US$',tu:'mil MM',
@@ -866,7 +869,14 @@ var PULSO_CFG={
   uk:{pais:'Reino Unido',cal:'Reino Unido',meta:2.0,pot:1.5,banco:'el Banco de Inglaterra',infl:'cpi',inflN:'IPC',core:'cpiCore',mom:null,tasa:'boe',tasaN:'Bank Rate',tasaStep:true,
       mon:'&pound;',tu:'mil MM',tdiv:1000,tdec:1,gdpK:'gdpYoy',gdpM:'yoy',empM:'ur',urN:'trimestre m&oacute;vil',infDir:'yoy',rn:0.75,rnTxt:'~0,5&ndash;1%, estimaci&oacute;n de mercado',
       ind:'ind',indN:'PIB mensual',indArt:'el',indRow:'PIB mensual a/a',
-      tabs:{crec:[5,'PIB'],inf:[1,'IPC'],emp:[3,'Laboral'],pm:[2,'BoE'],ext:[4,'Balanza'],ind:[5,'PIB']}}
+      tabs:{crec:[5,'PIB'],inf:[1,'IPC'],emp:[3,'Laboral'],pm:[2,'BoE'],ext:[4,'Balanza'],ind:[5,'PIB']}},
+  // Alemania (02/12/2026): PIB real a/a (Eurostat, desest.) vs potencial ~0,5% (Bundesbank/Consejo de Expertos); producción industrial a/a
+  // como dato mensual; IPCA (HICP) vs meta 2% del BCE con el núcleo para la tasa real. La tasa es la del BCE (para toda la zona euro):
+  // tasa de depósito en fechas de cambio -> mensual; neutral real ~0% (BCE: 1,75–2,25% nominal). Balanza en MM EUR desest. -> /1000.
+  de:{pais:'Alemania',cal:'Alemania',meta:2.0,pot:0.5,banco:'el BCE',infl:'cpi',inflN:'IPCA',core:'cpiCore',mom:null,tasa:'ecb',tasaN:'tasa de dep&oacute;sito BCE',tasaStep:true,
+      mon:'&euro;',tu:'mil MM',tdiv:1000,tdec:1,gdpK:'gdpYoy',gdpM:'yoy',empM:'ur',urN:'desestacionalizado, Eurostat',infDir:'yoy',rn:0,rnTxt:'~0% real, para toda la zona euro',
+      ppi:true,ind:'ind',indN:'producci&oacute;n industrial',indArt:'la',indRow:'Producci&oacute;n industrial a/a',
+      tabs:{crec:[5,'PIB'],inf:[1,'IPCA'],emp:[3,'Laboral'],pm:[2,'BCE'],ext:[4,'Balanza'],ind:[5,'PIB']}}
 };
 function pu_f(x,d){d=d==null?1:d;var s=Number(x).toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+(?!\d))/g,'.');return s.join(',');}
 function pu_s(x,d){return (x>0?'+':x<0?'&minus;':'')+pu_f(Math.abs(x),d);}
@@ -1037,7 +1047,7 @@ function pulsoText(cc,P){
 // (2) CON PRECIO: 50% la nota macro y 50% la valuación (tasa real a 10 años vs neutral; prima de las acciones = rendimiento
 //     de las ganancias (1/PER) − tasa real; tipo de cambio real vs su promedio de 10 años). Datos de precio: seed.precio
 //     (update_precio_paises.py). Es un indicador analítico, no una recomendación.
-var ATR_PRECIO_FB={"upd":"2026-11-29","us":{"pe":23.2,"pe_src":"SPY","y10":4.85,"r10":2.73,"reer":108.89,"reer10":102.77,"reer_l":"2026-10"},"br":{"pe":10.6,"pe_src":"EWZ","y10":14.05,"r10":7.22,"reer":118.41,"reer10":116.38,"reer_l":"2026-10"},"cn":{"pe":10.8,"pe_src":"MCHI","y10":1.5962,"r10":0.9,"reer":92.92,"reer10":96.91,"reer_l":"2026-10"},"jp":{"pe":14.5,"pe_src":"EWJ","y10":2.704,"r10":0.5,"reer":66.81,"reer10":85.47,"reer_l":"2026-10"},"uk":{"pe":16.3,"pe_src":"EWU","y10":5.1435,"r10":2.0962,"reer":112.62,"reer10":104.34,"reer_l":"2026-10"}};
+var ATR_PRECIO_FB={"upd":"2026-11-29","us":{"pe":23.2,"pe_src":"SPY","y10":4.85,"r10":2.73,"reer":108.89,"reer10":102.77,"reer_l":"2026-10"},"br":{"pe":10.6,"pe_src":"EWZ","y10":14.05,"r10":7.22,"reer":118.41,"reer10":116.38,"reer_l":"2026-10"},"cn":{"pe":10.8,"pe_src":"MCHI","y10":1.5962,"r10":0.9,"reer":92.92,"reer10":96.91,"reer_l":"2026-10"},"jp":{"pe":14.5,"pe_src":"EWJ","y10":2.704,"r10":0.5,"reer":66.81,"reer10":85.47,"reer_l":"2026-10"},"uk":{"pe":16.3,"pe_src":"EWU","y10":5.1435,"r10":2.0962,"reer":112.62,"reer10":104.34,"reer_l":"2026-10"},"de":{"pe":16.9,"pe_src":"EWG","y10":3.41,"r10":1.11,"reer":98.61,"reer10":99.52,"reer_l":"2026-10"}};
 function atr_cl(x){return Math.max(-2,Math.min(2,x));}
 function atr_sc(pts){var v=pts.filter(function(z){return z!=null;});return v.length?Math.round(50+25*v.reduce(function(t,z){return t+z;},0)/v.length):null;}
 function atr_lab(s){return s>=70?['Muy atractivo','g']:s>=57?['Atractivo','g']:s>=43?['Neutral','a']:s>=30?['Poco atractivo','a']:['Desfavorable','r'];}
@@ -1161,7 +1171,7 @@ function atrHTML(cc){
   return h;
 }
 function buildCMP(){
-  var L=['us','br','cn','jp','uk'],rows=L.map(function(cc){var r=null;try{r=atrCalc(cc);}catch(e){console.error(e);}return {cc:cc,r:r};}).filter(function(z){return z.r;});
+  var L=['us','br','cn','jp','uk','de'],rows=L.map(function(cc){var r=null;try{r=atrCalc(cc);}catch(e){console.error(e);}return {cc:cc,r:r};}).filter(function(z){return z.r;});
   $('kstrip').innerHTML='';
   $('tabrow').innerHTML=tabs(['Comparar pa&iacute;ses'],'cmp');
   var cell=function(s,ctx,ver,nota){if(s==null)return '<td>&mdash;</td>';var lb=atr_lab(s),z=ver?atrZona(ver,nota,s):null;return '<td class="sc '+lb[1]+(ctx?' ctx':'')+'">'+s+(z?'<span class="at-zm '+z.k+(z.v?' v':'')+'" title="'+(z.k==='t'?'Zona tranquila':'Precauci&oacute;n')+(z.v?' (validada)':' (indicio)')+': con notas as&iacute;, una ca&iacute;da fuerte en los 6 meses siguientes pas&oacute; el '+z.p+'% de las veces (normal: '+z.f+'%). Detalle en la ficha del pa&iacute;s y en la gu&iacute;a.">'+(z.k==='t'?'&#9679;':'&#9650;')+'</span>':'')+'</td>';};
@@ -1238,7 +1248,20 @@ var PAIS_INFO={
     par:['Econom&iacute;a de <b>servicios</b>, con mucho peso de los servicios financieros (la City de Londres). Fuera de la Uni&oacute;n Europea desde 2020 (Brexit), lo que agreg&oacute; fricciones al comercio con su principal socio.',
          'La ONS publica un <b>PIB mensual</b>, algo que pocos pa&iacute;ses tienen. El desempleo sale como promedio de 3 meses y la encuesta laboral tiene problemas de respuesta desde 2023, as&iacute; que los datos de empleo hay que tomarlos con cuidado.',
          'Las grandes empresas del <b>FTSE 100</b> venden la mayor parte afuera del pa&iacute;s: la bolsa brit&aacute;nica depende m&aacute;s del mundo y de la libra que de la econom&iacute;a local.'],
-    ind:'Usa el PIB a/a contra un potencial de ~1,5%, el PIB mensual como dato m&aacute;s nuevo, el IPC contra la meta del 2%, el n&uacute;cleo para la tasa real y una neutral real estimada en ~0,75% (el BoE no publica una cifra). La tasa real a 10 a&ntilde;os es la del gilt indexado, que se mide contra el RPI: como el RPI suele dar m&aacute;s alto que el IPC, esa tasa real queda algo subestimada.'}
+    ind:'Usa el PIB a/a contra un potencial de ~1,5%, el PIB mensual como dato m&aacute;s nuevo, el IPC contra la meta del 2%, el n&uacute;cleo para la tasa real y una neutral real estimada en ~0,75% (el BoE no publica una cifra). La tasa real a 10 a&ntilde;os es la del gilt indexado, que se mide contra el RPI: como el RPI suele dar m&aacute;s alto que el IPC, esa tasa real queda algo subestimada.'},
+  de:{t:'Alemania',
+    mon:['Alemania usa el <b>euro</b>: la tasa no la decide el pa&iacute;s sino el <b>Banco Central Europeo (BCE)</b>, para los 20 pa&iacute;ses de la zona euro. El Bundesbank es parte del sistema y su presidente vota en el Consejo de Gobierno.',
+         'El BCE es independiente por tratado y su mandato es la <b>estabilidad de precios</b>: 2% de inflaci&oacute;n (IPCA de la zona euro) en el mediano plazo, sim&eacute;trica. Decide el <b>Consejo de Gobierno</b> (6 miembros del Directorio + los 20 gobernadores, con votos rotativos) en 8 reuniones por a&ntilde;o. La tasa que manda es la de <b>dep&oacute;sito</b>.',
+         'Como la tasa se fija para toda la zona, puede quedar alta o baja para Alemania: con la industria alemana d&eacute;bil, una tasa pensada para el promedio le resulta m&aacute;s restrictiva.'],
+    fis:['Rige el <b>freno de deuda</b> (Schuldenbremse) de la Constituci&oacute;n: el d&eacute;ficit estructural federal no puede pasar 0,35% del PIB y los estados no pueden tener d&eacute;ficit estructural. En 2025 se reform&oacute;: el gasto en defensa por encima de 1% del PIB qued&oacute; afuera del l&iacute;mite y se cre&oacute; un fondo especial de &euro;500 mil millones para infraestructura.',
+         'Deuda p&uacute;blica cerca del 63% del PIB, de las m&aacute;s bajas del G7. El <b>Bund</b> es el bono de referencia (libre de riesgo) de la zona euro.',
+         'Adem&aacute;s valen las reglas fiscales de la Uni&oacute;n Europea (d&eacute;ficit y deuda), con planes de mediano plazo que controla la Comisi&oacute;n.'],
+    fx:['El <b>euro flota</b> libremente; el BCE casi nunca interviene. El tipo de cambio responde a la pol&iacute;tica del BCE frente a la Fed y a la situaci&oacute;n de toda la zona.',
+        'Para Alemania el euro es m&aacute;s barato de lo que ser&iacute;a una moneda propia: eso ayuda a sus exportaciones y explica parte de su super&aacute;vit comercial.'],
+    par:['Econom&iacute;a <b>industrial y exportadora</b> (autos, maquinaria, qu&iacute;micos). Desde 2022 sufre por la energ&iacute;a cara (sin gas ruso), la competencia de China y los aranceles de EE.UU.: la producci&oacute;n industrial viene cayendo desde hace a&ntilde;os.',
+         'Gran super&aacute;vit comercial con el mundo. La encuesta empresaria <b>Ifo</b> y el PMI son los adelantos que m&aacute;s mira el mercado.',
+         'Inflaci&oacute;n: Alemania publica su IPC nacional (VPI) y el <b>IPCA</b> armonizado; el BCE mira el IPCA, que es el que usa este tablero.'],
+    ind:'Usa el PIB a/a contra un potencial bajo (~0,5%), la producci&oacute;n industrial como dato mensual, el IPCA contra la meta del 2% del BCE, el n&uacute;cleo para la tasa real y una neutral real de ~0%. La tasa es la del BCE (com&uacute;n a la zona euro). La moneda es el euro, medido con el tipo de cambio real de Alemania (BIS).'}
 };
 // ══ QUIÉN DECIDE QUÉ Y CON QUÉ LÍMITES (01/12/2026) ══ Texto fijo, institucional. Revisar si cambia una ley, una regla fiscal
 // o el calendario electoral. Filas de quien: [área, quién decide, cómo se nombra y cuánto dura, qué maneja].
@@ -1316,7 +1339,22 @@ var PAIS_GOB={
       '<b>Reglas fiscales con control externo.</b> Equilibrar el presupuesto corriente y que la deuda baje como % del PIB en 5 años. Como el margen («headroom») suele ser chico, una mala proyección de la OBR obliga a subir impuestos o recortar.',
       '<b>Disciplina del mercado.</b> El mini-budget de 2022 mostró que un anuncio fiscal sin financiamiento puede disparar las tasas de los gilts y la libra en días; desde entonces los gobiernos cuidan mucho el respaldo de la OBR.',
       '<b>Deuda indexada.</b> Cerca de un cuarto de los gilts ajusta por inflación: cuando la inflación sube, el costo de la deuda sube enseguida.',
-      '<b>Calendario.</b> El primer ministro puede adelantar las elecciones; con mayoría propia en los Comunes, un gobierno aprueba su presupuesto sin depender de otros partidos.']}
+      '<b>Calendario.</b> El primer ministro puede adelantar las elecciones; con mayoría propia en los Comunes, un gobierno aprueba su presupuesto sin depender de otros partidos.']},
+  de:{
+    quien:[
+      ['Tasa de inter&eacute;s','Banco Central Europeo (Consejo de Gobierno)','Directorio: 6 miembros por 8 a&ntilde;os no renovables, nombrados por el Consejo Europeo. Los 20 gobernadores de los bancos centrales nacionales (el del Bundesbank, propuesto por el gobierno alem&aacute;n) votan por rotaci&oacute;n.','Tasas del BCE (dep&oacute;sito, refinanciaci&oacute;n), compras y venta de bonos.'],
+      ['Meta de inflaci&oacute;n','El propio BCE','Revisa su estrategia cada pocos a&ntilde;os.','2% de IPCA de la zona euro en el mediano plazo, sim&eacute;trica.'],
+      ['Presupuesto e impuestos','Gobierno federal y Bundestag; los estados (L&auml;nder) en el Bundesrat','Bundestag: elecciones cada 4 a&ntilde;os. El canciller lo elige el Bundestag.','Presupuesto anual dentro del freno de deuda; impuestos compartidos entre Naci&oacute;n y estados.'],
+      ['Deuda','Agencia de Finanzas (Finanzagentur, del Ministerio de Finanzas)','&mdash;','Emite los Bunds, la referencia de la zona euro.'],
+      ['Tipo de cambio','BCE y Consejo de la UE (Eurogrupo)','&mdash;','El euro flota; la intervenci&oacute;n es excepcional y coordinada.'],
+      ['Bancos y mercados','BCE (supervisi&oacute;n &uacute;nica de grandes bancos) y BaFin','&mdash;','Supervisi&oacute;n de bancos, aseguradoras y mercados.']],
+    lim:[
+      '<b>Independencia por tratado.</b> El BCE no puede recibir instrucciones de los gobiernos y le est&aacute; prohibido financiar directamente a los Estados (art. 123 del Tratado).',
+      '<b>Una tasa para 20 pa&iacute;ses.</b> Alemania no tiene pol&iacute;tica monetaria propia: si su econom&iacute;a va peor que el promedio, la tasa le queda alta.',
+      '<b>Freno de deuda constitucional.</b> L&iacute;mite de 0,35% del PIB de d&eacute;ficit estructural federal; cambiarlo requiere dos tercios en ambas c&aacute;maras (se hizo en 2025 para defensa e infraestructura).',
+      '<b>Tribunal Constitucional.</b> Ya anul&oacute; maniobras fiscales (en 2023, la reasignaci&oacute;n de &euro;60 mil millones de cr&eacute;ditos de la pandemia), lo que obliga a cuidar la forma de cada gasto extraordinario.',
+      '<b>Reglas fiscales de la UE.</b> Plan de mediano plazo con techo de gasto neto, controlado por la Comisi&oacute;n Europea.',
+      '<b>Calendario.</b> Gobiernos de coalici&oacute;n: el presupuesto necesita acuerdo entre socios. Pr&oacute;ximas elecciones federales, a m&aacute;s tardar en 2029.']}
 };
 function cfHTML(cc){
   var I=PAIS_INFO[cc];if(!I)return '';
@@ -1924,6 +1962,80 @@ function buildUK(){
   },300);
 }
 
+// ══ ALEMANIA (02/12/2026) ══ Eurostat (geo=DE) + BCE (update_macro_paises.py de()). Mismo esquema que Reino Unido: Pulso + 5 pestañas.
+function buildDE(){
+  var d=D.de;
+  var ecbM=pu_stepM(d.ecb),ecbC=pu_stepM(d.ecb,d.cpi.l),bl=d.ecb.l.length,last=d.ecb.v[bl-1],mv=bl>1?last-d.ecb.v[bl-2]:0;
+  var hs=new Date().toISOString().slice(0,10),nx=function(re){var e=CAL_EVENTS.filter(function(x){return x.c==='Alemania'&&x.d>=hs&&re.test(x.n);}).sort(function(x,y){return x.d>y.d?1:-1;})[0];return e?e.d.slice(8)+'/'+e.d.slice(5,7)+'/'+e.d.slice(0,4):'&mdash;';};
+  var tb=d.trade.v.map(function(v){return Math.round(v/100)/10;}),tr3=pu_avg(pu_lastN(tb,3)),try3=tb.length>=15?pu_avg(tb.slice(-15,-12)):null;
+  var urY=d.ur.v.length>=13?d.ur.v[d.ur.v.length-13]:null;
+  var p1=function(v){v=+v;return (v>0.04?'+':'')+pu_f(v)+'%';};
+  var eur=function(v){v=+v;return (v>=0?'+':'&minus;')+'&euro;'+pu_f(Math.abs(v),1)+' mil MM';};
+  var rango=function(S){return S.l[0]+'&ndash;'+L(S.l);};
+  var coreL=L(d.cpiCore),cpiL=L(d.cpi.v),ppiL=L(d.ppi.v);
+  var gy=d.gdpYoy,ind=d.ind;
+  $('kstrip').innerHTML=kpis([
+    {l:'IPCA '+L(d.cpi.l)+' a/a',v:pu_f(cpiL)+'%',c:cpiL>3?'r':'a'},
+    {l:'IPCA n&uacute;cleo',v:pu_f(coreL)+'%',c:'a'},
+    {l:'Precios mayoristas',v:pu_f(ppiL)+'%',c:ppiL>3?'r':'a'},
+    {l:'Tasa BCE (dep&oacute;sito)',v:pu_f(last,2)+'%',c:'a'},
+    {l:'Desempleo '+L(d.ur.l),v:pu_f(L(d.ur.v))+'%',c:'a'},
+    {l:'Industria '+L(ind.l)+' a/a',v:p1(L(ind.yoy)),c:sgn(L(ind.yoy))},
+    {l:'PIB '+L(d.gdp.l)+' t/t',v:p1(L(d.gdp.v)),c:sgn(L(d.gdp.v))},
+    {l:'Balanza '+L(d.trade.l),v:eur(L(tb)),c:sgn(L(tb))}
+  ]);
+  $('tabrow').innerHTML=tabs(['Resumen','IPCA &middot; Inflaci&#243;n','BCE &middot; Pol&#237;tica','Laboral','Balanza Comercial','PIB &middot; Industria'],'de');
+  var cal='';
+  $('main').innerHTML=
+    panelFull('de-p0',pulsoHTML('de'))+
+    panel('de-p1',
+      shdr('IPCA &middot; Inflaci&#243;n Alemania','Eurostat (&iacute;ndice armonizado) &mdash; '+L(d.cpi.l),pu_f(cpiL)+'%',L(d.cpi.l)+' &middot; a/a',cpiL>3?'r':'a')+
+      sr4([{l:'IPCA a/a',v:pu_f(cpiL)+'%',c:'a',n:L(d.cpi.l)},{l:'N&uacute;cleo',v:pu_f(coreL)+'%',c:'a',n:'Sin energ&iacute;a, alimentos, alcohol y tabaco'},{l:'Precios mayoristas',v:pu_f(ppiL)+'%',c:'a',n:'Industria a/a &middot; '+L(d.ppi.l)},{l:'Meta del BCE',v:'2%',c:'a',n:'IPCA de la zona euro'}])+
+      box1('dc1','h240','IPCA Alemania a/a &mdash; '+rango(d.cpi))+
+      box2(['dc2','dc3'],['IPCA vs n&uacute;cleo vs meta (2%)','Precios mayoristas de la industria a/a']),
+      cal
+    )+
+    panel('de-p2',
+      shdr('BCE &middot; Pol&#237;tica Monetaria','Banco Central Europeo &mdash; tasa de dep&oacute;sito (com&uacute;n a la zona euro)',pu_f(last,2)+'%',L(d.ecb.l)+(mv?' &middot; '+(mv>0?'&#8593; +':'&#8595; ')+Math.round(mv*100)+'pb':''),'a')+
+      sr4([{l:'Tasa de dep&oacute;sito',v:pu_f(last,2)+'%',c:'a',n:'Desde '+L(d.ecb.l)},{l:'&Uacute;ltimo movimiento',v:(mv>0?'+':'')+Math.round(mv*100)+'pb',c:mv>0?'r':'g',n:L(d.ecb.l)},{l:'Tasa real Alemania',v:pu_s(last-coreL,2)+' pp',c:'a',n:'Tasa BCE &minus; n&uacute;cleo alem&aacute;n'},{l:'Pr&oacute;xima reuni&oacute;n',v:nx(/BCE/),c:'a',n:'Decisi&oacute;n de tasa'}])+
+      box1('db1','h240','Tasa de dep&oacute;sito del BCE &mdash; mensual desde '+ecbM.l[0])+
+      box1('db2','h240','Tasa BCE vs IPCA Alemania'),
+      cal
+    )+
+    panel('de-p3',
+      shdr('Mercado Laboral Alemania','Eurostat &mdash; desempleo (definici&oacute;n OIT, desestacionalizado)',pu_f(L(d.ur.v))+'%',L(d.ur.l),'a')+
+      sr4([{l:'Desempleo',v:pu_f(L(d.ur.v))+'%',c:'a',n:L(d.ur.l)},{l:'Hace un a&ntilde;o',v:urY!=null?pu_f(urY)+'%':'&mdash;',c:'a',n:d.ur.v.length>=13?d.ur.l[d.ur.l.length-13]:''},{l:'M&iacute;nimo 12 meses',v:pu_f(Math.min.apply(null,pu_lastN(d.ur.v,12)))+'%',c:'a',n:'Referencia'},{l:'Ojo',v:'OIT',c:'a',n:'La agencia alemana (BA) publica otra tasa, m&aacute;s alta (~6%)'}])+
+      box1('du1','h240','Desempleo Alemania &mdash; '+rango(d.ur)),
+      cal
+    )+
+    panel('de-p4',
+      shdr('Balanza Comercial Alemania','Eurostat &mdash; bienes, con el mundo, desestacionalizada',eur(L(tb)),L(d.trade.l),sgn(L(tb)))+
+      sr4([{l:L(d.trade.l),v:eur(L(tb)),c:sgn(L(tb)),n:'Bienes'},{l:'Promedio 3 meses',v:eur(tr3),c:sgn(tr3),n:'Por mes'},{l:'Hace un a&ntilde;o',v:try3!=null?eur(try3):'&mdash;',c:try3!=null?sgn(try3):'a',n:'Promedio 3 meses'},{l:'Fuente',v:'Eurostat',c:'a',n:'Destatis publica unos d&iacute;as antes'}])+
+      box1('dt1','h240','Balanza comercial &mdash; &euro; mil MM por mes'),
+      cal
+    )+
+    panel('de-p5',
+      shdr('PIB e Industria','Eurostat &mdash; PIB real desestacionalizado y producci&oacute;n industrial',p1(L(d.gdp.v)),L(d.gdp.l)+' t/t',sgn(L(d.gdp.v)))+
+      sr4([{l:L(d.gdp.l)+' t/t',v:p1(L(d.gdp.v)),c:sgn(L(d.gdp.v)),n:'El dato que se cita'},{l:'Interanual',v:p1(L(gy.v)),c:sgn(L(gy.v)),n:L(gy.l)+' vs a&ntilde;o anterior'},{l:'Industria a/a',v:p1(L(ind.yoy)),c:sgn(L(ind.yoy)),n:L(ind.l)+' &middot; m/m '+p1(L(ind.mom))},{l:'Potencial',v:'~0,5%',c:'a',n:'Crecimiento de largo plazo estimado'}])+
+      box1('dg1','h240','PIB Alemania &mdash; variaci&oacute;n trimestral')+
+      box2(['dg2','dg3'],['PIB interanual','Producci&oacute;n industrial a/a']),
+      cal
+    );
+  showTab(0,'de');
+  setTimeout(function(){
+    bar('dc1',d.cpi.l,d.cpi.v,{cf:function(v){return v>3?C.RD:v>2?C.GD:C.G4;}});
+    line('dc2',d.cpi.l,[{label:'IPCA',data:d.cpi.v,borderColor:C.RD,fill:true,backgroundColor:C.RD+'18',tension:0.4,pointRadius:3,pointBackgroundColor:C.RD},{label:'N&uacute;cleo',data:d.cpiCore,borderColor:C.GD,tension:0.4,pointRadius:3,pointBackgroundColor:C.GD},{label:'Meta 2%',data:Array(d.cpi.l.length).fill(2),borderColor:C.G4,borderDash:[6,3],pointRadius:0,tension:0}]);
+    bar('dc3',d.ppi.l,d.ppi.v,{cf:GB});
+    line('db1',ecbM.l,[{label:'Tasa de dep&oacute;sito %',data:ecbM.v,borderColor:C.GD,fill:true,backgroundColor:C.GDM,stepped:true,pointRadius:0}]);
+    line('db2',d.cpi.l,[{label:'Tasa BCE',data:ecbC.v,borderColor:C.GD,stepped:true,pointRadius:0},{label:'IPCA a/a',data:d.cpi.v,borderColor:C.RD,tension:0.4,pointRadius:3,pointBackgroundColor:C.RD},{label:'N&uacute;cleo',data:d.cpiCore,borderColor:C.G4,tension:0.4,pointRadius:2}]);
+    bar('du1',d.ur.l,d.ur.v,{cf:function(v){return v<3.5?C.G4:v<4.5?C.GD:C.RD;}});
+    bar('dt1',d.trade.l,tb,{cf:GB});
+    bar('dg1',d.gdp.l,d.gdp.v,{cf:GB});
+    bar('dg2',gy.l,gy.v,{cf:GB});
+    bar('dg3',ind.l,ind.yoy,{cf:GB});
+  },300);
+}
+
 // ══ CALENDARIO GLOBAL ══
 var CAL_EVENTS=[
   // JUNIO 2026
@@ -2084,6 +2196,16 @@ var CAL_EVENTS=[
   {d:'2027-09-16',f:'&#127468;&#127463;',c:'Reino Unido',n:'&#9733; BoE &middot; Decisi&#243;n de tasa',det:'Comit&eacute; de Pol&iacute;tica Monetaria',auto:true,col:'g'},
   {d:'2027-11-04',f:'&#127468;&#127463;',c:'Reino Unido',n:'&#9733; BoE &middot; Decisi&#243;n de tasa',det:'Con Informe de Pol&iacute;tica Monetaria',auto:true,col:'g'},
   {d:'2027-12-16',f:'&#127468;&#127463;',c:'Reino Unido',n:'&#9733; BoE &middot; Decisi&#243;n de tasa',det:'Comit&eacute; de Pol&iacute;tica Monetaria',auto:true,col:'g'},
+  // ALEMANIA — BCE: reuniones de política monetaria 2026-2027 (ecb.europa.eu, consultado 02/12/2026). Destatis no se pudo leer (calendario en JS): sumar a mano.
+  {d:'2026-12-17',f:'&#127465;&#127466;',c:'Alemania',n:'&#9733; BCE &middot; Decisi&#243;n de tasa',det:'Consejo de Gobierno (zona euro)',auto:true,col:'g'},
+  {d:'2027-02-04',f:'&#127465;&#127466;',c:'Alemania',n:'&#9733; BCE &middot; Decisi&#243;n de tasa',det:'Consejo de Gobierno (zona euro)',auto:true,col:'g'},
+  {d:'2027-03-18',f:'&#127465;&#127466;',c:'Alemania',n:'&#9733; BCE &middot; Decisi&#243;n de tasa',det:'Consejo de Gobierno (zona euro)',auto:true,col:'g'},
+  {d:'2027-04-29',f:'&#127465;&#127466;',c:'Alemania',n:'&#9733; BCE &middot; Decisi&#243;n de tasa',det:'Consejo de Gobierno (zona euro)',auto:true,col:'g'},
+  {d:'2027-06-10',f:'&#127465;&#127466;',c:'Alemania',n:'&#9733; BCE &middot; Decisi&#243;n de tasa',det:'Consejo de Gobierno (zona euro)',auto:true,col:'g'},
+  {d:'2027-07-22',f:'&#127465;&#127466;',c:'Alemania',n:'&#9733; BCE &middot; Decisi&#243;n de tasa',det:'Consejo de Gobierno (zona euro)',auto:true,col:'g'},
+  {d:'2027-09-09',f:'&#127465;&#127466;',c:'Alemania',n:'&#9733; BCE &middot; Decisi&#243;n de tasa',det:'Consejo de Gobierno (zona euro)',auto:true,col:'g'},
+  {d:'2027-10-28',f:'&#127465;&#127466;',c:'Alemania',n:'&#9733; BCE &middot; Decisi&#243;n de tasa',det:'Consejo de Gobierno (zona euro)',auto:true,col:'g'},
+  {d:'2027-12-16',f:'&#127465;&#127466;',c:'Alemania',n:'&#9733; BCE &middot; Decisi&#243;n de tasa',det:'Consejo de Gobierno (zona euro)',auto:true,col:'g'},
   // ARGENTINA — INDEC (fechas oficiales calendario INDEC 2026)
   // Junio
   {d:'2026-06-11',f:'&#127462;&#127479;',c:'Argentina',n:'&#9733; IPC',det:'Mayo 2026',auto:false,col:'g'},
@@ -2300,7 +2422,7 @@ function buildCAL(){
     // el literal bueno del HTML con una serie sin fechas, mostrando "undefined" en
     // los KPIs que arman su label con L(d.xxx.l) (ver memoria macro_seed_labels_bug).
     // Por campo: solo se acepta el valor nuevo si no es un {l,v} con l vacío/desalineado.
-    ['us','br','cn','eu','jp','uk'].forEach(function(k){
+    ['us','br','cn','eu','jp','uk','de'].forEach(function(k){
       if(!s[k]) return;
       Object.keys(s[k]).forEach(function(field){
         var nv = s[k][field];
