@@ -501,6 +501,46 @@ function bx3(ids,ttls,ht,cls){ht=ht||'h165';return '<div class="cg3">'+ids.map(f
 function ocard(mid,tag,name,desc,val,vcls,period,ctx,ti){return '<div class="oc" onclick="showTab('+ti+')"><div class="ot">'+tag+'</div><div class="on">'+name+'</div><div class="od">'+desc+'</div><div class="mc"><canvas id="'+mid+'"></canvas></div><div class="of"><div><div class="ov '+vcls+'">'+val+'</div><div class="op">'+period+'</div></div><div class="ox">'+ctx+'</div></div></div>';}
 function panel2col(id,left,right,active){var r=right||'';return '<div class="panel'+(active?' active':'')+'" id="'+id+'"><div class="twocol"'+(r?'':' style="grid-template-columns:1fr"')+'><div class="col-l">'+left+'</div>'+(r?'<div class="col-r">'+r+'</div>':'')+'</div></div>';}
 
+/*PROY27-START*/
+var PROY27={"upd":"02/12/2026","l":["Nov 26","Dic 26","Ene 27","Feb 27","Mar 27","Abr 27","May 27","Jun 27","Jul 27","Ago 27","Sep 27","Oct 27","Nov 27","Dic 27"],"esc":[{"nom":"Base (REM anclado, dólar con la banda)","corto":"Base","sup":["Expectativas en el REM (21,8% a 12 meses)","Dólar 1,6%/mes (~21% anual, acompaña la banda)","Regulados 2,6% → 1,8%/mes"],"gen":[1.78,1.7,2.07,1.74,2.05,1.95,1.85,1.86,2.02,1.74,2.08,2.07,1.74,1.61],"core":[1.73,1.79,1.82,1.84,1.84,1.85,1.85,1.85,1.85,1.85,1.85,1.85,1.85,1.85],"a27":25.3,"c27":24.5,"prom":1.9},{"nom":"Optimista (expectativas al Presupuesto)","corto":"Optimista","sup":["Expectativas bajan al Presupuesto (18,1%)","Dólar 1,0%/mes (~13% anual)","Regulados 2,3% → 1,5%/mes"],"gen":[1.61,1.5,1.85,1.5,1.79,1.67,1.56,1.55,1.69,1.4,1.73,1.7,1.36,1.21],"core":[1.59,1.61,1.62,1.61,1.59,1.58,1.56,1.54,1.52,1.5,1.49,1.47,1.45,1.43],"a27":20.8,"c27":20.0,"prom":1.59},{"nom":"Pesimista (dólar y tarifas más rápidos)","corto":"Pesimista","sup":["Expectativas suben a 24%","Dólar 2,5%/mes (~35% anual)","Regulados 2,9% → 2,4%/mes"],"gen":[2.01,1.98,2.38,2.07,2.4,2.31,2.23,2.25,2.42,2.15,2.51,2.52,2.2,2.08],"core":[1.94,2.06,2.12,2.16,2.18,2.2,2.21,2.22,2.24,2.25,2.26,2.27,2.28,2.29],"a27":31.3,"c27":30.2,"prom":2.29}],"hist":{"l":["Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26","Oct 26"],"gen":[2.5,2.8,2.9,2.9,3.4,2.6,2.1,1.9,2.1,1.7,1.9,2.2]},"sens":{"fx":[0.5,1.0,1.6,2.0,2.5,3.0],"reg":[1.5,2.0,2.5],"v":[[19.1,20.4,21.7],[21.1,22.4,23.8],[23.6,25.0,26.3],[25.3,26.7,28.0],[27.4,28.8,30.2],[29.6,31.0,32.4]]},"sensE":[[16,20.9],[18.1,22.5],[20,24.0],[21.9,25.4],[24,27.0],[26,28.5]],"ref":{"rem":21.9,"remProm":22.2,"pres":18.1,"fecha":"03/12/2026"},"err":-0.2,"mae":0.62};
+/*PROY27-END*/
+// ══ PROYECCIÓN 2027 (03/12/2026) ══ datos en PROY27 (componentes_inflacion/proy_2027.py --write)
+var P27_COL=['#7bbfe8','#4db87a','#d95f5f'];
+function p27F(v,d){return Number(v).toFixed(d==null?1:d).replace('.',',');}
+function proy27HTML(){
+  if(typeof PROY27==='undefined')return '';
+  var P=PROY27,R=P.ref,esc=P.esc.slice().sort(function(a,b){return a.a27-b.a27;});
+  var base=P.esc.filter(function(e){return /^Base/.test(e.nom);})[0]||P.esc[0];
+  var cards=esc.map(function(e){var i=P.esc.indexOf(e),b=e===base;return '<div style="flex:1;min-width:180px;border:1px solid '+(b?P27_COL[i]:'rgba(74,159,212,.2)')+';padding:10px 12px;background:rgba(10,22,34,.6)">'+
+    '<div style="font-size:9px;letter-spacing:1.4px;text-transform:uppercase;color:'+P27_COL[i]+'">'+e.corto+(b?' &middot; referencia':'')+'</div>'+
+    '<div style="font-family:Cormorant Garamond,serif;font-size:30px;font-weight:600;color:'+C.WH+';line-height:1.1;margin:4px 0">'+p27F(e.a27)+'%</div>'+
+    '<div style="font-size:10.5px;color:'+C.DM+';line-height:1.45">'+e.sup.join('<br>')+'<br>Promedio '+p27F(e.prom,2)+'% mensual</div></div>';}).join('');
+  var refs='<div style="font-size:11px;color:'+C.WH+';margin:10px 0 2px">Referencias: <b>REM</b> '+p27F(R.rem)+'% mediana ('+p27F(R.remProm)+'% promedio) &middot; <b>Presupuesto 2027</b> '+p27F(R.pres)+'% &middot; al '+R.fecha+'</div>';
+  var S=P.sens,th='<th style="padding:4px 8px;text-align:left">D&oacute;lar \\ Regulados</th>'+S.reg.map(function(r){return '<th style="padding:4px 8px">'+p27F(r)+'%/mes</th>';}).join('');
+  var col=function(v){return v<=R.pres?'color:#4db87a':v<=R.rem+0.5?'color:#7bbfe8':v<=26?'color:#e8a044':'color:#d95f5f';};
+  var tb=S.fx.map(function(f,i){return '<tr><td style="padding:4px 8px">'+p27F(f)+'%/mes <span style="color:'+C.DM+'">(~'+Math.round((Math.pow(1+f/100,12)-1)*100)+'% anual)</span></td>'+S.v[i].map(function(v){return '<td style="padding:4px 8px;text-align:right;'+col(v)+'">'+p27F(v)+'%</td>';}).join('')+'</tr>';}).join('');
+  var se=P.sensE.map(function(z){return p27F(z[0])+'% &rarr; <b>'+p27F(z[1])+'%</b>';}).join(' &middot; ');
+  return '<div class="cg1"><div class="card c-indec"><div class="ct">Proyecci&oacute;n de inflaci&oacute;n 2027 (dic/dic) &mdash; modelo de componentes, por escenarios</div>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap;padding:4px 2px">'+cards+'</div>'+refs+'</div></div>'+
+    '<div class="cg1"><div class="card c-indec"><div class="ct">Inflaci&oacute;n mensual: &uacute;ltimos 12 meses y proyecci&oacute;n por escenario (%)</div><div class="ch h240"><canvas id="cinf2"></canvas></div></div></div>'+
+    '<div class="cg1"><div class="card c-indec"><div class="ct">Qu&eacute; mueve el resultado: inflaci&oacute;n 2027 con expectativas en el REM, seg&uacute;n d&oacute;lar y tarifas</div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px;color:'+C.WH+'"><thead><tr style="border-bottom:1px solid rgba(74,159,212,.25)">'+th+'</tr></thead><tbody>'+tb+'</tbody></table></div>'+
+    '<div style="font-size:11px;color:'+C.WH+';padding:8px 2px 2px">Si cambian las expectativas (d&oacute;lar 1,6%/mes, tarifas 2,6&rarr;1,8%): '+se+'.</div>'+
+    '<div style="font-size:10.5px;line-height:1.55;color:'+C.DM+';padding:8px 2px 4px">C&oacute;mo leerlo: el n&uacute;cleo se proyecta con la misma ecuaci&oacute;n de arriba (inercia + expectativas + d&oacute;lar); la general suma regulados y estacionales (patr&oacute;n t&iacute;pico de cada mes). '+
+    'Expectativas, d&oacute;lar y tarifas son supuestos. Para llegar al REM hace falta un d&oacute;lar de ~1%/mes; el Presupuesto pide adem&aacute;s expectativas cerca de 16% y tarifas al 1,5%. '+
+    'Cuidados: en 2025&ndash;2026 el modelo subestim&oacute; '+p27F(Math.abs(P.err),2)+' pp por mes; con un traslado del d&oacute;lar m&aacute;s bajo (0,15) la base baja ~1,3 pp. Leer el rango, no el n&uacute;mero puntual. Actualizado '+P.upd+'.</div></div></div>';
+}
+function proy27Chart(){
+  if(typeof PROY27==='undefined')return;var el=$('cinf2');if(!el)return;var P=PROY27,old=Chart.getChart(el);if(old)old.destroy();
+  var L=P.hist.l.concat(P.l),nh=P.hist.l.length,pad=function(n){return Array(n).fill(null);};
+  var ds=[{label:'IPC real',data:P.hist.gen.concat(pad(P.l.length)),borderColor:'#f0f4f8',backgroundColor:'#f0f4f8',borderWidth:1.8,pointRadius:2,tension:0.2}];
+  P.esc.forEach(function(e,i){ds.push({label:e.corto,data:pad(nh-1).concat([P.hist.gen[nh-1]]).concat(e.gen),borderColor:P27_COL[i],backgroundColor:P27_COL[i],borderWidth:/^Base/.test(e.nom)?2.2:1.4,borderDash:/^Base/.test(e.nom)?[]:[5,4],pointRadius:0,tension:0.2});});
+  var rm=(Math.pow(1+P.ref.rem/100,1/12)-1)*100,pp=(Math.pow(1+P.ref.pres/100,1/12)-1)*100;
+  ds.push({label:'REM 2027 ('+p27F(P.ref.rem)+'% anual)',data:pad(nh+2).concat(Array(12).fill(rm)),borderColor:'rgba(232,160,68,.7)',borderDash:[2,3],borderWidth:1,pointRadius:0});
+  ds.push({label:'Presupuesto ('+p27F(P.ref.pres)+'%)',data:pad(nh+2).concat(Array(12).fill(pp)),borderColor:'rgba(155,127,232,.7)',borderDash:[2,3],borderWidth:1,pointRadius:0});
+  new Chart(el,{type:'line',data:{labels:L,datasets:ds},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+    plugins:{legend:{display:true,labels:{color:C.DM,font:{size:10},boxWidth:10,padding:8}},tooltip:{...tip(C.CEL),callbacks:{label:function(c){return c.parsed.y==null?null:c.dataset.label+': '+p27F(c.parsed.y,2)+'%';}}}},
+    scales:{x:{grid:gc,ticks:tk,border:{color:'transparent'}},y:{grid:gc,ticks:{color:C.DM,font:{size:10},callback:function(v){return p27F(v)+'%';}},border:{color:'transparent'}}}}});
+}
 // ══ COMPONENTES DE LA INFLACIÓN (estimación Amberes; datos en D.compInfl, ver componentes_inflacion/) ══
 var CI_COMP=[['inercia','Inercia (núcleo mes previo)','#1f6fb2'],['expect','Expectativas (REM)','#7bbfe8'],['dolar','Dólar (A3500)','#e8a044'],
   ['regulados','Regulados (tarifas, combustibles)','#b07d1a'],['estacionales','Estacionales','#4db87a'],['otros','Otros / residuo','rgba(240,244,248,.30)']];
@@ -525,7 +565,7 @@ function compInflPanel(cal){
     '<div class="cg1"><div class="card c-indec"><div class="ct">Cómo se calcula</div><div style="font-size:11px;line-height:1.55;color:'+C.WH+';padding:2px 2px 6px">'+
       'Núcleo(t) = '+ciF(k.const)+' + <b>'+ciF(k.inercia)+'</b>·núcleo(t−1) + <b>'+ciF(k.expect)+'</b>·REM(t−1) + <b>'+ciF(k.fx0)+'</b>·Δdólar(t) '+ciF(k.fx1)+'·Δdólar(t−1) — MCO mensual mar-17 a '+d.l[n]+', n='+d.n+', R²='+d.r2.toFixed(2).replace('.',',')+'. '+
       'IPC general ≈ '+ciF(d.w[0])+' núcleo + '+ciF(d.w[1])+' regulados + '+ciF(d.w[2])+' estacionales (pesos estimados, coinciden con INDEC). REM = mediana de la expectativa a 12 meses del relevamiento previo, llevada a mensual.<br>'+
-      '<span style="color:'+C.DM+'">Cuidados: inercia y expectativas están muy correlacionadas (en Argentina se espera lo que se vio) — leerlas juntas como componente persistente. Salarios y commodities se probaron y no agregan señal propia (los salarios siguen a la inflación pasada). El modelo no es estable entre regímenes: estimado solo con 2024–26 el dólar y las expectativas pierden significancia. Es una estimación, no un dato oficial.</span></div></div></div>',
+      '<span style="color:'+C.DM+'">Cuidados: inercia y expectativas están muy correlacionadas (en Argentina se espera lo que se vio) — leerlas juntas como componente persistente. Salarios y commodities se probaron y no agregan señal propia (los salarios siguen a la inflación pasada). El modelo no es estable entre regímenes: estimado solo con 2024–26 el dólar y las expectativas pierden significancia. Es una estimación, no un dato oficial.</span></div></div></div>'+proy27HTML(),
     cal);
 }
 function compInflChart(m){
@@ -1389,7 +1429,7 @@ function buildINDEC(){
 
   setTimeout(function(){
     var ai=C.INDEC;
-    compInflChart(24);
+    compInflChart(24); proy27Chart();
     mini('om0',D.ipc.v,C.RD);mini('om1',D.emaeDesest.v,C.G4);mini('om2',D.eph.desempleo,C.RD);
     mini('om3',D.ica.saldo,C.G4);mini('om4',D.isac.v,C.RD);mini('om5',D.ipi.v,C.RD);
     // IPC
