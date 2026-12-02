@@ -1010,20 +1010,20 @@ var D={
   // Recaudación: fuente RECA.xlsx (Drive/MECON) — valores en MM ARS
   // Serie nominal exacta del archivo + deflactada por índice BASE (Dic99=100)
   recaud:{
-    l:["Jun 25","Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26","Oct 26"],
-    total:  [16184,16999,15359,15445,16166,15598,16527,18338,16232,16071,17401,21514,20017,22965,20509,21359,21608],
-    iva:    [5110, 5139, 5327, 5486, 5773, 5462, 5436, 6213, 5406, 5620, 6050, 5380, 6549, 6826, 6675, 6918,7033],
-    ganancias:[2886,3103,2140,2923,3278,3356,3681,3404,3432,2610,3137,8023,3212,5111,4637,4773,5085],
-    ss:     [3540, 3624, 3665, 3673, 3760, 3826, 3899, 4321, 3394, 3465, 3597, 4613, 4589, 6301, 4834, 4974,5033],
-    dga:    [1699, 1745, 974,  1278, 1058, 839,  916,  998,  878,  1005, 1163, 1057, 1427, 1768, 1636, 1852,1593],
+    l:["Jun 25","Jul 25","Ago 25","Sep 25","Oct 25","Nov 25","Dic 25","Ene 26","Feb 26","Mar 26","Abr 26","May 26","Jun 26","Jul 26","Ago 26","Sep 26","Oct 26","Nov 26"],
+    total:  [16184,16999,15359,15445,16166,15598,16527,18338,16232,16071,17401,21514,20017,22965,20509,21359,21608,20498],
+    iva:    [5110, 5139, 5327, 5486, 5773, 5462, 5436, 6213, 5406, 5620, 6050, 5380, 6549, 6826, 6675, 6918,7033,6506],
+    ganancias:[2886,3103,2140,2923,3278,3356,3681,3404,3432,2610,3137,8023,3212,5111,4637,4773,5085,4537],
+    ss:     [3540, 3624, 3665, 3673, 3760, 3826, 3899, 4321, 3394, 3465, 3597, 4613, 4589, 6301, 4834, 4974,5033,5047],
+    dga:    [1699, 1745, 974,  1278, 1058, 839,  916,  998,  878,  1005, 1163, 1057, 1427, 1768, 1636, 1852,1593,1595],
     // Real deflactada: Nominal/BASE*100 (base Dic99=100) — RECA.xlsx exacto
-    // Sep 26: IPC oficial INDEC 1,9% (publicado 13/10/2026). Jul (2,1%) y Ago (1,7%) también oficiales. Oct 26: nominal del informe DNIAF (02/11/2026); IPC oct OFICIAL 2,2% (INDEC 12/11/2026; antes se había asumido 1,9%)
-    real:   [27348,28189,24995,24617,25187,23710,24438,26351,22667,21705,22928,27628,25326,28458,24990,25540,25282],
-    base:   [59180,60304,61450,62740,64183,65788,67630,69591,71609,74044,75895,77868,79038,80698,82070,83629,85469],
+    // Sep 26: IPC oficial INDEC 1,9% (publicado 13/10/2026). Jul (2,1%) y Ago (1,7%) también oficiales. Oct 26: nominal del informe DNIAF (02/11/2026); IPC oct OFICIAL 2,2% (INDEC 12/11/2026; antes se había asumido 1,9%). Nov 26: informe DNIAF (01/12/2026); IPC nov ASUMIDO 1,9% (a pedido de Pedro) — reemplazar base/real/yoyReal/momReal y el KPI cuando salga el oficial (~mediados de dic)
+    real:   [27348,28189,24995,24617,25187,23710,24438,26351,22667,21705,22928,27628,25326,28458,24990,25540,25282,23536],
+    base:   [59180,60304,61450,62740,64183,65788,67630,69591,71609,74044,75895,77868,79038,80698,82070,83629,85469,87093],
     // Variación YoY real (vs mismo mes año anterior)
-    yoyReal:[2.79,4.52,-2.23,-8.72,-3.61,-8.84,-3.42,-7.84,-9.75,-4.85,-3.83,1.45,-7.39,0.95,-0.02,3.75,0.37],
+    yoyReal:[2.79,4.52,-2.23,-8.72,-3.61,-8.84,-3.42,-7.84,-9.75,-4.85,-3.83,1.45,-7.39,0.95,-0.02,3.75,0.37,-0.73],
     // Variación MoM real
-    momReal:[0.42,3.07,-11.33,-1.51,2.31,-5.86,3.07,7.83,-13.98,-4.25,5.63,20.5,-8.33,12.37,-12.19,2.2,-1.01]
+    momReal:[0.42,3.07,-11.33,-1.51,2.31,-5.86,3.07,7.83,-13.98,-4.25,5.63,20.5,-8.33,12.37,-12.19,2.2,-1.01,-6.91]
   },
   // Nota: May 26 Ganancias $8.0B alto por cuotas Bienes Personales
   // Jul 26 SS alto ($6.3B) — impacto de la recomposición salarial/aportes
@@ -2561,9 +2561,9 @@ function buildMECON(){
   $('kstrip').innerHTML=kpis([
     {l:'Sup. Prim. Oct 26',v:'$1.931B',c:'g',n:'32 de 34 meses'},
     {l:'Sup. Fin. Oct 26',v:'$1.579B',c:'g',n:'Incl. intereses'},
-    {l:'Recaud. Oct 26',v:'$21.6B',c:'m',n:'+33.7% YoY nominal'},
-    {l:'Recaud. IVA Oct 26',v:'$7.0B',c:'m',n:'32.5% del total'},
-    {l:'Recaud. Real YoY Oct 26',v:'+0.37%',c:'g',n:'IPC oct oficial 2.2% \u00b7 Sep +3.75%'},
+    {l:'Recaud. Nov 26',v:'$20.5B',c:'m',n:'+31.4% YoY nominal'},
+    {l:'Recaud. IVA Nov 26',v:'$6.5B',c:'m',n:'31.7% del total'},
+    {l:'Recaud. Real YoY Nov 26',v:'-0.73%',c:'r',n:'IPC nov asumido 1.9% \u00b7 Oct +0.37%'},
     {l:'Deuda Oct 26',v:'$489.6B',c:'r',n:'USD &middot; vs $455B Dic 25'},
     {l:'Venc. 2026 total',v:'$27.1B',c:'a',n:'USD · fuente Vencimientos USD'},
     {l:'Financ. Tesoro 28-Oct',v:'$11.56B',c:'g',n:'Ofertas $15.79B'}
@@ -2575,7 +2575,7 @@ function buildMECON(){
       shdr('MECON \u2014 Ministerio de Econom\u00eda','Resultado fiscal \u00b7 Recaudaci\u00f3n \u00b7 Deuda \u00b7 Financiamiento','')+
       '<div class="og">'+
         ocard('mm0','Resultado Fiscal','Super\u00e1vit Primario y Financiero','Sector P\u00fablico Nacional','$1.931B','g','Prim. Oct 2026','32/34 meses<br>super\u00e1vit',1)+
-        ocard('mm1','Recaudaci\u00f3n AFIP','Ingresos tributarios totales','IVA \u00b7 Ganancias \u00b7 Seg. Social','$21.6B','m','Oct 2026','+33.7% YoY<br>Nominal',2)+
+        ocard('mm1','Recaudaci\u00f3n AFIP','Ingresos tributarios totales','IVA \u00b7 Ganancias \u00b7 Seg. Social','$20.5B','m','Nov 2026','+31.4% YoY<br>Nominal',2)+
         ocard('mm2','Deuda P\u00fablica','Secretar\u00eda de Finanzas','Oct 2026 \u00b7 Bolet\u00edn Mensual','71.4%','r','del PBI (nueva metodolog\u00eda)','$489.6B USD<br>50.4% moneda ext.',3)+
         ocard('mm3','Financiamiento Tesoro','Licitaciones y colocaciones','Letes + Bonos + Rollover','$26.71B','g','26-Nov 2026','Ofertas $29.16B<br>Rollover: 104.87%',4)+
         ocard('mm4','Balanza de Pagos','Cuenta Corriente / Capital','Flujos externos','$2.977B','g','Bimestre 2026','Super\u00e1vit vs -$438M<br>Bimestre 2025',5)+
@@ -2589,9 +2589,9 @@ function buildMECON(){
       bx2(['fi2','fi3'],['Resultado Primario y Financiero % PBI \u2014 2004\u20132026 (\u00faltimo: estimado real)','Ejecuci\u00f3n Mensual SPN 2026 \u2014 Res. Primario B ARS (Hacienda base caja)'],'h190',['c-mecon','']),
       cal)+
     panel2col('p2',
-      shdr('Recaudaci\u00f3n AFIP','AFIP \u2014 Ingresos tributarios y aduaneros','$21.6B','Oct 2026','m')+
+      shdr('Recaudaci\u00f3n AFIP','AFIP \u2014 Ingresos tributarios y aduaneros','$20.5B','Nov 2026','m')+
       src('AFIP \u00b7 Comunicados mensuales de recaudaci\u00f3n \u00b7 RECA.xlsx')+
-      sr4([{l:'Total Oct 26',v:'$21.6B',c:'m',n:'+33.7% YoY nominal',x:'mecon'},{l:'IVA Oct 26',v:'$7.0B',c:'m',n:'32.5% del total',x:'mecon'},{l:'Ganancias Oct 26',v:'$5.1B',c:'m',n:'23.5% del total',x:'mecon'},{l:'Seg. Social Oct 26',v:'$5.0B',c:'m',n:'23.3% del total',x:'mecon'}])+
+      sr4([{l:'Total Nov 26',v:'$20.5B',c:'m',n:'+31.4% YoY nominal',x:'mecon'},{l:'IVA Nov 26',v:'$6.5B',c:'m',n:'31.7% del total',x:'mecon'},{l:'Ganancias Nov 26',v:'$4.5B',c:'m',n:'22.1% del total',x:'mecon'},{l:'Seg. Social Nov 26',v:'$5.0B',c:'m',n:'24.6% del total',x:'mecon'}])+
       bx1('rc1','h240','Recaudaci\u00f3n Total Mensual \u2014 B ARS \u00b7 Fuente: RECA.xlsx (MECON)','c-mecon')+
       bx2(['rc2','rc3'],['Componentes: IVA \u00b7 Ganancias \u00b7 Seg. Social \u00b7 DGA','Recaudaci\u00f3n Real Deflactada \u2014 \u00cdndice Base Dic99=100'],'h190',['c-mecon','']),
       cal)+
