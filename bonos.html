@@ -175,6 +175,35 @@ hr.dv{border:none;border-top:1px solid var(--bdr);}
 .cf-tbl tr.inv-row td{color:var(--rd);}
 .cf-tbl tr.tot-row td{color:var(--pu);font-weight:700;border-top:1px solid var(--bdr2);}
 .ph{display:flex;flex-direction:column;align-items:center;justify-content:center;height:300px;color:var(--mu);font-family:'IBM Plex Mono',monospace;font-size:11px;gap:10px;opacity:.6;}
+
+/* Calculadora: tu precio y comisión (03/12/2026) */
+.tab-content td:first-child{cursor:pointer}
+.calc-btn{margin-left:auto;margin-right:10px;background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.35);color:var(--cy);font-size:11px;padding:4px 10px;cursor:pointer;border-radius:3px;white-space:nowrap}
+.calc-ov{position:fixed;inset:0;background:rgba(3,6,10,.72);z-index:9999;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:30px 12px}
+.calc-box{background:var(--s);border:1px solid var(--bdr2);max-width:980px;width:100%;padding:18px 20px;color:var(--txt);font-size:12px}
+.calc-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}
+.calc-t{font-size:15px;font-weight:600;color:#fff}.calc-s{color:var(--mu);font-size:11px;margin-top:2px}
+.calc-x{background:none;border:none;color:var(--mu);font-size:16px;cursor:pointer}
+.calc-g{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px}
+.calc-in label{display:flex;flex-direction:column;gap:4px;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--mu);margin-top:10px}
+.calc-in input,.calc-in select{background:var(--s2);border:1px solid var(--bdr2);color:#fff;padding:6px 8px;font-size:13px;font-family:inherit}
+.calc-h{font-size:10px;color:var(--dim);margin-top:3px;line-height:1.4}
+.calc-rst{margin-top:14px;background:transparent;border:1px solid var(--bdr2);color:var(--txt);padding:6px;width:100%;cursor:pointer;font-size:11px}
+.calc-sym{font-size:18px;font-weight:600;color:#fff}.calc-sym span{font-size:11px;font-weight:400;color:var(--mu);margin-left:6px}
+.calc-ks2{font-size:11px;color:var(--mu);margin:4px 0 10px;line-height:1.45}
+.calc-kg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.calc-k{border:1px solid var(--bdr);padding:8px 10px;background:var(--s2)}.calc-k.hl{border-color:var(--cy)}.calc-k.neg .calc-kv{color:var(--rd)}
+.calc-kl{font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:var(--mu)}.calc-kv{font-size:20px;font-weight:600;color:#fff;margin:3px 0}.calc-k.hl .calc-kv{color:var(--cy)}
+.calc-ks{font-size:10px;color:var(--mu);line-height:1.35}
+.calc-row{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--bdr)}.calc-row b{color:#fff;font-weight:500;text-align:right}
+.calc-ft{margin-top:12px;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--mu)}
+.calc-tw{max-height:220px;overflow:auto;margin-top:6px}.calc-tb{width:100%;border-collapse:collapse;font-size:11px}
+.calc-tb th{position:sticky;top:0;background:var(--s);color:var(--mu);font-weight:400;text-align:right;padding:4px 6px;border-bottom:1px solid var(--bdr2)}
+.calc-tb td{text-align:right;padding:3px 6px;border-bottom:1px solid var(--bdr)}.calc-tb th:first-child,.calc-tb td:first-child{text-align:left}
+.calc-ft2{font-size:10px;color:var(--dim);margin-top:8px;line-height:1.45}.calc-warn{color:var(--am);padding:20px 0}
+@media(max-width:760px){.calc-g{grid-template-columns:minmax(0,1fr)}.calc-kg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.calc-narrow .calc-g{grid-template-columns:minmax(0,1fr)}.calc-narrow .calc-kg{grid-template-columns:repeat(2,minmax(0,1fr))}.calc-narrow{padding:14px 12px}
+.calc-in input,.calc-in select{min-width:0;width:100%;box-sizing:border-box}
 </style>
 <script>/* tema Amberes: activo por defecto; ?theme=off lo desactiva, ?theme=amberes lo reactiva */var _t=1;try{var q=location.search;if(/theme=off/.test(q))localStorage.setItem("amb-theme","0");if(/theme=amberes/.test(q))localStorage.setItem("amb-theme","1");_t=localStorage.getItem("amb-theme")!=="0";}catch(e){}if(_t){var l=document.createElement("link");l.rel="stylesheet";l.href="/amberes-theme.css";document.head.appendChild(l);}</script>
 </head>
@@ -209,6 +238,7 @@ hr.dv{border:none;border-top:1px solid var(--bdr);}
   <div class="tab dual"      id="btn-dual" onclick="sw('dual')" style="color:var(--mu)">🎲 Duales</div>
   <div class="tab pvd"       id="btn-pvd"  onclick="sw('pvd')"  style="color:var(--mu)">💱 Pesos vs USD</div>
   <div class="tab cart"      id="btn-cart" onclick="sw('cart')" style="color:var(--mu)">🧺 Cartera</div>
+  <button class="calc-btn" onclick="calcOpen()" title="Calculá tu TIR con tu precio y comisión (también tocando cualquier ticker)">🧮 Tu precio y comisión</button>
   <div class="tab-status"><span class="dot seed" id="sdot"></span><span id="stxt">Cargando…</span><span style="color:var(--dim)" id="stime"></span></div>
 </div>
 
@@ -4047,6 +4077,7 @@ function hddLambda(f,price,today,R,rf){
   let lo=0,hi=10; for(let i=0;i<200;i++){const m=(lo+hi)/2; if(model(m)>price)lo=m; else hi=m;} return (lo+hi)/2;
 }
 function hddUpdate(sobData){
+  window._sobAll=sobData||[];   // la calculadora toma de acá los precios de los Bonares AO/AN
   hddLast={};
   (sobData||[]).forEach(d=>{ if(HDD_BONDS.includes(d.symbol) && d.price_usd>0) hddLast[d.symbol]=d.price_usd; });
   hddRender();
@@ -5629,6 +5660,145 @@ async function cartInit(){
 }
 
 cartInit();
+// ══ CALCULADORA: TU PRECIO Y COMISIÓN (03/12/2026, pedido de Pedro) ══════════════════════════════════════════════
+// En cualquier tabla de bonos, tocar el ticker abre esta calculadora (o el botón 🧮 de la barra de solapas).
+// Reutiliza los flujos y supuestos de cada solapa: tasa fija (VF_MAP/TF_VTO), CER (CER_INSTR/CPN_FLOWS y CER de hoy:
+// TIR real), dólar linked (DL_CONFIG, TIR en USD a tipo de cambio constante), Globales/Bonares (hddFlows/aoFlows, USD),
+// ONs (ON_UNIV, USD) y TAMAR (tamarDualCalc: pago al vto. con la TAMAR de hoy). TIR efectiva anual act/365 desde la
+// liquidación T+1 hábil, sobre precio sucio. Costos: comisión de compra y derechos de mercado se suman al precio;
+// la comisión sobre cobros se descuenta de cada pago. Referencia de diseño: calculadora de bonos de BYMA Educa.
+var CALC_LS='amberes_calc_v1', calcSym=null;
+function calcPrefs(){ try{ return JSON.parse(localStorage.getItem(CALC_LS))||{}; }catch(e){ return {}; } }
+function calcSavePrefs(p){ try{ localStorage.setItem(CALC_LS, JSON.stringify(p)); }catch(e){} }
+function calcF(v,d){ if(v==null||!isFinite(v)) return '—'; return Number(v).toLocaleString('es-AR',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d}); }
+function calcToday(){ const n=new Date(); return bkIso(new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate()))); }
+function calcUniverse(){
+  const hoy=calcToday(), U=[];
+  Object.keys(VF_MAP).forEach(s=>{ if(TF_VTO[s]&&TF_VTO[s]>hoy) U.push({s,fam:'tf',g:'Tasa fija'}); });
+  CER_INSTR.forEach(i=>{ if((i.tipo==='ZC'||i.tipo==='CPN')&&i.vtoi>hoy) U.push({s:i.sym,fam:'cer',g:'CER'}); });
+  Object.keys(TMR_INSTR).forEach(s=>{ if(TMR_INSTR[s].vtoi>hoy&&TMR_INSTR[s].emision) U.push({s,fam:'tmr',g:'TAMAR'}); });
+  Object.keys(DL_CONFIG).forEach(s=>{ if(DL_CONFIG[s].vto>hoy) U.push({s,fam:'dl',g:'Dólar linked'}); });
+  HDD_BONDS.forEach(s=>U.push({s,fam:'hd',g:'Soberanos USD'})); Object.keys(AO_TERMS).forEach(s=>U.push({s,fam:'ao',g:'Soberanos USD'}));
+  ON_UNIV.forEach(o=>{ if(o.v>hoy&&o.fx&&o.fx.fl&&o.fx.fl.length) U.push({s:o.t,fam:'on',g:'ONs (USD MEP)'}); });
+  return U;
+}
+// Devuelve {fam, unidad, moneda, px (precio de mercado), st (liquidación), fl:[{d,a,i}] por 100 VN en la moneda del precio, nota}
+function calcBuild(sym){
+  const U=calcUniverse().find(u=>u.s===sym); if(!U) return null;
+  const st=bkAddBiz(calcToday(),1), o={sym, fam:U.fam, g:U.g, st, fl:[], nota:''};
+  if(U.fam==='tf'){
+    const r=(tfData&&tfData.length?tfData:SEED_TF).find(x=>x.symbol===sym);
+    o.px=r?r.price:null; o.moneda='$'; o.unidad='TIR nominal en pesos'; o.fl=[{d:TF_VTO[sym],a:VF_MAP[sym],i:0}];
+    o.nota='Paga '+calcF(VF_MAP[sym])+' al vencimiento por cada 100 de VN (capitalización ya incluida).';
+  } else if(U.fam==='cer'){
+    const ins=CER_INSTR.find(i=>i.sym===sym), cer=window._cerIdx||SEED_CER_IDX.cer, p=cerPriceMap[sym];
+    o.px=p?(p.c||p.price):null; o.moneda='$'; o.unidad='TIR real (sobre CER)';
+    if(ins.tipo==='ZC') o.fl=[{d:ins.vtoi,a:100*(cer/ins.cer0)*(ins.resid/100),i:0}];
+    else o.fl=(CPN_FLOWS[sym]||[]).map(f=>({d:f.d,a:f.pct*cer/ins.cer0,i:0}));
+    o.nota='Flujos ajustados por el CER de hoy ('+calcF(cer)+'): la TIR que sale es real (por encima de la inflación).';
+  } else if(U.fam==='tmr'){
+    const ins=TMR_INSTR[sym], L=window._tmrLast||{}, r=[...(L.notes||[]),...(L.bonds||[])].find(x=>x.symbol===sym);
+    const now=new Date(); now.setHours(0,0,0,0); const tc=tamarDualCalc(ins,now);
+    o.px=r?(r.c||r.px||r.price):null; o.moneda='$'; o.unidad='TIR nominal en pesos (TAMAR de hoy)';
+    if(tc) o.fl=[{d:ins.vtoi,a:tc.payVto,i:0}];
+    o.nota=tc?('Pago al vto. proyectando la TAMAR de hoy ('+calcF(tc.tnaLast)+'% TNA)'+(ins.margen?' + margen '+calcF(ins.margen)+'%':'')+' hasta el final: es un supuesto.'):'Todavía no llegó la serie TAMAR del BCRA: probá de nuevo en unos segundos.';
+  } else if(U.fam==='dl'){
+    const c=DL_CONFIG[sym], n=((typeof dlNotesLast!=='undefined'&&dlNotesLast)||SEED_DL_NOTES).find(x=>x.symbol===sym), tc=(dlTcData&&dlTcData.valor)||null;
+    o.px=n?n.c:null; o.moneda='$'; o.unidad='TIR en USD (tipo de cambio constante)';
+    if(tc) o.fl=[{d:c.vto,a:c.vn_usd*tc,i:0}];
+    o.nota='Paga '+c.vn_usd+' USD × A3500 al vto.; con el tipo de cambio de hoy ('+calcF(tc)+') la TIR queda en dólares. Si el dólar sube, cobrás más pesos.';
+  } else if(U.fam==='hd'||U.fam==='ao'){
+    const f=U.fam==='hd'?hddFlows(hddKey(sym),st):aoFlows(sym,st);
+    const sob=(window._sobAll||[]).find(x=>x.symbol===sym);
+    o.px=(typeof hddLast!=='undefined'&&hddLast&&hddLast[sym])||(sob&&sob.price_usd)||null; o.moneda='US$'; o.unidad='TIR en dólares';
+    let prev=f.length?null:null;
+    o.fl=f.map(x=>{ const res=x.res||100; let a=0; if(U.fam==='hd'){ const am=Object.fromEntries(HDD_AMORT[hddKey(sym)]); a=am[x.d]||0; } else a=x.d===AO_TERMS[sym].vto?100:0; return {d:x.d,a,i:x.cf-a}; });
+    o.nota='Precio en US$ cada 100 de VN original (especie en dólares MEP). Incluye amortizaciones y cupones step-up del prospecto.';
+  } else if(U.fam==='on'){
+    const e=ON_UNIV.find(x=>x.t===sym), lv=(typeof onxLive!=='undefined'&&onxLive[sym])||null;
+    o.px=lv&&lv.px>0?lv.px:e.px; o.moneda='US$'; o.unidad='TIR en dólares';
+    o.fl=e.fx.fl.filter(f=>f[0]>st).map(f=>{ const a=(f.length>2&&f[2]!=null)?Math.max(0,+f[2]):0; /* fl = [fecha, pago total, amortización] por 100 VN */ return {d:f[0],a:Math.min(a,f[1]),i:f[1]-Math.min(a,f[1])}; });
+    o.nota=e.e+' · '+(e.l==='NY'?'ley Nueva York':'ley argentina')+'. Cronograma de pagos del prospecto (cupón '+calcF(e.fx.c)+'%).';
+  }
+  o.fl=o.fl.filter(f=>f.d>st&&(f.a+f.i)>0);
+  return o;
+}
+function calcIrr(fl,px,st){
+  const t=f=>bkDays(st,f.d)/365, pv=y=>fl.reduce((s,f)=>s+(f.a+f.i)/Math.pow(1+y,t(f)),0);
+  if(!fl.length||!(px>0)) return null;
+  let lo=-0.95,hi=20; if(pv(hi)>px||pv(lo)<px) return null;
+  for(let k=0;k<200;k++){ const m=(lo+hi)/2; if(pv(m)>px) lo=m; else hi=m; }
+  const y=(lo+hi)/2, mac=fl.reduce((s,f)=>s+t(f)*(f.a+f.i)/Math.pow(1+y,t(f)),0)/px;
+  return {y, md:mac/(1+y), mac};
+}
+function calcOpen(sym){
+  const U=calcUniverse(); if(!U.find(u=>u.s===sym)) sym=null;
+  calcSym=sym||calcSym||(U[0]&&U[0].s);
+  let m=document.getElementById('calc-modal');
+  if(!m){ m=document.createElement('div'); m.id='calc-modal'; m.className='calc-ov'; m.onclick=e=>{ if(e.target===m) calcClose(); }; document.body.appendChild(m); }
+  const P=calcPrefs(), groups={};
+  U.forEach(u=>(groups[u.g]=groups[u.g]||[]).push(u.s));
+  const opts=Object.entries(groups).map(([g,a])=>'<optgroup label="'+g+'">'+a.map(s=>'<option'+(s===calcSym?' selected':'')+'>'+s+'</option>').join('')+'</optgroup>').join('');
+  m.innerHTML='<div class="calc-box"><div class="calc-hd"><div><div class="calc-t">🧮 Tu precio y comisión</div><div class="calc-s">TIR que vas a tener comprando hoy y manteniendo al vencimiento</div></div><button class="calc-x" onclick="calcClose()">✕</button></div>'+
+    '<div class="calc-g"><div class="calc-in">'+
+      '<label>Instrumento<select id="calc-sym" onchange="calcSym=this.value;calcFill(true)">'+opts+'</select></label>'+
+      '<label><span id="calc-pxl">Precio</span><input id="calc-px" type="number" step="any" oninput="calcRun()"></label><div class="calc-h" id="calc-pxh"></div>'+
+      '<label>Comisión de compra (%)<input id="calc-cc" type="number" step="0.01" min="0" value="'+(P.cc!=null?P.cc:0.5)+'" oninput="calcRun(1)"></label>'+
+      '<label>Derechos de mercado (%)<input id="calc-dm" type="number" step="0.01" min="0" value="'+(P.dm!=null?P.dm:0.01)+'" oninput="calcRun(1)"></label>'+
+      '<label>Comisión sobre cobros (%)<input id="calc-cp" type="number" step="0.01" min="0" value="'+(P.cp!=null?P.cp:0)+'" oninput="calcRun(1)"></label><div class="calc-h">Algunos ALyCs cobran un % sobre cada renta y amortización.</div>'+
+      '<label>Valor nominal (opcional)<input id="calc-vn" type="number" step="any" min="0" placeholder="Ej. 10000" oninput="calcRun()"></label>'+
+      '<button class="calc-rst" onclick="calcFill(true)">Volver al precio de mercado</button>'+
+    '</div><div class="calc-out" id="calc-out"></div></div></div>';
+  // la página desborda en celular (viewport de layout más ancho que la pantalla): el modal se ajusta a lo visible
+  const vv=window.visualViewport; if(vv&&vv.width<window.innerWidth-4){ m.style.right='auto'; m.style.width=vv.width+'px'; m.style.left=vv.offsetLeft+'px'; } else { m.style.right=''; m.style.width=''; m.style.left=''; }
+  const bx=m.querySelector('.calc-box'); if(bx) bx.classList.toggle('calc-narrow', (vv?vv.width:window.innerWidth)<760);
+  m.style.display='flex'; calcFill(true);
+}
+function calcClose(){ const m=document.getElementById('calc-modal'); if(m) m.style.display='none'; }
+function calcFill(resetPx){
+  const o=calcBuild(calcSym); if(!o) return;
+  document.getElementById('calc-pxl').textContent='Precio ('+o.moneda+' por 100 VN)';
+  if(resetPx) document.getElementById('calc-px').value=o.px!=null?(+o.px).toFixed(o.moneda==='$'?2:3):'';
+  document.getElementById('calc-pxh').textContent=o.px!=null?('Mercado: '+o.moneda+' '+calcF(o.px,o.moneda==='$'?2:3)+' · liquidación '+o.st.split('-').reverse().join('/')):'Sin precio de mercado: cargá el tuyo.';
+  calcRun();
+}
+function calcRun(save){
+  const o=calcBuild(calcSym), out=document.getElementById('calc-out'); if(!o||!out) return;
+  const g=id=>parseFloat(document.getElementById(id).value), px=g('calc-px'), cc=g('calc-cc')||0, dm=g('calc-dm')||0, cp=g('calc-cp')||0, vn=g('calc-vn');
+  if(save) calcSavePrefs({cc,dm,cp});
+  if(!o.fl.length){ out.innerHTML='<div class="calc-warn">'+o.nota+'</div>'; return; }
+  const pe=px*(1+(cc+dm)/100), fn=o.fl.map(f=>({d:f.d,a:f.a*(1-cp/100),i:f.i*(1-cp/100)}));
+  const rM=o.px>0?calcIrr(o.fl,o.px,o.st):null, rP=calcIrr(o.fl,px,o.st), rN=calcIrr(fn,pe,o.st);
+  const pc=r=>r?calcF(r.y*100)+'%':'—', bp=(a,b)=>a&&b?Math.round((b.y-a.y)*10000):null;
+  const dCost=bp(rP,rN), dPx=bp(rM,rP), dTot=bp(rM,rN);
+  const sgn=v=>v==null?'—':(v>0?'+':'')+v+' pb';
+  const tem=r=>r?' · TEM '+calcF((Math.pow(1+r.y,30/365)-1)*100)+'% · TNA '+calcF((Math.pow(1+r.y,30/365)-1)*100*365/30)+'%':'';
+  const k=(t,v,s,cls)=>'<div class="calc-k'+(cls?' '+cls:'')+'"><div class="calc-kl">'+t+'</div><div class="calc-kv">'+v+'</div><div class="calc-ks">'+s+'</div></div>';
+  let h='<div class="calc-sym">'+o.sym+' <span>'+o.g+' · '+o.unidad+'</span></div><div class="calc-ks2">'+o.nota+'</div><div class="calc-kg">'+
+    k('TIR de mercado',pc(rM),o.px>0?'al precio de mercado, sin costos':'sin precio de mercado','')+
+    k('TIR a tu precio',pc(rP),'sin costos · '+sgn(dPx)+' vs mercado','')+
+    k('TIR neta (la tuya)',pc(rN),'con comisión y derechos · '+sgn(dTot)+' vs mercado','hl')+
+    k('Costo de la comisión',sgn(dCost),'lo que te resta de TIR'+(rN?tem(rN).replace(' · ',' · neta: '):''),dCost<-50?'neg':'')+
+  '</div>';
+  const tot=fn.reduce((s,f)=>s+f.a+f.i,0);
+  h+='<div class="calc-row"><span>Precio efectivo (con costos)</span><b>'+o.moneda+' '+calcF(pe,3)+'</b></div>'+
+     '<div class="calc-row"><span>Duration modificada (neta)</span><b>'+(rN?calcF(rN.md):'—')+'</b></div>'+
+     '<div class="calc-row"><span>Cobrás en total por cada 100 VN (neto)</span><b>'+o.moneda+' '+calcF(tot,3)+'</b></div>';
+  if(vn>0) h+='<div class="calc-row"><span>Monto a invertir por VN '+calcF(vn,0)+'</span><b>'+o.moneda+' '+calcF(vn/100*pe,2)+'</b></div><div class="calc-row"><span>Cobro total estimado</span><b>'+o.moneda+' '+calcF(vn/100*tot,2)+' (ganancia '+o.moneda+' '+calcF(vn/100*(tot-pe),2)+')</b></div>';
+  h+='<div class="calc-ft">Flujo de fondos neto por 100 VN</div><div class="calc-tw"><table class="calc-tb"><tr><th>Fecha</th><th>Días</th><th>Amort.</th><th>Interés</th><th>Total</th><th>Valor presente</th></tr>'+
+    fn.map(f=>{ const d=bkDays(o.st,f.d), pv=rN?(f.a+f.i)/Math.pow(1+rN.y,d/365):null; return '<tr><td>'+f.d.split('-').reverse().join('/')+'</td><td>'+d+'</td><td>'+calcF(f.a,3)+'</td><td>'+calcF(f.i,3)+'</td><td>'+calcF(f.a+f.i,3)+'</td><td>'+calcF(pv,3)+'</td></tr>'; }).join('')+'</table></div>'+
+    '<div class="calc-ft2">TIR efectiva anual (act/365) desde la liquidación T+1, sobre precio sucio, manteniendo hasta el vencimiento. No incluye impuestos.'+(o.fam==='cer'?' CER: TIR real; para la nominal sumale la inflación esperada.':'')+(o.fam==='tmr'?' TAMAR: depende del supuesto de tasa.':'')+'</div>';
+  out.innerHTML=h;
+}
+// Tocar un ticker en cualquier tabla abre la calculadora
+document.addEventListener('click',function(e){
+  if(e.target.closest('#calc-modal')||e.target.closest('button,a,input,select,label')) return;
+  const td=e.target.closest('td'); if(!td||!td.closest('.tab-content')) return;
+  const tok=(td.innerText||'').trim().split(/[\s·]/)[0].replace(/[^A-Z0-9]/g,'');
+  if(tok.length<4||tok.length>6) return;
+  if(calcUniverse().some(u=>u.s===tok)) calcOpen(tok);
+});
+
 </script>
 </body>
 </html>
