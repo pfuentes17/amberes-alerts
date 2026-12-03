@@ -174,23 +174,30 @@ if rows:
     l, v = trim(pairs, keep=8)
     update(["us", "gdp"], l, v, "GDP QoQ SAAR")
 
-# CPI YoY y MoM
-cpi_yoy = fred("CPIAUCSL", units="pc1", limit=30)
-if cpi_yoy:
-    pairs = [(lbl(*parse_date(d)), round(v, 2)) for d, v in cpi_yoy]
-    l, v = trim(pairs, keep=24)
-    update(["us", "cpi"], l, v, "CPI YoY")
+# CPI YoY, MoM y Core YoY, calculados desde los niveles.
+# BLS no relevó oct-2025 (cierre del gobierno): con units=pc1/pch FRED omite los meses que dependen de esa base y las tres
+# series quedaban con largos y fechas distintos (el a/a de oct-26 faltaba y el m/m se corría un mes). Igual que densify() de
+# api/macro-us.js: un mes aislado sin dato se estima como media geométrica de sus vecinos.
+def fred_niveles(series_id, limit=40):
+    out = []
+    for d, val in fred(series_id, limit=limit):
+        k = int(d[:4]) * 12 + int(d[5:7]) - 1
+        if out and k - out[-1][0] == 2:
+            out.append((k - 1, (out[-1][1] * val) ** 0.5))
+        out.append((k, val))
+    return out
 
-cpi_mom = fred("CPIAUCSL", units="pch", limit=30)
-if cpi_mom:
-    _, v = trim([(lbl(*parse_date(d)), round(v, 2)) for d, v in cpi_mom], keep=24)
-    update(["us", "cpiMoM"], [], v, "CPI MoM")
+def var_pct(niveles, meses):
+    m = dict(niveles)
+    return {k: round((val / m[k - meses] - 1) * 100, 2) for k, val in niveles if k - meses in m}
 
-# Core CPI YoY
-core_cpi = fred("CPILFESL", units="pc1", limit=30)
-if core_cpi:
-    _, v = trim([(lbl(*parse_date(d)), round(v, 2)) for d, v in core_cpi], keep=24)
-    update(["us", "cpiCore"], [], v, "Core CPI YoY")
+cpi_niv, core_niv = fred_niveles("CPIAUCSL"), fred_niveles("CPILFESL")
+cpi_yoy, cpi_mom, core_cpi = var_pct(cpi_niv, 12), var_pct(cpi_niv, 1), var_pct(core_niv, 12)
+ks = sorted(set(cpi_yoy) & set(cpi_mom) & set(core_cpi))[-24:]  # solo meses con los tres datos: mismas fechas
+l = [lbl(k // 12, k % 12 + 1) for k in ks]
+update(["us", "cpi"], l, [cpi_yoy[k] for k in ks], "CPI YoY")
+update(["us", "cpiMoM"], l, [cpi_mom[k] for k in ks], "CPI MoM")
+update(["us", "cpiCore"], l, [core_cpi[k] for k in ks], "Core CPI YoY")
 
 # PCE YoY y MoM
 pce_yoy = fred("PCEPI", units="pc1", limit=30)
