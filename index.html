@@ -355,6 +355,8 @@ footer{text-align:center;padding:20px 24px;font-size:10px;color:var(--t3);border
 // ── Helpers ──────────────────────────────────────────────────────
 const fmt = (n, dec=2) => n == null ? '—' : Number(n).toLocaleString('es-AR', {minimumFractionDigits:dec, maximumFractionDigits:dec});
 const fmtPct = (n) => n == null ? '—' : (n >= 0 ? '+' : '') + Number(n).toFixed(2) + '%';
+const asof = (x) => x && x.asof ? x.asof : '';
+const fmtBp = (x) => x && x.chgBp != null ? (x.chgBp >= 0 ? '+' : '') + x.chgBp + ' pb' : '';
 const cls = (n) => n == null ? 'neu' : n > 0 ? 'up' : n < 0 ? 'dn' : 'neu';
 
 // ── LOAD MARKETS ─────────────────────────────────────────────────
@@ -365,13 +367,13 @@ async function loadMarkets() {
     const { data: d } = await res.json();
     renderStrip(d);
     if (d.feargreed) renderFearGreed(d.feargreed);
-    const isFallback = d._fallback === true;
+    const faltan = (d._faltan || []).length;
     const tsStr = new Date().toLocaleTimeString('es-AR', {hour:'2-digit', minute:'2-digit'});
-    document.getElementById('ts-label').textContent = isFallback
-      ? '⚠ Precios de referencia · FX en vivo · ' + tsStr
-      : '● Precios live · ' + tsStr;
+    document.getElementById('ts-label').textContent = faltan
+      ? '⚠ Datos de mercado sin respuesta: ' + faltan + ' · ' + tsStr
+      : '● Precios automáticos · ' + tsStr;
     const heroTs = document.getElementById('hero-ts');
-    if (heroTs) heroTs.textContent = tsStr + (isFallback ? ' (referencia)' : ' hs');
+    if (heroTs) heroTs.textContent = tsStr + ' hs';
   } catch(e) {
     console.warn('markets fallback:', e.message);
     renderStripFallback();
@@ -388,24 +390,24 @@ function renderStrip(d) {
       val: d.dxy ? fmt(d.dxy.price, 1) : '—',
       chg: d.dxy ? fmtPct(d.dxy.chgPct) : '',
       cls: d.dxy ? cls(d.dxy.chgPct) : 'neu',
-      ctx: d.dxy ? 'Rango 52s: ' + fmt(d.dxy.low52w,1) + '–' + fmt(d.dxy.high52w,1) : '',
-      badge: d.dxy && d.dxy.price < 102 ? {t:'Bajo 102 = EM relief', c:'badge-ok'} : {t:'Sobre 102 = presión EM', c:'badge-warn'},
+      ctx: asof(d.dxy),
+      badge: !d.dxy ? null : d.dxy.price < 102 ? {t:'Bajo 102 = EM relief', c:'badge-ok'} : {t:'Sobre 102 = presión EM', c:'badge-warn'},
     },
     {
-      lbl: 'S&P 500',
-      val: d.sp500 ? fmt(d.sp500.price, 0) : '—',
-      chg: d.sp500 ? fmtPct(d.sp500.chgPct) : '',
-      cls: d.sp500 ? cls(d.sp500.chgPct) : 'neu',
-      ctx: d.sp500 && d.sp500.ma50 ? 'MA50: ' + fmt(d.sp500.ma50, 0) : '',
-      badge: d.sp500 && d.sp500.pctFromHigh ? {t: d.sp500.pctFromHigh + '% vs 52w máx', c: Math.abs(d.sp500.pctFromHigh) < 5 ? 'badge-ok' : 'badge-warn'} : null,
+      lbl: 'SPY · S&P 500',
+      val: d.spy ? '$' + fmt(d.spy.price, 2) : '—',
+      chg: d.spy ? fmtPct(d.spy.chgPct) : '',
+      cls: d.spy ? cls(d.spy.chgPct) : 'neu',
+      ctx: asof(d.spy),
+      badge: null,
     },
     {
       lbl: 'UST 10Y yield',
       val: d.ust10y ? fmt(d.ust10y.price, 2) + '%' : '—',
-      chg: d.ust10y ? fmtPct(d.ust10y.chgPct) : '',
-      cls: d.ust10y ? cls(-d.ust10y.chgPct) : 'neu', // yield up = price down
-      ctx: d.ust10y ? '52s: ' + fmt(d.ust10y.low52w,2) + '–' + fmt(d.ust10y.high52w,2) + '%' : '',
-      badge: d.ust10y && d.ust10y.price >= 4.9 ? {t:'Rozando 5% — nivel clave', c:'badge-warn'} : {t:'Bajo 4.9%', c:'badge-ok'},
+      chg: fmtBp(d.ust10y),
+      cls: d.ust10y ? cls(-d.ust10y.chgBp) : 'neu', // yield up = price down
+      ctx: asof(d.ust10y),
+      badge: !d.ust10y ? null : d.ust10y.price >= 5 ? {t:'Arriba de 5%', c:'badge-warn'} : d.ust10y.price >= 4.9 ? {t:'Rozando 5% — nivel clave', c:'badge-warn'} : {t:'Bajo 4.9%', c:'badge-ok'},
     },
     {
       lbl: 'UST 2Y · Spread 2Y-10Y',
@@ -420,23 +422,23 @@ function renderStrip(d) {
       val: d.vix ? fmt(d.vix.price, 1) : '—',
       chg: d.vix ? fmtPct(d.vix.chgPct) : '',
       cls: d.vix ? cls(-d.vix.chgPct) : 'neu', // vix down = good
-      ctx: d.vix ? '52s: ' + fmt(d.vix.low52w,1) + '–' + fmt(d.vix.high52w,1) : '',
-      badge: d.vix && d.vix.price < 20 ? {t:'Complacencia — monitorear', c:'badge-warn'} : d.vix && d.vix.price > 30 ? {t:'Miedo extremo', c:'badge-dn'} : {t:'Volatilidad moderada', c:'badge-ok'},
+      ctx: asof(d.vix),
+      badge: !d.vix ? null : d.vix.price < 20 ? {t:'Complacencia — monitorear', c:'badge-warn'} : d.vix.price > 30 ? {t:'Miedo extremo', c:'badge-dn'} : {t:'Volatilidad moderada', c:'badge-ok'},
     },
     {
       lbl: 'Oro / Gold',
       val: d.gold ? '$' + fmt(d.gold.price, 0) : '—',
       chg: d.gold ? fmtPct(d.gold.chgPct) : '',
       cls: d.gold ? cls(d.gold.chgPct) : 'neu',
-      ctx: d.gold ? 'ATH: $' + fmt(d.gold.high52w, 0) : '',
-      badge: d.gold && d.gold.pctFromHigh ? {t: d.gold.pctFromHigh + '% vs ATH', c: Math.abs(d.gold.pctFromHigh) < 3 ? 'badge-ok' : 'badge-warn'} : null,
+      ctx: asof(d.gold),
+      badge: null,
     },
     {
       lbl: 'WTI Crude',
       val: d.wti ? '$' + fmt(d.wti.price, 1) : '—',
       chg: d.wti ? fmtPct(d.wti.chgPct) : '',
       cls: d.wti ? cls(d.wti.chgPct) : 'neu',
-      ctx: d.wti ? '52s: $' + fmt(d.wti.low52w,0) + '–$' + fmt(d.wti.high52w,0) : '',
+      ctx: asof(d.wti),
       badge: null,
     },
     {
@@ -444,7 +446,7 @@ function renderStrip(d) {
       val: d.eurusd ? fmt(d.eurusd.price, 4) : '—',
       chg: d.eurusd ? fmtPct(d.eurusd.chgPct) : '',
       cls: d.eurusd ? cls(d.eurusd.chgPct) : 'neu',
-      ctx: '',
+      ctx: asof(d.eurusd),
       badge: null,
     },
     {
@@ -452,24 +454,24 @@ function renderStrip(d) {
       val: d.usdjpy ? fmt(d.usdjpy.price, 2) : '—',
       chg: d.usdjpy ? fmtPct(d.usdjpy.chgPct) : '',
       cls: d.usdjpy ? cls(-d.usdjpy.chgPct) : 'neu', // JPY strength = pair down
-      ctx: 'BOJ +25pb Jun 26',
-      badge: d.usdjpy && d.usdjpy.chgPct < -0.3 ? {t:'Carry unwind activo', c:'badge-warn'} : null,
+      ctx: asof(d.usdjpy),
+      badge: null,
     },
     {
-      lbl: 'CNH/USD · Yuan offshore',
+      lbl: 'USD/CNY · Yuan',
       val: d.cnhusd ? fmt(d.cnhusd.price, 4) : '—',
       chg: d.cnhusd ? fmtPct(d.cnhusd.chgPct) : '',
       cls: d.cnhusd ? cls(-d.cnhusd.chgPct) : 'neu',
-      ctx: 'Termómetro China',
-      badge: d.cnhusd && d.cnhusd.price > 7.2 ? {t:'Presión riesgo China', c:'badge-dn'} : {t:'Yuan estable', c:'badge-ok'},
+      ctx: asof(d.cnhusd),
+      badge: !d.cnhusd ? null : d.cnhusd.price > 7.2 ? {t:'Presión riesgo China', c:'badge-dn'} : {t:'Yuan estable', c:'badge-ok'},
     },
     {
       lbl: 'Cobre',
       val: d.copper ? '$' + fmt(d.copper.price, 3) : '—',
-      chg: d.copper ? fmtPct(d.copper.chgPct) : '',
+      chg: d.copper && d.copper.chgPct != null ? fmtPct(d.copper.chgPct) : '',
       cls: d.copper ? cls(d.copper.chgPct) : 'neu',
-      ctx: 'Doctor Copper',
-      badge: d.copper && d.copper.chgPct < -1 ? {t:'Demanda China débil', c:'badge-dn'} : null,
+      ctx: asof(d.copper),
+      badge: null,
     },
   ];
 
