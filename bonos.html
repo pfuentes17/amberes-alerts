@@ -1115,7 +1115,7 @@ hr.dv{border:none;border-top:1px solid var(--bdr);}
           <strong style="color:var(--am)">Dev. BK</strong> = (1+TEA tasa fija)/(1+TIR USD) − 1 → la devaluación anual a la que el DL <strong>empata con una LECAP/BONCAP</strong> del mismo plazo.<br>
           Si esperás devaluar <strong style="color:#a3e635">más</strong> que Dev. BK → DL · si <strong style="color:var(--rd)">menos</strong> → tasa fija.<br>
           La banda acota el escenario: si el <strong>TC BK al vto. supera el techo</strong> proyectado, el DL no le gana a la tasa fija ni con el TC en el techo (<strong style="color:var(--rd)">SOLO TASA FIJA</strong>).<br>
-          El <strong>spread vs HD</strong> compara TIR en USD (DL vs AO27/AO28/BPD7): ahí no hay devaluación que cuente; la diferencia es riesgo/liquidez y brecha oficial-MEP.
+          El <strong>spread vs HD</strong> compara TIR en USD (DL vs AO27/AO28): ahí no hay devaluación que cuente; la diferencia es riesgo/liquidez y brecha oficial-MEP.
         </div>
 </div>
       </div>
@@ -4228,14 +4228,13 @@ const DL_BCRA_API  = '/api/proxy?src=bcra';
 
 // Benchmarks por madurez — ley argentina, plazo similar al instrumento DL
 const DL_BENCH = {
-  BPD7: { tir: 4.75, desc: 'BPD7 Oct-27' },
   AO27: { tir: 4.95, desc: 'AO27 Oct-27' },
   AO28: { tir: 8.44, desc: 'AO28 Oct-28' },
 };
 // TIR de los benchmarks HD: se toma del módulo HD (hdRenderAll → HD_YTM); DL_BENCH queda solo como respaldo
 let HD_YTM = {}, HD_MD = {}, HD_EXACT = {};
 function dlBench(dtm) {
-  const name = dtm <= 150 ? 'BPD7' : (dtm <= 600 ? 'AO27' : 'AO28');
+  const name = dtm <= 600 ? 'AO27' : 'AO28'; // hasta 04/12/2026 los de ≤150 días usaban BPD7 (BCRA, TIR MEP negativa)
   const live = HD_YTM[name];
   return { name, ...DL_BENCH[name], tir: Number.isFinite(live) ? live : DL_BENCH[name].tir };
 }
@@ -4318,7 +4317,7 @@ function dlCalc(d, tcData) {
   const paridad   = (precioUSD / cfg.vn_usd) * 100;
   // TIR en USD con TC flat (correcto: dividir precio ARS por TC hoy)
   const tirUSD    = Math.pow(cfg.vn_usd / precioUSD, 365/dtm) - 1;
-  // Benchmark HD por madurez (AO27/AO28/BPD7): solo para el spread de TIR en USD (el DL rinde tirUSD en USD
+  // Benchmark HD por madurez (AO27/AO28): solo para el spread de TIR en USD (el DL rinde tirUSD en USD
   // sin importar cuánto devalúe: su pago ya está indexado al A3500)
   const bench     = dlBench(dtm);
   const spreadHD  = tirUSD * 100 - bench.tir;
