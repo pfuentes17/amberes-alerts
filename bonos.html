@@ -501,8 +501,8 @@ hr.dv{border:none;border-top:1px solid var(--bdr);}
 
   <!-- KPIs -->
   <div class="kpis">
-    <div class="kpi"><div class="kpi-lbl">LETAMAR cotiza</div><div class="kpi-val" id="tmr-k1" style="color:#f472b6">—</div><div class="kpi-sub" id="tmr-k1s">M31G6 · vs par</div></div>
-    <div class="kpi"><div class="kpi-lbl">Mejor retorno directo</div><div class="kpi-val" id="tmr-k2" style="color:var(--gr)">—</div><div class="kpi-sub" id="tmr-k2s">TAMAR + spread implícito</div></div>
+    <div class="kpi"><div class="kpi-lbl">LETAMAR cotiza</div><div class="kpi-val" id="tmr-k1" style="color:#f472b6">—</div><div class="kpi-sub" id="tmr-k1s">vs par</div></div>
+    <div class="kpi"><div class="kpi-lbl">Mejor tasa mensual</div><div class="kpi-val" id="tmr-k2" style="color:var(--gr)">—</div><div class="kpi-sub" id="tmr-k2s">TAMAR + spread implícito</div></div>
     <div class="kpi"><div class="kpi-lbl">DUAL TTD26</div><div class="kpi-val" id="tmr-k3" style="color:var(--pu)">—</div><div class="kpi-sub">precio de mercado</div></div>
     <div class="kpi"><div class="kpi-lbl">Instrumentos</div><div class="kpi-val" id="tmr-k4" style="color:var(--cy)">—</div><div class="kpi-sub">activos en mercado</div></div>
     <div class="kpi"><div class="kpi-lbl">Variación promedio</div><div class="kpi-val" id="tmr-k5" style="color:var(--am)">—</div><div class="kpi-sub">vs cierre anterior</div></div>
@@ -590,7 +590,7 @@ hr.dv{border:none;border-top:1px solid var(--bdr);}
 <div class="tab-content" id="tab-tsim">
   <div class="hdr">
     <div><div class="eyebrow" style="color:#a78bfa">⬤ Simulador · Proyección TAMAR por mes</div><h1>Simulador de Rendimiento TAMAR</h1></div>
-    <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--mu);text-align:right">TAMAR actual: <span id="tsim-tamar-chip" style="color:#f472b6">—</span> TNA<br>Mecánica: VT crece diariamente por (1+TAMAR_TNA/365)</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--mu);text-align:right">TAMAR actual: <span id="tsim-tamar-chip" style="color:#f472b6">—</span> TNA<br>Letras y bonos TAMAR: pago del prospecto (TAMAR promedio + margen)</div>
   </div>
   <div class="sim-grid">
     <!-- LEFT CONFIG -->
@@ -600,7 +600,8 @@ hr.dv{border:none;border-top:1px solid var(--bdr);}
       <select class="sim-sel" id="tsim-sel" onchange="tsimOnChange()" style="border-color:rgba(167,139,250,.4)">
         <option value="">-- Elegí un instrumento --</option>
         <optgroup label="LETAMAR (cero cupón)">
-          <option value="M31G6">M31G6 — LETAMAR vto 31/08/26</option>
+          <option value="M30A7">M30A7 — LETAMAR vto 30/04/27</option>
+          <option value="M10Y7">M10Y7 — LETAMAR vto 10/05/27</option>
         </optgroup>
         <optgroup label="Bonos TAMAR (cero cupón ajustado)">
           <option value="TMF27">TMF27 — Bono TAMAR vto 26/02/27</option>
@@ -633,7 +634,7 @@ hr.dv{border:none;border-top:1px solid var(--bdr);}
       <div id="tsim-inf-sec" style="display:none">
         <label class="sim-lbl">TAMAR TNA estimada por mes</label>
         <div class="presets">
-          <button class="pbtn" onclick="tsimPreset(22.8125)" style="border-color:rgba(167,139,250,.3)">Actual 22.81%</button>
+          <button class="pbtn" onclick="tsimPreset(tsimTNAhoy())" style="border-color:rgba(167,139,250,.3)">TAMAR actual</button>
           <button class="pbtn" onclick="tsimPreset(20)">20% opt.</button>
           <button class="pbtn" onclick="tsimPreset(18)">18% opt+</button>
           <button class="pbtn" onclick="tsimPreset(25)">25% pes.</button>
@@ -672,7 +673,7 @@ hr.dv{border:none;border-top:1px solid var(--bdr);}
           <div class="res-kpi">
             <div class="res-klbl">Spread vs TAMAR</div>
             <div class="res-kv" id="tr-spread" style="color:var(--gr)">—</div>
-            <div class="res-ksub">TEM − TAMAR_TEM prom.</div>
+            <div class="res-ksub">TIR − TAMAR efectiva anual</div>
           </div>
           <div class="res-kpi">
             <div class="res-klbl">Pago al vto.</div>
@@ -2713,7 +2714,10 @@ const TAMAR_BONDS_API = '/api/proxy?src=bonds';
 const TAMAR_BCRA_API  = '/api/proxy?src=bcra';
 
 // Seed data 29/05/2026 11:00 hs — M31G6 venció 31/08/2026, removido 15/09/2026 (audit)
-const SEED_TMR_NOTES = [];
+const SEED_TMR_NOTES = [
+  {symbol:'M30A7', c:101.05, bid:100.60, ask:null, pct:-0.10},   // 04/12/2026, data912
+  {symbol:'M10Y7', c:100.45, bid:99.51,  ask:null, pct:-0.05},
+];
 const SEED_TMR_BONDS = [
   // Precios actualizados 15/09/2026, data912.com/live/arg_bonds
   {symbol:'TMF27', c:122.40,  bid:122.35,  ask:122.45, pct:0.00},
@@ -2758,7 +2762,9 @@ const SEED_TAMAR_RATE = calcTamarTEM(22.8125); // ≈ 1.9001% (fórmula oficial 
 // Configuración de instrumentos TAMAR
 // piso_tna = tasa fija mínima garantizada del bono dual
 const TMR_INSTR = {
-  M31G6: {tipo:'LETAMAR',    vtod:'31/08/26', vtoi:'2026-08-31', emision:'2025-08-29', piso_tem:null},
+  // LETAMAR de nov-2026, agregadas 04/12/2026 (estaban en el Excel de vencimientos pero no acá)
+  M30A7: {tipo:'LETAMAR',    vtod:'30/04/27', vtoi:'2027-04-30', emision:'2026-11-13', piso_tem:null, margen:2.50},   // licitación 11/11/2026, A3 #14.780
+  M10Y7: {tipo:'LETAMAR',    vtod:'10/05/27', vtoi:'2027-05-10', emision:'2026-11-30', piso_tem:null, margen:4.00},   // licitación 26/11/2026
   TMF27: {tipo:'BONO TAMAR', vtod:'26/02/27', vtoi:'2027-02-26', emision:'2026-02-13', piso_tem:null, margen:6.50}, // términos verificados 25/11/2026: emisión/vto A3 (api/emisiones/tp) y margen de la licitación original (RC 16/21/23 2026, comunicados Finanzas); margen 6,50% ficha A3
   // Agregados 01/09/2026 (ver memoria bonos-dashboard-cer-audit): faltaban, cotizan en vivo (data912) con volumen alto
   TML27: {tipo:'BONO TAMAR', vtod:'30/07/27', vtoi:'2027-07-30', emision:'2026-06-30', piso_tem:null, margen:5.40},   // margen 5,40% ficha A3
@@ -2958,7 +2964,7 @@ window._tamarHist=null;
 // TEM = [(1+(TNA+margen)·32/365)^(365/32)]^(1/12)−1, margen 3,00% sumado a la TNA — confirmado con la fórmula del prospecto de TXMJ8: TEM = [(1+(TAMAR+3%)/(365/32))^(365/32)]^(1/12)−1.
 function bdShift(d,n){ const x=new Date(d); let c=0; while(c<n){ x.setDate(x.getDate()-1); const w=x.getDay(); if(w!==0&&w!==6) c++; } return x; }
 function bdCount(a,b){ let c=0; const x=new Date(a); while(x<b){ x.setDate(x.getDate()+1); const w=x.getDay(); if(w!==0&&w!==6) c++; } return c; }
-function tamarDualCalc(instr, today){
+function tamarDualCalc(instr, today, tnaMap){   // tnaMap {AAAAMM: TNA} = TAMAR futura por mes (simulador); sin él, la TAMAR actual
   const H=window._tamarHist; if(!H||!H.dates.length) return null;
   const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const emi=new Date(instr.emision+'T00:00:00'), vto=new Date(instr.vtoi+'T00:00:00');
@@ -2967,7 +2973,9 @@ function tamarDualCalc(instr, today){
   const vals=H.dates.filter(k=>k>=s&&k<=e).map(k=>H.map[k]); if(!vals.length) return null;
   const sum=vals.reduce((a,b)=>a+b,0), n=vals.length, tnaLast=H.map[H.dates[H.dates.length-1]];
   const nFut=Math.max(0, bdCount(eD, bdShift(vto,10)));
-  const avgNow=sum/n, avgVto=(sum+nFut*tnaLast)/(n+nFut), mg=instr.margen||0;
+  let sumFut=nFut*tnaLast;
+  if(tnaMap){ sumFut=0; const fin=bdShift(vto,10), x=new Date(eD); while(x<fin){ x.setDate(x.getDate()+1); const w=x.getDay(); if(w!==0&&w!==6) sumFut+=tnaMap[ymKey(x)]??tnaLast; } }
+  const avgNow=sum/n, avgVto=(sum+sumFut)/(n+nFut), mg=instr.margen||0;
   const tem=tna=>calcTamarTEM(tna+mg);
   return {
     vtNow:100*Math.pow(1+tem(avgNow), days30360(emi,today)/30),   // lo que pagaría la pata TAMAR si venciera hoy
@@ -2975,17 +2983,31 @@ function tamarDualCalc(instr, today){
     avgNow, avgVto, tnaLast, n
   };
 }
+// Mejor tasa mensual entre letras y bonos TAMAR: precio de hoy contra el pago proyectado al vto. (antes comparaba contra 100)
+function tmrKpiBest(){
+  const L=window._tmrLast||{}, today=new Date(); today.setHours(0,0,0,0); let best=null;
+  [...(L.notes||[]),...(L.bonds||[])].forEach(d=>{
+    const i=TMR_INSTR[d.symbol]; if(!i||!(d.c>0)||(i.tipo!=='LETAMAR'&&i.tipo!=='BONO TAMAR')) return;
+    const T=tamarDualCalc(i,today), m=days30360(today,new Date(i.vtoi+'T00:00:00-03:00'))/30; if(!T||m<=0) return;
+    const tem=(Math.pow(T.payVto/d.c,1/m)-1)*100; if(!best||tem>best.tem) best={s:d.symbol,tem,sp:tem*12-T.tnaLast};
+  });
+  if(!best) return;
+  document.getElementById('tmr-k2').textContent=p2(best.tem);
+  document.getElementById('tmr-k2s').textContent=best.s+' · TAMAR '+(best.sp>=0?'+':'')+best.sp.toFixed(2)+'pp anual';
+}
 function tmrDualCTRender(){
+  tmrKpiBest();
   const L=window._tmrDualCTList; if(!L) return;
   document.getElementById('tmr-duales-cer').innerHTML=L.map(d=>tmrRow(d,tmrTamarTEM)).join('');
   // los BONO TAMAR también dependen de la historia TAMAR (pago al vto. con margen): re-render cuando llega
+  const Nt=(window._tmrLast&&window._tmrLast.notes)||[]; if(Nt.length) document.getElementById('tmr-letamar').innerHTML=Nt.filter(d=>TMR_INSTR[d.symbol]?.tipo==='LETAMAR').map(d=>tmrRow(d,tmrTamarTEM)).join('');
   const B=(window._tmrLast&&window._tmrLast.bonds)||[]; const el=document.getElementById('tmr-bonos');
   if(el && B.length) el.innerHTML=B.filter(d=>TMR_INSTR[d.symbol]?.tipo==='BONO TAMAR').map(d=>tmrRow(d,tmrTamarTEM)).join('');
 }
 function tmrRender(notes, bonds, tamarTEM) {
   // data912 trae px_bid/px_ask/pct_change; las filas leen bid/ask/pct — normalizar acá cubre todos los caminos de carga (fix 25/11/2026)
   const norm = d => ({...d, bid: d.bid ?? d.px_bid, ask: d.ask ?? d.px_ask, pct: d.pct ?? d.pct_change});
-  notes = (notes || []).map(norm); bonds = (bonds || []).map(norm);
+  notes = (notes || []).map(norm).sort((a,b)=>(TMR_INSTR[a.symbol]?.vtoi||'')<(TMR_INSTR[b.symbol]?.vtoi||'')?-1:1); bonds = (bonds || []).map(norm);
   window._tmrLast = {notes: notes || [], bonds: bonds || []};
   tmrTamarTEM = tamarTEM;
   const letamar   = notes.filter(d=>TMR_INSTR[d.symbol]?.tipo==='LETAMAR');
@@ -3018,21 +3040,14 @@ function tmrRender(notes, bonds, tamarTEM) {
   const avgPct = allInstr.reduce((s,d)=>s+(d.pct||0),0)/Math.max(allInstr.length,1);
   document.getElementById('tmr-k5').textContent = (avgPct>=0?'+':'')+avgPct.toFixed(2)+'%';
 
-  const m31 = letamar.find(d=>d.symbol==='M31G6');
+  const m31 = letamar[0];   // la de vencimiento más cercano
   if(m31){
     const par = m31.c>100?'sobre la par':'bajo la par';
     document.getElementById('tmr-k1').textContent = pr(m31.c);
-    document.getElementById('tmr-k1s').textContent = `M31G6 · ${par} (VN 100)`;
+    document.getElementById('tmr-k1s').textContent = `${m31.symbol} · ${par} (VN 100)`;
   }
 
-  // Mejor retorno directo entre bonos TAMAR
-  if(bTamar.length){
-    const best=bTamar.reduce((a,b)=>(100/a.c>100/b.c?a:b));
-    const dtm=getDTM(TMR_INSTR[best.symbol]?.vtoi)||1;
-    const tem=(Math.pow(100/best.c,30/dtm)-1)*100;
-    document.getElementById('tmr-k2').textContent=p2(tem);
-    document.getElementById('tmr-k2s').textContent=best.symbol+' · TAMAR +'+(tem-tamarTEM>=0?'+':'')+((tem-tamarTEM).toFixed(2))+'%';
-  }
+  tmrKpiBest();
 
   const ttd=duales.find(d=>d.symbol==='TTD26');
   if(ttd){document.getElementById('tmr-k3').textContent=pr(ttd.c);}
@@ -3095,7 +3110,8 @@ async function tmrRefresh(){
 // ═══════════════════════════════════════════════════════════════
 
 const TSIM_INSTR = {
-  M31G6: {tipo:'LETAMAR',    vtoi:'2026-08-31', vtod:'31/08/26', emision:'2025-08-01', piso_tem:null, vn_emision:100},
+  M30A7: {tipo:'LETAMAR',    vtoi:'2027-04-30', vtod:'30/04/27', emision:'2026-11-13', piso_tem:null, vn_emision:100, margen:2.50},
+  M10Y7: {tipo:'LETAMAR',    vtoi:'2027-05-10', vtod:'10/05/27', emision:'2026-11-30', piso_tem:null, vn_emision:100, margen:4.00},
   TMF27: {tipo:'BONO TAMAR', vtoi:'2027-02-26', vtod:'26/02/27', emision:'2026-02-13', piso_tem:null, vn_emision:100, margen:6.50},
   TML27: {tipo:'BONO TAMAR', vtoi:'2027-07-30', vtod:'30/07/27', emision:'2026-06-30', piso_tem:null, vn_emision:100, margen:5.40},
   TMG27: {tipo:'BONO TAMAR', vtoi:'2027-08-31', vtod:'31/08/27', emision:'2026-04-01', piso_tem:null, vn_emision:100, margen:6.00},
@@ -3137,14 +3153,28 @@ function proyVT(vtInicio, fechaInicio, fechaFin, tnaMap) {
   return vt;
 }
 
+// Precio del momento (o el de referencia si no hay conexión)
+function tsimPx(sym){
+  const L=window._tmrLast||{}, d=[...(L.notes||[]),...(L.bonds||[])].find(x=>x.symbol===sym&&x.c>0)||[...SEED_TMR_BONDS,...SEED_TMR_NOTES].find(x=>x.symbol===sym);
+  return d?.c;
+}
+// Letras y bonos TAMAR: el pago al vto. es el del prospecto (TAMAR promedio + margen desde la emisión), no precio × TAMAR.
+// Devuelve ese pago y el factor diario que lleva del precio de hoy al pago; para los duales no cambia nada (k=1).
+function tsimPago(sym, precio){
+  const ins=TMR_INSTR[sym], today=new Date(); today.setHours(0,0,0,0);
+  if(!ins||!precio||(ins.tipo!=='LETAMAR'&&ins.tipo!=='BONO TAMAR')) return {k:1};
+  const m={}; tsimMonths.forEach(x=>m[x.ym]=x.tna);
+  const T=tamarDualCalc(ins,today,m), dtm=getDTM(ins.vtoi); if(!T||!(dtm>0)) return {k:1};
+  return {pago:T.payVto, k:Math.pow(T.payVto/proyVT(precio,today,new Date(ins.vtoi+'T00:00:00-03:00'),m),1/dtm)};
+}
+
 // ── Bond change ──────────────────────────────────────────────────
 function tsimOnChange(){
   tsimBond = document.getElementById('tsim-sel').value;
   if(!tsimBond){ document.getElementById('tsim-pb').style.display='none'; document.getElementById('tsim-inf-sec').style.display='none'; return; }
 
   const instr = TSIM_INSTR[tsimBond];
-  const pm    = (window._tmrBonds||{})[tsimBond] || (window._tmrNotes||{})[tsimBond];
-  const precio = pm?.c || (SEED_TMR_BONDS.find(d=>d.symbol===tsimBond)||SEED_TMR_NOTES.find(d=>d.symbol===tsimBond))?.c;
+  const precio = tsimPx(tsimBond);
 
   // Calcular VT actual (proyectado desde emisión con TAMAR histórica ≈ precio de mercado)
   const vtHoy = precio; // el precio ≈ VT porque cotiza cerca de la par
@@ -3161,7 +3191,7 @@ function tsimOnChange(){
   let cur = new Date(today.getFullYear(), today.getMonth(), 1);
   while(cur <= target){
     const y = cur.getFullYear(), m = cur.getMonth()+1;
-    tsimMonths.push({ ym: ymKey(cur), label: MN_ES[m-1]+' '+y, tna: tmrTamarTEM*12*100 });
+    tsimMonths.push({ ym: ymKey(cur), label: MN_ES[m-1]+' '+y, tna: tsimTNAhoy() });
     cur = new Date(y, m, 1);
   }
   renderTsimTable(vtHoy);
@@ -3172,7 +3202,8 @@ function tsimOnChange(){
 
 function renderTsimTable(vtBase){
   const today = new Date(); today.setHours(0,0,0,0);
-  let vt = vtBase;
+  let vt = vtBase, usados = 0;
+  const K = tsimPago(tsimBond, vtBase).k, dtmT = getDTM(TSIM_INSTR[tsimBond].vtoi);
   const rows = tsimMonths.map((m,i) => {
     const vtIni = vt;
     const y = Math.floor(m.ym/100), mo = m.ym%100;
@@ -3181,8 +3212,8 @@ function renderTsimTable(vtBase){
     const mStart = new Date(y, mo-1, 1);
     const mEnd   = new Date(y, mo, 0); // last day
     const from   = mStart < today ? today : mStart;
-    const days   = Math.round((mEnd - from)/86400000)+1;
-    const factor = Math.pow(1 + m.tna/100/365, days);
+    const days   = Math.max(0, Math.min(Math.round((mEnd - from)/86400000)+1, dtmT - usados)); usados += days;   // hasta el vto., no hasta fin de mes
+    const factor = Math.pow((1 + m.tna/100/365)*K, days);
     vt *= factor;
     return `<tr>
       <td>${m.label}</td>
@@ -3196,6 +3227,7 @@ function renderTsimTable(vtBase){
 }
 
 // ── Presets ──────────────────────────────────────────────────────
+function tsimTNAhoy(){ const H=window._tamarHist; return H ? H.map[H.dates.at(-1)] : tmrTamarTEM*12*100; }
 function tsimPreset(tna){
   tsimMonths.forEach((m,i)=>{ m.tna=tna; const el=document.getElementById('ti-'+i); if(el)el.value=tna.toFixed(4); });
   const vt = tsimCurrentVT();
@@ -3204,7 +3236,7 @@ function tsimPreset(tna){
 function tsimDecay(){
   const n=tsimMonths.length;
   tsimMonths.forEach((m,i)=>{
-    const v=parseFloat((SEED_TAMAR_TNA - (SEED_TAMAR_TNA-15)*i/Math.max(n-1,1)).toFixed(4));
+    const v=parseFloat((tsimTNAhoy() - (tsimTNAhoy()-15)*i/Math.max(n-1,1)).toFixed(4));
     m.tna=v; const el=document.getElementById('ti-'+i); if(el)el.value=v.toFixed(4);
   });
   const vt=tsimCurrentVT(); renderTsimTable(vt);
@@ -3216,16 +3248,14 @@ function tsimCustom(){
 function tsimCurrentVT(){
   const sym = tsimBond;
   if(!sym) return 100;
-  const pm = SEED_TMR_BONDS.find(d=>d.symbol===sym)||SEED_TMR_NOTES.find(d=>d.symbol===sym);
-  return pm?.c || 100;
+  return tsimPx(sym) || 100;
 }
 
 // ── Run simulation ────────────────────────────────────────────────
 function tsimRun(){
   if(!tsimBond) return;
   const instr  = TSIM_INSTR[tsimBond];
-  const pmSeed = SEED_TMR_BONDS.find(d=>d.symbol===tsimBond)||SEED_TMR_NOTES.find(d=>d.symbol===tsimBond);
-  const precio = pmSeed?.c;
+  const precio = tsimPx(tsimBond);
   if(!precio){ alert('Sin precio para '+tsimBond); return; }
 
   // Read latest inputs
@@ -3239,7 +3269,8 @@ function tsimRun(){
 
   // Proyectar VT diariamente desde hoy hasta vto
   const vtHoy = precio;
-  const vtVto = proyVT(vtHoy, today, vtoDate, tnaMap);
+  const P     = tsimPago(tsimBond, precio);
+  const vtVto = P.pago || proyVT(vtHoy, today, vtoDate, tnaMap);
 
   // Para DUAL: comparar con piso
   let pagoFinal = vtVto;
@@ -3258,9 +3289,7 @@ function tsimRun(){
   const irr  = irrBisect(cfs);
   const retTot = pagoFinal/precio - 1;
   const tavgTNA = tsimMonths.reduce((s,m)=>s+m.tna,0)/Math.max(tsimMonths.length,1);
-  const tamTEM  = tavgTNA/12;
-  const spread  = (irr*100*12/12) - tamTEM;  // spread mensual
-  const spreadAnual = (1+irr)/(1+tamTEM/100) - 1;
+  const spreadAnual = irr - (Math.pow(1+calcTamarTEM(tavgTNA),12)-1);   // TIR − TAMAR efectiva anual (antes comparaba anual contra mensual)
 
   // KPIs
   document.getElementById('tr-tir').textContent    = p2(irr*100);
@@ -3299,9 +3328,9 @@ function tsimRun(){
     const y=Math.floor(m.ym/100), mo=m.ym%100;
     const mStart=new Date(y,mo-1,1), mEnd=new Date(y,mo,0);
     const from=mStart<today?today:mStart;
-    const days=Math.round((mEnd-from)/86400000)+1;
+    const days=Math.max(0,Math.min(Math.round((mEnd-from)/86400000)+1, dtm-dayCount));
     dayCount += days;
-    vtCur *= Math.pow(1+m.tna/100/365, days);
+    vtCur *= Math.pow((1+m.tna/100/365)*P.k, days);
 
     // Piso en este punto (solo duales)
     let pisoAqui = null;
