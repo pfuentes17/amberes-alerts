@@ -139,6 +139,39 @@ export default async function handler(req, res) {
     }
   }
 
+  // Cauciones: BYMA (todos los plazos operados en la rueda, por moneda); si no responde o todavía no hay operaciones,
+  // A3 Mercados (última operación de cada plazo en los últimos 10 días). Tasas en % TNA.
+  if (src === 'cauciones') {
+    const dia = (n) => new Date(Date.now() - 3 * 36e5 - n * 864e5).toISOString().slice(0, 10);   // hora argentina
+    try {
+      const r = await fetch(BYMA_ON_URL.replace('negociable-obligations', 'cauciones'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Origin': 'https://open.bymadata.com.ar' },
+        body: JSON.stringify({ excludeZeroPxAndQty: true, page: 0, pageSize: 300 }),
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const filas = (await r.json()).filter((x) => x.trade > 0 && x.volumeAmount > 0).map((x) => ({
+        u: x.denominationCcy === 'ARS' ? '$' : 'US$', cable: x.denominationCcy === 'EXT', d: x.daysToMaturity,
+        t: +(x.trade * 100).toFixed(3), p: +(x.vwap * 100).toFixed(3), v: x.volumeAmount, h: (x.tradeHour || '').slice(0, 5),
+      })).sort((a, b) => a.d - b.d || a.cable - b.cable);
+      if (filas.length) return res.status(200).json({ fuente: 'BYMA', hoy: dia(0), filas });
+    } catch (e) { /* sigue con A3 */ }
+    try {
+      const q = encodeURIComponent(JSON.stringify({ fechaDesde: dia(10), fechaHasta: dia(0) }));
+      const r = await fetch('https://api.marketdata.mae.com.ar/api/mercado/titulo/historicocauciones?oTitulo=' + q, { signal: AbortSignal.timeout(9000) });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const by = {};
+      for (const g of await r.json()) for (const x of g.details || []) {
+        const k = x.ticker + x.plazo, f = x.fecha.slice(0, 10);
+        if (x.ultimaTasa > 0 && (!by[k] || f > by[k].f)) by[k] = { u: x.ticker === 'CAUSD' ? 'US$' : '$', d: +x.plazo, t: x.ultimaTasa, p: x.tasaPP, v: x.montoConcertado, f };
+      }
+      return res.status(200).json({ fuente: 'A3', hoy: dia(0), filas: Object.values(by).sort((a, b) => a.d - b.d) });
+    } catch (e) {
+      return res.status(502).json({ error: e.message });
+    }
+  }
+
   // BYMA ONs — POST especial
   if (src === 'byma-ons') {
     try {

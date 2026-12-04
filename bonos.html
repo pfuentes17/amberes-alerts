@@ -1404,9 +1404,13 @@ hr.dv{border:none;border-top:1px solid var(--bdr);}
       <h1>Caución — cuánto te queda neto</h1>
     </div>
   </div>
+  <div class="tw" style="padding:14px 18px;margin-bottom:14px">
+    <div class="calc-in" style="max-width:240px"><label style="margin-top:0">Moneda<select id="cau-u" onchange="cauMon()"><option value="$">Pesos</option><option value="US$">Dólares</option></select></label></div>
+    <div class="calc-ft">Tasas del mercado <span id="cau-hora"></span></div>
+    <div id="cau-vivo" class="calc-tw" style="max-height:300px;color:var(--mu);font-size:11px">Buscando tasas…</div>
+  </div>
   <div class="tw" style="padding:16px 18px"><div class="calc-g">
     <div class="calc-in" oninput="cauRun()">
-      <label>Moneda<select id="cau-u" onchange="cauMon()"><option value="$">Pesos</option><option value="US$">Dólares</option></select></label>
       <label>Tasa (TNA %)<input id="cau-t" type="number" step="0.1" min="0"></label>
       <label>Comisión (% anual)<input id="cau-c" type="number" step="0.1" min="0"></label>
       <div class="calc-h">Sin IVA. Cargá la que tiene fijada el cliente (máximo 1%).</div>
@@ -5852,12 +5856,32 @@ function cauCalc(t,c,d,m){
   return {int,com,der,iva,net,cobra:m+net,tna:r*365/d*100,tea:(Math.pow(1+r,365/d)-1)*100};
 }
 function cauSet(v){ Object.keys(CAU_DEF).forEach(k=>{ document.getElementById('cau-'+k).value=v[k]!=null?v[k]:CAU_DEF[k]; }); }
-function cauMon(){ cauSet(document.getElementById('cau-u').value==='$'?CAU_DEF:CAU_USD); cauRun(); }
+function cauMon(){ cauSet(document.getElementById('cau-u').value==='$'?CAU_DEF:CAU_USD); cauRun(); if(cauD) cauTabla(); }
 function cauReset(){ cauMon(); }
 function cauInit(){
   if(!document.getElementById('cau-t').value){ let v={}; try{ v=JSON.parse(localStorage.getItem(CAU_LS))||{}; }catch(e){} cauSet(v); }
-  cauRun();
+  cauRun(); cauVivo();
 }
+// Tasas de BYMA (o A3 si BYMA no responde), /api/proxy?src=cauciones: todos los plazos de la moneda elegida. Se renuevan cada minuto con la solapa abierta.
+let cauD=null;
+async function cauVivo(){
+  try{
+    const r=await fetch('/api/proxy?src=cauciones'); if(!r.ok) throw new Error(r.status);
+    cauD=await r.json();
+    document.getElementById('cau-hora').textContent='· actualizado '+new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit',hour12:false});
+  }catch(e){}
+  cauTabla();
+}
+function cauTabla(){
+  const el=document.getElementById('cau-vivo'), u=document.getElementById('cau-u').value;
+  if(!cauD){ el.textContent='No se pudieron traer las tasas ahora. Podés cargar la tuya abajo.'; return; }
+  const L=cauD.filas.filter(x=>x.u===u);
+  if(!L.length){ el.textContent='Sin operaciones en esta moneda.'; return; }
+  const by=cauD.fuente==='BYMA', mm=v=>u+' '+(v>=1e9?calcF(v/1e9,0)+' mil M':v>=1e6?calcF(v/1e6,v<1e7?1:0)+' M':calcF(v,0));
+  el.innerHTML='<table class="calc-tb"><tr><th>Plazo</th><th>Última tasa</th><th>Promedio del día</th><th>Operado</th><th>'+(by?'Última hora':'Fecha')+'</th><th></th></tr>'+L.map(x=>{ const hoy=by||x.f===cauD.hoy; return '<tr'+(hoy?'':' style="opacity:.65"')+'><td style="cursor:default">'+x.d+(x.d===1?' día':' días')+(x.cable?' · cable':'')+'</td><td style="color:#fff;font-weight:600">'+calcF(x.t)+'%</td><td>'+(x.p?calcF(x.p)+'%':'—')+'</td><td>'+mm(x.v)+'</td><td>'+(by?x.h:hoy?'hoy':x.f.slice(8)+'/'+x.f.slice(5,7))+'</td><td><button class="calc-btn" style="margin:0" onclick="cauUsar('+(hoy?x.t:+(x.p||x.t).toFixed(2))+','+x.d+')">Usar</button></td></tr>'; }).join('')+'</table><div class="calc-ft2">'+(by?'BYMA, última rueda. “Usar” carga el plazo y la última tasa en la calculadora.':'A3 Mercados. Si un plazo no se operó hoy, se muestra el último día que operó. “Usar” carga la última tasa de hoy, o el promedio si es de otro día.')+'</div>';
+}
+function cauUsar(t,d){ document.getElementById('cau-t').value=t; document.getElementById('cau-d').value=d; cauRun(); }
+setInterval(()=>{ if(!document.hidden&&document.getElementById('tab-cau').classList.contains('active')) cauVivo(); },60000);
 function cauRun(){
   const g=id=>parseFloat(document.getElementById('cau-'+id).value), t=g('t'), c=g('c')||0, d=g('d'), m=g('m'), u=document.getElementById('cau-u').value, out=document.getElementById('cau-out');
   if(!(t>=0&&d>=1&&m>0)){ out.innerHTML='<div class="calc-warn">Completá tasa, plazo y monto.</div>'; return; }
