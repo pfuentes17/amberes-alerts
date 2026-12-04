@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Amberes Research · Market Briefing</title>
 <style>
@@ -70,77 +71,51 @@ body{background:var(--bg);color:var(--tx);font-family:-apple-system,BlinkMacSyst
 .fg-divider{width:1px;height:36px;background:var(--s3)}
 .fg-mini{display:flex;flex-direction:column;gap:4px;font-size:10px}
 
-/* HERO */
-.hero{padding:20px 24px 12px;max-width:1100px;margin:0 auto}
-.hero-eyebrow{display:flex;align-items:center;gap:10px;font-size:10px;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px}
-.hero-ts{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--t2);margin-left:auto;font-weight:500}
-.hero-ts-val{color:var(--tx);font-weight:700}
-.hero-title{font-size:22px;font-weight:700;margin-bottom:5px}
-.hero-sub{font-size:12px;color:var(--t2);line-height:1.5}
-
-/* WRAP */
-.wrap{max-width:1100px;margin:0 auto;padding:16px 24px 40px}
-.sec-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--t2);margin-bottom:14px;margin-top:24px;display:flex;align-items:center;gap:10px}
-.sec-title::after{content:\'\';flex:1;height:1px;background:linear-gradient(to right,var(--s3),transparent)}
-
-/* TENSIÓN */
-.tension-box{background:var(--s1);border:1px solid rgba(210,153,34,.35);border-radius:var(--card-r);padding:14px 16px;margin-bottom:14px}
-.tension-header{display:flex;align-items:center;gap:8px;margin-bottom:10px}
-.tension-header h3{font-size:12px;font-weight:700;color:var(--a)}
-.tension-header .sub{font-size:10px;color:var(--t2);margin-left:auto}
-.tension-items{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ti{background:var(--bg);border:1px solid rgba(210,153,34,.2);border-radius:6px;padding:9px 11px}
-.ti-label{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--a);margin-bottom:4px}
-.ti p{font-size:11px;color:var(--t2);line-height:1.55}
-.ti strong{color:var(--tx)}
-
-/* CORR */
-.corr-box{background:var(--s1);border:1px solid var(--s3);border-radius:var(--card-r);padding:12px 14px;margin-bottom:14px}
-.corr-box h3{font-size:11px;font-weight:700;color:var(--tx);margin-bottom:8px}
-.corr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.corr-item{background:var(--bg);border:1px solid var(--s3);border-radius:6px;padding:8px 10px}
-.corr-pair{font-size:10px;font-weight:700;color:var(--b);margin-bottom:2px}
-.corr-dir{font-size:10px;color:var(--t2);line-height:1.4}
-
-/* DRIVERS */
-.dc{background:var(--s1);border:1px solid var(--s3);border-radius:var(--card-r);margin-bottom:10px;overflow:hidden}
-.dc-hd{padding:12px 14px 10px;display:flex;align-items:flex-start;gap:10px;cursor:pointer;user-select:none}
-.dc-num{font-size:9px;font-weight:700;color:var(--t3);min-width:16px;padding-top:2px}
-.dc-meta{flex:1;min-width:0}
-.tag{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;padding:2px 6px;border-radius:3px;margin-bottom:4px;display:inline-block}
-.tg{background:rgba(188,140,255,.15);color:var(--p)}
-.tb{background:rgba(88,166,255,.15);color:var(--b)}
-.tr{background:rgba(248,81,73,.15);color:var(--r)}
-.ta{background:rgba(210,153,34,.15);color:var(--a)}
-.tq{background:rgba(63,185,80,.15);color:var(--g)}
-.dc-title{font-size:15px;font-weight:700;margin-bottom:3px;line-height:1.3}
-.dc-tldr{font-size:12px;font-weight:600;color:var(--tx);line-height:1.5;margin-bottom:2px}
-.dc-brief{font-size:11px;color:var(--t2);line-height:1.55}
-.sbadge{font-size:8px;font-weight:700;text-transform:uppercase;padding:3px 9px;border-radius:20px;margin-left:8px;white-space:nowrap;flex-shrink:0;cursor:default;transition:filter .15s}
-.sbadge:hover{filter:brightness(1.25)}
-.sbadge.ro{background:rgba(63,185,80,.15);color:var(--pos);border:1px solid rgba(63,185,80,.3)}
-.sbadge.rf{background:rgba(248,81,73,.15);color:var(--neg);border:1px solid rgba(248,81,73,.3)}
-.sbadge.mx{background:rgba(210,153,34,.15);color:var(--warn);border:1px solid rgba(210,153,34,.3)}
-.dc-body{padding:0 14px 12px;display:none;grid-template-columns:1fr 1fr 1fr;gap:7px}
-.dc-body.open{display:grid}
-.dc-chevron{font-size:10px;color:var(--t3);margin-left:auto;transition:transform .2s;flex-shrink:0;padding-top:3px}
-.dc-hd.expanded .dc-chevron{transform:rotate(180deg)}
-.dc-sec{background:var(--bg);border:1px solid var(--s3);border-radius:6px;padding:9px 11px}
-.dc-sec h4{font-size:8px;text-transform:uppercase;letter-spacing:.08em;color:var(--t3);margin-bottom:5px;display:flex;align-items:center;gap:4px}
-.dc-sec h4 .d{width:5px;height:5px;border-radius:50%;display:inline-block;flex-shrink:0}
-.dp{background:var(--p)}.db{background:var(--b)}.da{background:var(--a)}
-.dc-sec p{font-size:11px;color:var(--t2);line-height:1.6}
-.dc-sec strong{color:var(--tx)}
-.ig{display:grid;grid-template-columns:1fr 1fr;gap:0}
-.ii{display:flex;justify-content:space-between;align-items:center;padding:3px 0;border-bottom:1px solid var(--s3);font-size:10px}
-.ii:last-child{border-bottom:none}
-.ii .ia{color:var(--t2)}.ii .id{font-weight:700}
-
-/* SUMMARY */
-.sumbox{background:var(--s1);border:1px solid var(--s3);border-radius:var(--card-r);padding:14px 16px;margin-bottom:10px}
-.sumbox h3{font-size:12px;font-weight:700;margin-bottom:8px;color:var(--tx)}
-.sumbox p{font-size:11px;color:var(--t2);line-height:1.7}
-.sumbox p strong{color:var(--tx)}
+/* BRIEFING */
+#strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:14px 16px;padding:16px 24px;overflow:visible}
+#strip .ast{border:0;margin:0;padding:0;min-width:0}
+#strip .ast-lbl{font-size:12px;text-transform:none;letter-spacing:0}
+#strip .ast-val{font-size:18px}
+#strip .ast-chg,#strip .ast-ctx{font-size:12px}
+#strip .ast-badge{font-size:11px}
+.wrap{max-width:1240px;margin:0 auto;padding:24px 24px 40px}
+.b-dia{font-size:28px;line-height:1.2;margin-bottom:24px}
+.b-cols{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start}
+.b-ahora{flex:1 1 400px;min-width:0}
+.b-der{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;gap:36px}
+.b-cab{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px}
+.b-cab h2{font-size:22px;font-weight:900;line-height:1.3}
+.b-nota{font-size:13px;color:var(--t2)}
+.b-filtros{display:flex;flex-wrap:wrap;gap:8px;padding:14px 0 16px}
+.b-filtros button,.b-mas{min-height:44px;padding:0 18px;border:1px solid #4a4a52;border-radius:2px;background:transparent;color:var(--tx);font-size:15px;font-weight:700;cursor:pointer}
+.b-filtros button[aria-pressed=true]{background:#00e77f;border-color:#00e77f;color:#1c1c1c}
+.b-mas{width:100%;margin-top:8px}
+.b-n{padding:13px 0;border-top:1px solid var(--s3)}
+.b-n .m{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:13px;color:var(--t2);margin-bottom:4px}
+.b-n .m b{color:#24cbfc}
+.b-n .t{display:block;color:var(--tx);font-size:16px;line-height:1.4;text-decoration:none;overflow-wrap:anywhere}
+.b-n .t:hover{text-decoration:underline}
+.b-n .o{font-size:13px;color:var(--t2);margin-top:4px}
+.b-panel{background:#28282d;border-radius:2px;padding:22px 22px 10px}
+.b-panel .b-cab{padding-bottom:16px}
+.b-panel details{border-top:1px solid var(--s3)}
+.b-panel summary{cursor:pointer;padding:16px 0;list-style:none;display:flex;gap:14px;justify-content:space-between}
+.b-panel summary::-webkit-details-marker{display:none}
+.b-panel summary::after{content:"+";font-size:20px;line-height:1.2;color:var(--t2)}
+.b-panel details[open]>summary::after{content:"–"}
+.b-panel h3{font-size:17px;line-height:1.35;font-weight:700}
+.b-panel p{font-size:15px;line-height:1.55;color:var(--t2)}
+.b-panel p strong,.b-panel p b{color:var(--tx)}
+.b-panel summary p{margin-top:4px}
+.b-cuerpo{display:flex;flex-direction:column;gap:12px;padding-bottom:18px}
+.b-act{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--t2)}
+.b-res{border-top:1px solid var(--s3);padding:16px 0}
+.b-res h3{margin-bottom:6px}
+.b-ev{display:flex;gap:16px;padding:11px 0;border-top:1px solid var(--s3);font-size:15px;line-height:1.4}
+.b-ev span:first-child{flex:0 0 118px;color:var(--t2)}
+.b-ev.hoy span:first-child{color:#00e77f;font-weight:700}
+.b-mods{margin:44px 0 14px;font-size:22px;font-weight:900}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #24cbfc;outline-offset:2px}
 
 /* MODULES */
 .mod-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
@@ -165,18 +140,18 @@ footer{text-align:center;padding:20px 24px;font-size:10px;color:var(--t3);border
 .ft-brand{font-weight:700;color:var(--t2);letter-spacing:.06em}
 .ft-sep{color:var(--s3)}
 @media(max-width:900px){
-  .dc-body{grid-template-columns:1fr}
   .nav-modules{display:none}
   .mod-grid{grid-template-columns:repeat(3,1fr)}
-  .tension-items,.corr-grid{grid-template-columns:1fr}
   .value-band{display:none} /* En mobile no hay espacio para la banda */
-  .hero-ts{display:none}
   .fg-gauge{display:none} /* Reemplazado por número + nombre */
 }
 @media(max-width:600px){
   .mod-grid{grid-template-columns:repeat(2,1fr)}
-  .hero-title{font-size:18px}
-  .wrap{padding:12px 16px 32px}
+  .wrap{padding:18px 16px 32px}
+  #strip{display:flex;gap:22px;overflow-x:auto;padding:12px 16px}
+  #strip .ast{flex:0 0 auto}
+  .b-panel{padding:18px 16px 8px}
+  .b-ev span:first-child{flex-basis:100px}
   .fg-bar{padding:8px 16px;gap:12px}
 }
 
@@ -255,52 +230,33 @@ footer{text-align:center;padding:20px 24px;font-size:10px;color:var(--t3);border
   <div class="fg-mini" id="fgmini"></div>
 </div>
 
-<!-- HERO — populated by JS -->
-<div class="hero">
-  <div class="hero-eyebrow">
-    <span id="hero-date">Cargando…</span>
-    <span class="hero-ts">Última actualización: <span class="hero-ts-val" id="hero-ts">—</span></span>
-  </div>
-  <div class="hero-title">Market Briefing — Drivers del Día</div>
-  <div class="hero-sub">Catalizadores globales · Flujos institucionales · Correlaciones activas · Tensiones de mercado</div>
-</div>
-
 <div class="wrap">
-  <!-- TENSIONES -->
-  <div class="sec-title">⚡ Mercados en Tensión</div>
-  <div class="tension-box" id="tension-box">
-    <div class="tension-header">
-      <h3 id="tension-title">Señales que el mercado puede estar ignorando</h3>
-      <span class="sub" id="tension-date"></span>
+  <h1 class="b-dia" id="dia"></h1>
+  <div class="b-cols">
+    <section class="b-ahora" aria-labelledby="h-ahora">
+      <div class="b-cab"><h2 id="h-ahora">Ahora</h2><span class="b-nota" id="n-hora">Cargando noticias…</span></div>
+      <div class="b-filtros" id="n-filtros">
+        <button type="button" data-z="t" aria-pressed="true">Todo</button>
+        <button type="button" data-z="a" aria-pressed="false">Argentina</button>
+        <button type="button" data-z="m" aria-pressed="false">Mundo</button>
+      </div>
+      <div id="n-lista"></div>
+      <button type="button" class="b-mas" id="n-mas" hidden>Ver más noticias</button>
+    </section>
+    <div class="b-der">
+      <section class="b-panel" aria-labelledby="h-analisis">
+        <div class="b-cab"><h2 id="h-analisis">Qué significa para el mercado</h2><span class="b-nota" id="a-hora"></span></div>
+        <div id="a-lista"><p>Cargando análisis…</p></div>
+      </section>
+      <section aria-labelledby="h-viene">
+        <h2 id="h-viene" style="font-size:22px;font-weight:900;padding-bottom:12px">Lo que viene</h2>
+        <div id="agenda-list"></div>
+      </section>
     </div>
-    <div class="tension-items" id="tension-items"><div style="color:var(--t3);font-size:11px;padding:8px 0">Cargando tensiones de mercado…</div></div>
-  </div>
-
-  <!-- CORRELACIONES -->
-  <div class="sec-title">🔗 Correlaciones Activas</div>
-  <div class="corr-box">
-    <div class="corr-grid" id="corr-grid"><div style="color:var(--t3);font-size:11px;padding:4px 0">Cargando correlaciones…</div></div>
-  </div>
-
-  <!-- DRIVERS -->
-  <div class="sec-title">Catalizadores Clave</div>
-  <div id="drivers-list"><div style="color:var(--t3);font-size:11px;padding:12px 0">Cargando catalizadores…</div></div>
-
-  <!-- BOTTOM LINE -->
-  <div class="sec-title">Síntesis Ejecutiva</div>
-  <div class="sumbox">
-    <h3>📋 Bottom Line</h3>
-    <p id="bottom-line"></p>
-  </div>
-
-  <!-- AGENDA -->
-  <div class="sumbox">
-    <h3>📅 Agenda Próximos Eventos</h3>
-    <p id="agenda-list"></p>
   </div>
 
   <!-- MODULES -->
-  <div class="sec-title">Módulos de Análisis</div>
+  <h2 class="b-mods">Módulos de análisis</h2>
   <div class="mod-grid">
     <a class="mod-card mc-macro" href="/macro.html">
       <div class="mc-icon">🌐</div><div class="mc-cat">Global</div>
@@ -372,8 +328,6 @@ async function loadMarkets() {
     document.getElementById('ts-label').textContent = faltan
       ? '⚠ Datos de mercado sin respuesta: ' + faltan + ' · ' + tsStr
       : '● Precios automáticos · ' + tsStr;
-    const heroTs = document.getElementById('hero-ts');
-    if (heroTs) heroTs.textContent = tsStr + ' hs';
   } catch(e) {
     console.warn('markets fallback:', e.message);
     renderStripFallback();
@@ -550,104 +504,84 @@ async function loadBriefing() {
   }
 }
 
+// Solo enlaces https; el texto de los diarios se escapa antes de mostrarlo
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const link = (url, txt, cl = '') => /^https:\/\//.test(url || '') ? `<a ${cl ? `class="${cl}" ` : ''}href="${esc(url)}" target="_blank" rel="noopener">${esc(txt)}</a>` : esc(txt);
+const TZ = 'America/Argentina/Buenos_Aires';
+const diaAR = (d) => new Intl.DateTimeFormat('en-CA', {timeZone: TZ}).format(d);
+const horaAR = (d) => new Intl.DateTimeFormat('es-AR', {timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false}).format(d);
+const largo = (d) => { const t = new Intl.DateTimeFormat('es-AR', {timeZone: TZ, weekday: 'long', day: 'numeric', month: 'long'}).format(d).replace(',', ''); return t[0].toUpperCase() + t.slice(1); };
+
 function renderBriefing(b) {
-  // Date
-  const d = new Date(b.date + 'T12:00:00Z');
-  const days = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
-  const months = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
-  document.getElementById('hero-date').textContent =
-    days[d.getUTCDay()] + ' ' + d.getUTCDate() + ' de ' + months[d.getUTCMonth()] + ' · ' + d.getUTCFullYear();
-
-  // Fear & Greed → handled by renderFearGreed() from /api/markets (live CNN data)
-
-  // Tensiones
-  document.getElementById('tension-date').textContent = b.date;
-  document.getElementById('tension-items').innerHTML = b.tensiones.map(t => `
-    <div class="ti">
-      <div class="ti-label">${t.label}</div>
-      <p>${t.texto}</p>
-    </div>
-  `).join('');
-
-  // Correlaciones
-  document.getElementById('corr-grid').innerHTML = b.correlaciones.map(c => `
-    <div class="corr-item">
-      <div class="corr-pair">${c.par}</div>
-      <div class="corr-dir">${c.texto}</div>
-    </div>
-  `).join('');
-
-  // Drivers
-  document.getElementById('drivers-list').innerHTML = b.drivers.map(dr => `
-    <div class="dc">
-      <div class="dc-hd">
-        <div class="dc-num">${dr.id<10?'0':''}${dr.id}</div>
-        <div class="dc-meta">
-          <div class="tag ${dr.tag_class}">${dr.tag}</div>
-          <div class="dc-title">${dr.title}</div>
-          <div class="dc-tldr">${dr.tldr || dr.brief}</div>
-          ${dr.tldr ? `<div class="dc-brief">${dr.brief}</div>` : ''}
-        </div>
-        <div class="sbadge ${dr.sentiment}">${dr.sentiment_label}</div>
-        <span class="dc-chevron">▾</span>
-      </div>
-      <div class="dc-body">
-        <div class="dc-sec">
-          <h4><span class="d dp"></span>El Evento</h4>
-          <p>${dr.evento}</p>
-        </div>
-        <div class="dc-sec">
-          <h4><span class="d db"></span>El Contexto / Driver</h4>
-          <p>${dr.contexto}</p>
-        </div>
-        <div class="dc-sec">
-          <h4><span class="d da"></span>Impacto en Activos</h4>
-          <div class="ig">
-            ${dr.impacto.map(i => `<div class="ii"><span class="ia">${i.asset}</span><span class="id ${i.cls}">${i.dir}</span></div>`).join('')}
-          </div>
-        </div>
-      </div>
-    </div>
-  `).join('');
-
-  // Bottom line
-  document.getElementById('bottom-line').innerHTML = b.bottom_line;
-
-  // Agenda → se carga aparte desde /api/agenda (fuente: data/calendar.json)
+  const hoy = b.date === diaAR(new Date()), f = new Date(b.generated);
+  document.getElementById('a-hora').textContent = 'Análisis de Amberes, ' + (hoy ? horaAR(f) : largo(new Date(b.date + 'T15:00:00Z')).toLowerCase() + (new Date().getDay() % 6 ? ' (falta el de hoy)' : ''));
+  const fuentes = (x) => (x.fuentes || []).length ? `<p>Fuentes: ${x.fuentes.map(u => link(u.url, u.medio)).join(', ')}</p>` : '';
+  const bloque = (t, sub, cuerpo) => `<details><summary><div><h3>${t}</h3>${sub ? `<p>${sub}</p>` : ''}</div></summary><div class="b-cuerpo">${cuerpo}</div></details>`;
+  document.getElementById('a-lista').innerHTML =
+    b.drivers.map(d => bloque(d.title, d.tldr || d.brief,
+      `<p>${d.evento}</p><p>${d.contexto}</p><div class="b-act">${d.impacto.map(i => `<span>${i.asset} <b class="${i.cls}">${i.dir}</b></span>`).join('')}</div>${fuentes(d)}`)).join('') +
+    `<div class="b-res"><h3>En resumen</h3><p>${b.bottom_line}</p></div>` +
+    bloque('Tensiones del mercado', '', b.tensiones.map(t => `<p><strong>${t.label}.</strong> ${t.texto}</p>`).join('')) +
+    bloque('Qué se mueve junto', '', b.correlaciones.map(c => `<p><strong>${c.par}.</strong> ${c.texto}</p>`).join(''));
 }
 
-// ── LOAD AGENDA ───────────────────────────────────────────────────
-// Fuente única: data/calendar.json → /api/agenda filtra próximos eventos
+// ── NOTICIAS ──────────────────────────────────────────────────────
+const N = { data: [], zona: 't', todas: false };
+function renderNoticias() {
+  const l = N.data.filter(n => N.zona === 't' || n.zona === N.zona), max = matchMedia('(max-width:700px)').matches ? 6 : 11, hoy = diaAR(new Date());
+  document.getElementById('n-lista').innerHTML = (N.todas ? l : l.slice(0, max)).map(n => {
+    const d = new Date(n.ts), dia = diaAR(d);
+    const cuando = dia === hoy ? horaAR(d) : dia === diaAR(new Date(Date.now() - 864e5)) ? 'ayer ' + horaAR(d) : dia.slice(8) + '/' + dia.slice(5, 7) + ' ' + horaAR(d);
+    return `<article class="b-n"><div class="m"><b>${esc(n.medio)}</b><span>${cuando}</span>${n.pago ? '<span>con suscripción</span>' : ''}</div>${link(n.url, n.titulo, 't')}${n.otros.length ? `<div class="o">También en ${n.otros.map(o => link(o.url, o.medio)).join(', ')}</div>` : ''}</article>`;
+  }).join('') || '<p class="b-nota">No hay noticias para mostrar.</p>';
+  document.getElementById('n-mas').hidden = N.todas || l.length <= max;
+}
+async function loadNoticias() {
+  const h = document.getElementById('n-hora');
+  try {
+    const r = await fetch('/api/proxy?src=noticias');
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    N.data = d.data;
+    h.textContent = 'Actualizado ' + horaAR(new Date(d.generado)) + ', cada 10 minutos';
+    renderNoticias();
+  } catch (e) {
+    console.warn('noticias:', e.message);
+    if (!N.data.length) h.textContent = 'No se pudieron cargar las noticias';
+  }
+}
+document.getElementById('n-filtros').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  N.zona = b.dataset.z; N.todas = false;
+  document.querySelectorAll('#n-filtros button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  renderNoticias();
+});
+matchMedia('(max-width:700px)').addEventListener('change', renderNoticias);
+document.getElementById('n-mas').addEventListener('click', () => { N.todas = true; renderNoticias(); });
+
+// ── AGENDA (data/calendar.json → /api/agenda) ─────────────────────
 async function loadAgenda() {
+  const el = document.getElementById('agenda-list');
   try {
     const res = await fetch('/api/agenda');
     if (!res.ok) throw new Error('agenda error');
     const { data: items } = await res.json();
-    document.getElementById('agenda-list').innerHTML = items.map(a =>
-      `${a.flag} ${a.bold ? '<strong>' : ''}${a.fecha}${a.bold ? '</strong>' : ''} — ${a.evento}<br>`
-    ).join('');
-  } catch(e) {
+    el.innerHTML = items.map(a => `<div class="b-ev${a.fecha.startsWith('Hoy') ? ' hoy' : ''}"><span>${a.fecha.replace(' ⭐', '')}</span><span>${a.evento}</span></div>`).join('');
+  } catch (e) {
     console.warn('agenda error:', e.message);
-    document.getElementById('agenda-list').innerHTML = '<span style="color:var(--t2)">Agenda no disponible temporalmente</span>';
+    el.innerHTML = '<p class="b-nota">Agenda no disponible por ahora</p>';
   }
 }
 
-// ── DC TOGGLE ────────────────────────────────────────────────────
-document.addEventListener('click', e => {
-  const hd = e.target.closest('.dc-hd');
-  if (!hd) return;
-  const body = hd.nextElementSibling;
-  if (!body || !body.classList.contains('dc-body')) return;
-  const open = body.classList.toggle('open');
-  hd.classList.toggle('expanded', open);
-});
-
 // ── INIT ─────────────────────────────────────────────────────────
+document.getElementById('dia').textContent = largo(new Date());
 loadMarkets();
+loadNoticias();
 loadBriefing();
 loadAgenda();
 // Refresh prices every 2 minutes
 setInterval(loadMarkets, 120000);
+setInterval(loadNoticias, 600000);
 </script>
 </body>
 </html>

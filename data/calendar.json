@@ -63,6 +63,7 @@
     {"date": "2026-11-27", "flag": "🇯🇵", "evento": "CPI Nacional Japón octubre", "star": false, "source": "manual"},
     {"date": "2026-11-28", "flag": "🇨🇳", "evento": "PMI NBS + Caixin China noviembre", "star": false, "source": "manual"},
 
+    {"date": "2026-12-04", "flag": "🇺🇸", "evento": "Nóminas no agrícolas (NFP) EE.UU. noviembre", "time": "10:30", "star": true, "source": "auto"},
     {"date": "2026-12-09", "flag": "🇺🇸", "evento": "FOMC — decisión de tasa", "star": true, "source": "auto"},
     {"date": "2026-12-09", "flag": "🇧🇷", "evento": "COPOM Brasil — decisión SELIC", "star": true, "source": "manual"},
     {"date": "2026-12-09", "flag": "🇨🇳", "evento": "CPI + PPI China noviembre", "star": false, "source": "manual"},

@@ -25,6 +25,13 @@ export default async function handler(req, res) {
 
   const src = req.query.src;
 
+  // Titulares de diarios con enlace — se renuevan cada 10 minutos
+  if (src === 'noticias') {
+    const d = await noticias();
+    res.setHeader('Cache-Control', d.ok ? 's-maxage=600, stale-while-revalidate=600' : 's-maxage=30');
+    return res.status(d.ok ? 200 : 502).json(d);
+  }
+
   // CER oficial — BCRA directo (id 30), CER a T-10 hábiles (misma convención de prospecto
   // usada para el CER₀ de emisión de los bonos CER en bonos.html: el CER de la fecha D no
   // se conoce hasta 10 días hábiles después, así que se opera con el valor de D-10 hábiles).
@@ -159,4 +166,71 @@ export default async function handler(req, res) {
   } catch (e) {
     res.status(502).json({ error: e.message });
   }
+}
+
+// ── NOTICIAS (/api/proxy?src=noticias) — titulares con medio, hora y enlace; nunca el texto de la nota ──
+const FEEDS = [
+  ['El Cronista', 'a', 'https://www.cronista.com/files/rss/news.xml'],
+  ['Infobae', 'a', 'https://www.infobae.com/arc/outboundfeeds/rss/category/economia/'],
+  ['La Nación', 'a', 'https://www.lanacion.com.ar/arc/outboundfeeds/rss/category/economia/?outputType=xml'],
+  ['Perfil', 'a', 'https://www.perfil.com/feed/economia'],
+  ['Bloomberg', 'm', 'https://feeds.bloomberg.com/markets/news.rss', true],
+  ['Wall Street Journal', 'm', 'https://feeds.content.dowjones.io/public/rss/RSSMarketsMain', true],
+  ['Financial Times', 'm', 'https://www.ft.com/markets?format=rss', true],
+  ['MarketWatch', 'm', 'https://feeds.content.dowjones.io/public/rss/mw_topstories'],
+  ['Reserva Federal', 'm', 'https://www.federalreserve.gov/feeds/press_monetary.xml'],
+];
+// Temas de mercado (sin tildes, en minúscula)
+const SI_ES = /\b(dolar(es)?|riesgo pais|bonos?|bcra|banco central|reservas|tesoro|licitacion|deuda|fmi|inflacion|ipc|indec|rem|tasas?|encajes?|cepo|brecha|merval|adrs?|acciones|wall street|fed|reserva federal|recaudacion|superavit|deficit|fiscal|presupuesto|pbi|actividad economica|industria|produccion|construccion|exportacion(es)?|importacion(es)?|balanza|comercio exterior|mercosur|aranceles?|soja|trigo|maiz|cosecha|retenciones|petroleo|vaca muerta|gnl|litio|cobre|mineria|rigi|inversion(es)?|credito|mora|morosidad|bancos?|salarios|empleo|desempleo|caputo|bausili|ocde|china|brasil|lula|oro|bitcoin|mercados?|financiamiento|blanqueo|obligaciones negociables)\b/;
+const SI_EN = /\b(fed|federal reserve|fomc|rates?|yields?|treasur(y|ies)|bonds?|stocks?|s&p|nasdaq|dow|wall street|futures|inflation|cpi|jobs|payrolls?|unemployment|gdp|econom(y|ic|ies)|recession|dollar|yen|yuan|euro|peso|real|currenc(y|ies)|oil|opec|crude|brent|gas|gold|silver|copper|wheat|soybeans?|corn|commodit(y|ies)|tariffs?|trade|ecb|boj|central banks?|china|brazil|argentina|emerging|bitcoin|crypto|nvidia|openai|anthropic|chips?|earnings|ipos?|equit(y|ies)|markets?|investors?|credit|debt)\b/;
+// Consumo, trámites, opinión y notas de servicio
+const NO_ES = /\b(anses|pami|aguinaldo|jubilad[oa]s?|jubilacion(es)?|pensiones|auh|asignacion|suaf|credencial|tramite|como (cobrar|tramitar|reclamar|pedir|calcular|hacer)|cuando (cobro|cobran|se cobra)|cuanto (cobra|cobran|cuesta|sale|sera)|quienes (pueden|cobran)|dolar hoy|dolar blue hoy|en vivo|minuto a minuto|horoscopo|receta|quiniela|loto|feriado|descuentos?|promocion(es)?|supermercados?|billetera|plazo fijo hoy|playeros|empleadas domesticas|encargados|departamentos?|alquiler(es)?|0 km|milanesa|rdeco)\b/;
+const NO_EN = /\b(market talk|roundup|my (sister|brother|husband|wife|mother|father|son|daughter|parents|ex)|i'm|i am|i was|i have|should i|retire(d|ment|es)?|social security|medicare|newsletter|podcast|video|celebrit(y|ies)|nurse|highlights|brasilia em off|playbook|mortgages?|you|your|don't)\b/;
+const VACIAS = new Set('para como desde hasta sobre entre este esta estos estas pero mas tras ante segun cual cuales donde porque todo todos tiene hace anos ano with from that this after before amid over into says will more than what your have their they about could ahead'.split(' '));
+
+const ENT = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+const limpiar = (s) => (s || '').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/<[^>]+>/g, '')
+  .replace(/&(#x?[0-9a-f]+|[a-z]+);/gi, (m, e) => (e[0] === '#' ? String.fromCodePoint(e[1].toLowerCase() === 'x' ? parseInt(e.slice(2), 16) : +e.slice(1)) : ENT[e.toLowerCase()] ?? m))
+  .replace(/\s+/g, ' ').trim();
+const plano = (s) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’‘]/g, "'");
+const palabras = (s) => new Set(plano(s).split(/[^a-z0-9&]+/).filter((w) => w.length > 3 && !VACIAS.has(w)));
+
+async function leerFeed([medio, zona, url, pago]) {
+  const r = await fetch(url, { signal: AbortSignal.timeout(7000) });
+  if (!r.ok) throw new Error(`${medio} HTTP ${r.status}`);
+  const x = await r.text(), host = new URL(url).hostname.split('.').slice(-2).join('.');
+  const out = [];
+  for (const [, it] of x.matchAll(/<item[\s>]([\s\S]*?)<\/item>/g)) {
+    const campo = (t) => limpiar((it.match(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`)) || [])[1]);
+    const titulo = campo('title'), link = campo('link'), ts = Date.parse(campo('pubDate') || campo('dc:date'));
+    if (!titulo || !/^https:\/\//.test(link) || !ts) continue;
+    const t = plano(titulo), es = zona === 'a';
+    if (medio !== 'Reserva Federal' && (!(es ? SI_ES : SI_EN).test(t) || (es ? NO_ES : NO_EN).test(t) || /\/videos?\//.test(link))) continue;
+    // Notas de medios argentinos sobre el exterior van a "Mundo"
+    const afuera = es && /\b(ocde|wall street|reserva federal|fed|china|estados unidos|eeuu|ee\.uu|europa|bolivia|chile|economia mundial|global)\b/.test(t) && !/\b(argentin[ao]s?|milei|caputo|bcra|merval|riesgo pais|gobierno)\b/.test(t);
+    out.push({ medio, zona: afuera ? 'm' : zona, pago: !!pago, titulo, url: link, ts });
+  }
+  return out;
+}
+
+async function noticias() {
+  const rs = await Promise.allSettled(FEEDS.map(leerFeed));
+  const faltan = FEEDS.filter((_, i) => rs[i].status !== 'fulfilled').map((f) => f[0]);
+  const ahora = Date.now();
+  let todas = rs.flatMap((r) => (r.status === 'fulfilled' ? r.value : [])).filter((n) => n.ts <= ahora + 6e5);
+  const corte = (h) => todas.filter((n) => n.ts > ahora - h * 36e5);
+  todas = (corte(20).length >= 12 ? corte(20) : corte(72)).sort((a, b) => b.ts - a.ts);
+  // Junta la misma noticia contada por varios medios
+  const out = [], porMedio = {};
+  for (const n of todas) {
+    const p = palabras(n.titulo);
+    const igual = out.find((o) => { let c = 0; for (const w of p) if (o._p.has(w)) c++; return c >= 3 && c / Math.min(p.size, o._p.size) >= 0.5; });
+    if (igual) {
+      if (igual.medio !== n.medio && !igual.otros.some((o) => o.medio === n.medio)) igual.otros.push({ medio: n.medio, url: n.url });
+      continue;
+    }
+    if ((porMedio[n.medio] = (porMedio[n.medio] || 0) + 1) > 8) continue;
+    out.push({ ...n, otros: [], _p: p });
+  }
+  return { ok: out.length > 0, generado: new Date(ahora).toISOString(), faltan, data: out.slice(0, 50).map(({ _p, ...n }) => n) };
 }
