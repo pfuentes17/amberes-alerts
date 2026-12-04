@@ -386,6 +386,33 @@ function renderStrip(d) {
 
   const items = [
     {
+      lbl: 'Dólar mayorista',
+      val: d.mayorista ? '$' + fmt(d.mayorista.price, 0) : '—',
+      chg: d.mayorista && d.mayorista.chgPct != null ? fmtPct(d.mayorista.chgPct) : '',
+      cls: d.mayorista ? cls(-d.mayorista.chgPct) : 'neu',
+      ctx: asof(d.mayorista), badge: null,
+    },
+    {
+      lbl: 'Riesgo país',
+      val: d.riesgopais ? fmt(d.riesgopais.price, 0) + ' pb' : '—',
+      chg: fmtBp(d.riesgopais),
+      cls: d.riesgopais ? cls(-d.riesgopais.chgBp) : 'neu',
+      ctx: asof(d.riesgopais), badge: null,
+    },
+    {
+      lbl: 'Acciones ARG · ARGT',
+      val: d.argt ? '$' + fmt(d.argt.price, 2) : '—',
+      chg: d.argt ? fmtPct(d.argt.chgPct) : '',
+      cls: d.argt ? cls(d.argt.chgPct) : 'neu',
+      ctx: asof(d.argt), badge: null,
+    },
+    {
+      lbl: 'BCRA · compra de dólares',
+      val: d.comprasbcra ? 'US$' + fmt(d.comprasbcra.price, 0) + ' M' : '—',
+      chg: '', cls: 'neu',
+      ctx: asof(d.comprasbcra), badge: null,
+    },
+    {
       lbl: 'DXY · Dólar Index',
       val: d.dxy ? fmt(d.dxy.price, 1) : '—',
       chg: d.dxy ? fmtPct(d.dxy.chgPct) : '',

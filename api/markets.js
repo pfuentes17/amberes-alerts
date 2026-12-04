@@ -1,5 +1,6 @@
 // /api/markets.js — precios de la portada. Ningún precio se carga a mano: si una fuente falla, el dato va vacío ("—").
 // Fuentes (todas automáticas):
+//   Mayorista: DolarAPI · Riesgo país: ArgentinaDatos · Compras del BCRA: API del BCRA (con unos días de atraso) · ARGT: Finnhub
 //   SPY: Finnhub, en vivo
 //   VIX: FRED (cierre) · Tasas 2 y 10 años: Tesoro de EE.UU. (cierre; respaldo FRED)
 //   WTI y oro: OilPriceAPI (en vivo; respaldo FRED y gold-api) · Cobre: gold-api (en vivo)
@@ -68,11 +69,34 @@ const oro = async (op) => { try { return spot(await op, 'GOLD_USD'); } catch (e)
 
 async function monedas() {
   const desde = new Date(Date.now() - 8 * 864e5).toISOString().slice(0, 10);
-  const { rates } = await get(`https://api.frankfurter.app/${desde}..?from=USD&to=EUR,JPY,GBP,CAD,SEK,CHF,CNY`);
+  const { rates } = await get(`https://api.frankfurter.dev/v1/${desde}..?base=USD&symbols=EUR,JPY,GBP,CAD,SEK,CHF,CNY`);
   const f = Object.keys(rates).sort().slice(-2), b = rates[f[f.length - 1]], a = f.length > 1 ? rates[f[0]] : null, asof = dm(f[f.length - 1]);
   const dxy = (r) => 50.14348112 * r.EUR ** 0.576 * r.JPY ** 0.136 * r.GBP ** 0.119 * r.CAD ** 0.091 * r.SEK ** 0.042 * r.CHF ** 0.036;
   const x = (fn, n) => ({ price: r2(fn(b), n), chgPct: a ? pct(fn(b), fn(a)) : null, asof });
   return { eurusd: x((r) => 1 / r.EUR, 4), usdjpy: x((r) => r.JPY, 2), cnhusd: x((r) => r.CNY, 4), dxy: x(dxy, 1) };
+}
+
+// ── Argentina ──
+async function mayorista() {
+  const d = await get('https://dolarapi.com/v1/dolares/mayorista');
+  if (!(d.venta > 0)) throw new Error('mayorista: sin dato');
+  const f = d.fechaActualizacion.slice(0, 10);
+  let prev = null;
+  try {
+    const h = await get('https://api.argentinadatos.com/v1/cotizaciones/dolares/mayorista');
+    prev = h.filter((x) => x.fecha < f).pop()?.venta ?? null;
+  } catch (e) { /* sin variación */ }
+  return { price: d.venta, chgPct: pct(d.venta, prev), asof: dm(f) };
+}
+async function riesgoPais() {
+  const [a, b] = (await get('https://api.argentinadatos.com/v1/finanzas/indices/riesgo-pais')).slice(-2);
+  if (!(b?.valor > 0)) throw new Error('riesgo país: sin dato');
+  return { price: b.valor, chgBp: b.valor - a.valor, asof: dm(b.fecha) };
+}
+async function comprasBcra() {
+  const d = await get('https://api.bcra.gob.ar/estadisticas/v4.0/Monetarias/78?limit=1');
+  const x = d.results[0].detalle[0];
+  return { price: x.valor, asof: dm(x.fecha) };
 }
 
 async function fetchFearGreed() {
@@ -101,6 +125,7 @@ export default async function handler(req, res) {
   const op = get('https://api.oilpriceapi.com/v1/demo/prices');
   const tareas = {
     spy: finnhub('SPY'), vix: fred('VIXCLS'), wti: wti(op), gold: oro(op), copper: metal('HG'),
+    mayorista: mayorista(), riesgopais: riesgoPais(), argt: finnhub('ARGT'), comprasbcra: comprasBcra(),
     feargreed: fetchFearGreed(), _tasas: tasas(), _fx: monedas(),
   };
   const k = Object.keys(tareas), rs = await Promise.allSettled(Object.values(tareas));
