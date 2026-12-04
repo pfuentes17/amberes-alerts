@@ -1401,16 +1401,17 @@ hr.dv{border:none;border-top:1px solid var(--bdr);}
   <div class="hdr">
     <div>
       <div class="eyebrow" style="color:var(--cy)">⬤ Cauciones · Colocadora</div>
-      <h1>Caución en pesos — cuánto te queda neto</h1>
+      <h1>Caución — cuánto te queda neto</h1>
     </div>
   </div>
   <div class="tw" style="padding:16px 18px"><div class="calc-g">
     <div class="calc-in" oninput="cauRun()">
+      <label>Moneda<select id="cau-u" onchange="cauMon()"><option value="$">Pesos</option><option value="US$">Dólares</option></select></label>
       <label>Tasa (TNA %)<input id="cau-t" type="number" step="0.1" min="0"></label>
-      <label>Comisión directa (% del monto)<input id="cau-c" type="number" step="0.001" min="0"></label>
-      <div class="calc-h" id="cau-h"></div>
+      <label>Comisión (% anual)<input id="cau-c" type="number" step="0.1" min="0"></label>
+      <div class="calc-h">Sin IVA. Cargá la que tiene fijada el cliente (máximo 1%).</div>
       <label>Plazo (días corridos)<input id="cau-d" type="number" step="1" min="1"></label>
-      <label>Monto a colocar ($)<input id="cau-m" type="number" step="100000" min="0"></label>
+      <label>Monto a colocar<input id="cau-m" type="number" step="100000" min="0"></label>
       <button class="calc-rst" onclick="cauReset()">Volver a los valores iniciales</button>
     </div>
     <div id="cau-out"></div>
@@ -5843,38 +5844,38 @@ function calcRun(save){
   out.innerHTML=h;
 }
 // ══ CAUCIONES (04/12/2026, pedido de Pedro) ════════════════════════════════════════════════════════════════
-// Gastos verificados contra un boleto del 03/12/2026: se cobran sobre el monto a cobrar (capital + interés):
-// comisión DIRECTA (% del monto, no depende del plazo) + derechos de mercado 0,045% cada 90 días, ambos con IVA 21%.
-const CAU_LS='amberes_caucion_v2', CAU_DEF={t:24.7,c:0.00548,d:1,m:1000000}, CAU_DER=0.00045/90, CAU_IVA=0.21;
+// Gastos verificados contra un boleto en pesos (03/12/2026, 1 día) y otro en dólares (20/11/2026, 119 días): se cobran sobre el monto a cobrar (capital + interés) y en
+// proporción a los días: comisión anual + derechos de mercado 0,045% cada 90 días, ambos con IVA 21%.
+const CAU_LS='amberes_caucion_v3', CAU_DEF={u:'$',t:24.7,c:1,d:1,m:1000000}, CAU_USD={u:'US$',t:3,c:0.3,d:30,m:10000}, CAU_DER=0.00045/90, CAU_IVA=0.21;
 function cauCalc(t,c,d,m){
-  const int=m*t/100*d/365, F=m+int, com=F*c/100, der=F*CAU_DER*d, iva=(com+der)*CAU_IVA, net=int-com-der-iva, r=net/m;
+  const int=m*t/100*d/365, F=m+int, com=F*c/100*d/365, der=F*CAU_DER*d, iva=(com+der)*CAU_IVA, net=int-com-der-iva, r=net/m;
   return {int,com,der,iva,net,cobra:m+net,tna:r*365/d*100,tea:(Math.pow(1+r,365/d)-1)*100};
 }
 function cauSet(v){ Object.keys(CAU_DEF).forEach(k=>{ document.getElementById('cau-'+k).value=v[k]!=null?v[k]:CAU_DEF[k]; }); }
-function cauReset(){ cauSet(CAU_DEF); cauRun(); }
+function cauMon(){ cauSet(document.getElementById('cau-u').value==='$'?CAU_DEF:CAU_USD); cauRun(); }
+function cauReset(){ cauMon(); }
 function cauInit(){
   if(!document.getElementById('cau-t').value){ let v={}; try{ v=JSON.parse(localStorage.getItem(CAU_LS))||{}; }catch(e){} cauSet(v); }
   cauRun();
 }
 function cauRun(){
-  const g=id=>parseFloat(document.getElementById('cau-'+id).value), t=g('t'), c=g('c')||0, d=g('d'), m=g('m'), out=document.getElementById('cau-out');
+  const g=id=>parseFloat(document.getElementById('cau-'+id).value), t=g('t'), c=g('c')||0, d=g('d'), m=g('m'), u=document.getElementById('cau-u').value, out=document.getElementById('cau-out');
   if(!(t>=0&&d>=1&&m>0)){ out.innerHTML='<div class="calc-warn">Completá tasa, plazo y monto.</div>'; return; }
-  try{ localStorage.setItem(CAU_LS,JSON.stringify({t,c,d,m})); }catch(e){}
-  const x=cauCalc(t,c,d,m), p=v=>calcF(v)+'%', ars=v=>(v<0?'−':'')+'$ '+calcF(Math.abs(v));
+  try{ localStorage.setItem(CAU_LS,JSON.stringify({u,t,c,d,m})); }catch(e){}
+  const x=cauCalc(t,c,d,m), p=v=>calcF(v)+'%', ars=v=>(v<0?'−':'')+u+' '+calcF(Math.abs(v));
   const k=(a,v,s,cls)=>'<div class="calc-k'+(cls?' '+cls:'')+'"><div class="calc-kl">'+a+'</div><div class="calc-kv">'+v+'</div><div class="calc-ks">'+s+'</div></div>';
   const row=(a,v)=>'<div class="calc-row"><span>'+a+'</span><b>'+v+'</b></div>';
-  const pd=v=>v.toLocaleString('es-AR',{maximumFractionDigits:5})+'%', b=c||CAU_DEF.c, cs=[0,0.5,1,1.5,2,3].map(q=>q*b);
-  document.getElementById('cau-h').textContent='Sin IVA. En '+d+(d===1?' día':' días')+' equivale a '+p(c*365/d)+' anual.';
+  const cs=[...new Set([...(u==='$'?[0,0.25,0.5,0.75,1,2]:[0,0.1,0.2,0.3,0.5,1]),c])].sort((a,b)=>a-b);
   out.innerHTML='<div class="calc-kg">'+
     k('Tasa neta (TNA)',p(x.tna),'lo que te queda después de gastos','hl')+
     k('Tasa de la caución',p(t),'TNA antes de gastos')+
     k('Costo total',calcF(t-x.tna)+' pts','comisión, derechos e IVA',x.net<0?'neg':'')+
     k('TEA neta',p(x.tea),'si renovás siempre a la misma tasa')+'</div>'+
     row('Interés antes de gastos',ars(x.int))+row('Comisión',ars(-x.com))+row('Derechos de mercado',ars(-x.der))+row('IVA (21%)',ars(-x.iva))+
-    row('Ganancia neta',ars(x.net))+row('Cobrás al vencimiento',ars(x.cobra))+
-    '<div class="calc-ft">Tasa neta según la comisión, con la caución al '+p(t)+'</div><div class="calc-tw" style="max-height:none"><table class="calc-tb"><tr><th>Comisión directa</th><th>Tasa neta (TNA)</th><th>Ganancia neta</th></tr>'+
-    cs.map(q=>{ const y=cauCalc(t,q,d,m), on=q===c?'color:var(--cy);font-weight:600;':''; return '<tr><td style="cursor:default;'+on+'">'+pd(q)+(on?' · la tuya':'')+'</td><td style="'+on+'">'+p(y.tna)+'</td><td style="'+on+'">'+ars(y.net)+'</td></tr>'; }).join('')+'</table></div>'+
-    '<div class="calc-ft2">La comisión es directa: se cobra una vez sobre el monto a cobrar, sin importar el plazo. Derechos de mercado: 0,045% cada 90 días. No incluye impuestos ni mínimos que pueda cobrar el agente.</div>';
+    row('Ganancia neta',ars(x.net))+(u==='$'?row('Cobrás al vencimiento',ars(x.cobra)):row('Cobrás en dólares',ars(m+x.int-x.com))+row('Te debitan en pesos (derechos e IVA), equivale a',ars(-x.der-x.iva)))+
+    '<div class="calc-ft">Tasa neta según la comisión, con la caución al '+p(t)+'</div><div class="calc-tw" style="max-height:none"><table class="calc-tb"><tr><th>Comisión anual</th><th>Tasa neta (TNA)</th><th>Ganancia neta</th></tr>'+
+    cs.map(q=>{ const y=cauCalc(t,q,d,m), on=q===c?'color:var(--cy);font-weight:600;':''; return '<tr><td style="cursor:default;'+on+'">'+p(q)+(on?' · la tuya':'')+'</td><td style="'+on+'">'+p(y.tna)+'</td><td style="'+on+'">'+ars(y.net)+'</td></tr>'; }).join('')+'</table></div>'+
+    '<div class="calc-ft2">Gastos calculados como en dos boletos de referencia: sobre el monto a cobrar y en proporción a los días. Derechos de mercado: 0,045% cada 90 días. No incluye impuestos ni mínimos que pueda cobrar el agente.</div>';
 }
 // Tocar un ticker en cualquier tabla abre la calculadora
 document.addEventListener('click',function(e){
