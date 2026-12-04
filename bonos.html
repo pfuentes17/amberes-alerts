@@ -856,7 +856,7 @@ hr.dv{border:none;border-top:1px solid var(--bdr);}
     <div class="kpi"><div class="kpi-lbl">Mejor TIR Globales</div><div class="kpi-val" id="hd-k1" style="color:#facc15">—</div><div class="kpi-sub" id="hd-k1s">—</div></div>
     <div class="kpi"><div class="kpi-lbl">Mejor TIR Bonares</div><div class="kpi-val" id="hd-k2" style="color:var(--am)">—</div><div class="kpi-sub" id="hd-k2s">—</div></div>
     <div class="kpi"><div class="kpi-lbl">Spread GD-AL (10y)</div><div class="kpi-val" id="hd-k3" style="color:var(--cy)">—</div><div class="kpi-sub">GD35 vs AL35 · ley NY vs ley arg</div></div>
-    <div class="kpi"><div class="kpi-lbl">BOPREAL mejor precio</div><div class="kpi-val" id="hd-k4" style="color:var(--gr)">—</div><div class="kpi-sub" id="hd-k4s">—</div></div>
+    <div class="kpi"><div class="kpi-lbl">BOPREAL mejor TIR (MEP)</div><div class="kpi-val" id="hd-k4" style="color:var(--gr)">—</div><div class="kpi-sub" id="hd-k4s">—</div></div>
     <div class="kpi"><div class="kpi-lbl">Instrumentos</div><div class="kpi-val" id="hd-k5" style="color:var(--pu)">—</div><div class="kpi-sub">soberanos + bopreal</div></div>
   </div>
 
@@ -893,11 +893,12 @@ hr.dv{border:none;border-top:1px solid var(--bdr);}
 
       <!-- BOPREALes -->
       <div class="tw">
-        <div class="tw-hdr" style="color:var(--te)">BOPREALes · Series 1A/1B/1C/1D · TIR calculada desde flujos exactos</div>
+        <div class="tw-hdr" style="color:var(--te)">BOPREALes · Series 1 (2027) y 4 (2028) · ley Argentina</div>
         <div class="tbl-wrap"><table><thead><tr>
           <th>Ticker</th><th>Serie</th><th class="ct">Vto.</th><th>Precio USD</th><th>Bid</th><th>Ask</th>
-          <th>TIR</th><th>MD</th><th>Cupón</th><th>Tipo</th><th>Var%</th><th>Vol.</th>
+          <th>TIR</th><th>MD</th><th>Cupón</th><th>Dólar</th><th>Var%</th><th>Vol.</th>
         </tr></thead><tbody id="hd-bp"></tbody></table></div>
+        <div class="fnote" style="margin:6px 10px 2px;line-height:1.5">TIR efectiva anual hasta el vencimiento, según las condiciones del BCRA. Serie 1: 5% anual, devuelve la mitad el 30/04/2027 y la otra el 31/10/2027. Serie 4: 3% anual, devuelve todo el 31/10/2028. Cada TIR usa el precio de su especie (D = MEP, C = cable) y no valúa el rescate anticipado en pesos de 1A, 1B, 1C y 4A. Si el último precio quedó fuera de las puntas, la TIR usa la punta más cercana.</div>
       </div>
 
     </div>
@@ -3583,61 +3584,59 @@ const HD_CONFIG = {
   AO29:{tipo:'AO',ley:'Arg', vto:'2029-10-31',vtod:'Oct 29',cpn:'6.00%'},
   AN29:{tipo:'AO',ley:'Arg', vto:'2029-11-30',vtod:'Nov 29',cpn:'6.50%'},
   AE38:{tipo:'AL',ley:'Arg', vto:'2038-01-09',vtod:'Ene 38',cpn:'5.00%'},
-  // Ley NY — otros
-  BPD7:{tipo:'OT',ley:'NY',  vto:'2027-11-01',vtod:'Nov 27',cpn:'5.00%'},
+  // BOPREAL 1D (ley Argentina)
+  BPD7:{tipo:'OT',ley:'Arg', vto:'2027-10-31',vtod:'Oct 27',cpn:'5.00%'},
 };
 
-// Configuración BOPREALes — Flujos exactos según prospecto
-// Serie 1 (A,B,C,D): 5% anual semestral, amort 50% abr-27 y 50% oct-27
-// Todas cotizan sobre VN=100 USD, versión C en ARS-linked, D en USD/MEP
-const BP_CONFIG = {
-  // Serie 1A — 5% anual semestral, amort 50% abr-27 + 50% oct-27
-  BPA7D:{serie:'1A',vto:'Oct 2027',liq:'Cable (CCL)',cpn:'5.00%',dur:'1.09'},
-  BPA7C:{serie:'1A',vto:'Oct 2027',liq:'MEP (bolsa)',cpn:'5.00%',dur:'1.09'},
-  // Serie 1B
-  BPB7D:{serie:'1B',vto:'Oct 2027',liq:'Cable (CCL)',cpn:'5.00%',dur:'1.09'},
-  BPB7C:{serie:'1B',vto:'Oct 2027',liq:'MEP (bolsa)',cpn:'5.00%',dur:'1.09'},
-  // Serie 1C
-  BPC7D:{serie:'1C',vto:'Oct 2027',liq:'Cable (CCL)',cpn:'5.00%',dur:'1.09'},
-  BPC7C:{serie:'1C',vto:'Oct 2027',liq:'MEP (bolsa)',cpn:'5.00%',dur:'1.09'},
-  // Serie 1D (ley NY)
-  BPD7D:{serie:'1D (NY)',vto:'Oct 2027',liq:'Cable (CCL)',cpn:'5.00%',dur:'1.09'},
-  BPD7C:{serie:'1D (NY)',vto:'Oct 2027',liq:'MEP (bolsa)',cpn:'5.00%',dur:'1.09'},
-  // Ext. 2028 — amort 50% abr-28 + 50% oct-28 (estimado)
-  BPA8D:{serie:'1A ext.',vto:'2028',liq:'Cable (CCL)',cpn:'5.00%',dur:'1.21'},
-  // Agregados 01/09/2026 (ver memoria bonos-dashboard-cer-audit): faltaba la variante MEP de las extensiones 2028 (ya teníamos solo Cable)
-  BPA8C:{serie:'1A ext.',vto:'2028',liq:'MEP (bolsa)',cpn:'5.00%',dur:'1.21'},
-  BPB8D:{serie:'1B ext.',vto:'2028',liq:'Cable (CCL)',cpn:'5.00%',dur:'1.20'},
-  BPB8C:{serie:'1B ext.',vto:'2028',liq:'MEP (bolsa)',cpn:'5.00%',dur:'1.20'},
+// Configuración BOPREALes — condiciones oficiales del BCRA (todas ley argentina, cada 100 USD de VN):
+// Serie 1 (Com. "B" 12697): 5% anual, pagos 30/04 y 31/10, devuelve 50% el 30/04/2027 y 50% el 31/10/2027
+// Serie 4 (Com. "B" 13011): 3% anual, pagos 30/04 y 31/10, devuelve 100% el 31/10/2028
+// Especie terminada en D = dólar MEP · terminada en C = dólar cable (CCL)
+const BP_TERMS = {
+  7:{cpn:5, vto:'2027-10-31', am:{'2027-04-30':50,'2027-10-31':50}},
+  8:{cpn:3, vto:'2028-10-31', am:{'2028-10-31':100}},
 };
+const BP_CONFIG = {};
+[['BPA7','1A',7],['BPB7','1B',7],['BPC7','1C',7],['BPD7','1D',7],['BPA8','4A',8],['BPB8','4B',8]].forEach(([s,serie,k])=>{
+  ['D','C'].forEach(e=>{ BP_CONFIG[s+e]={serie, k, vto:k===7?'Oct 2027':'Oct 2028', liq:e==='D'?'MEP':'Cable (CCL)', cpn:BP_TERMS[k].cpn.toFixed(2)+'%'}; });
+});
 
-// Cashflows BOPREAL para cálculo de TIR en vivo
-// Serie base (vto oct-27): cupón oct-26, amort+cupón abr-27, amort+cupón oct-27
-const BP_CFS_7  = [[184, 2.5],[336, 52.5],[519, 51.25]];   // días aprox desde hoy
-// Serie ext. (vto abr-28): un pago adicional
-const BP_CFS_8  = [[184, 2.5],[336, 52.5],[519, 1.25],[700, 51.25]];
-
-function bpYTM(price, cfType) {
-  const cfs = cfType === 7 ? BP_CFS_7 : BP_CFS_8;
-  const f = r => cfs.reduce((s,[d,c]) => s + c * Math.pow(1+r, -d/365), 0) - price;
-  let lo=-0.99, hi=5;
-  for(let i=0;i<300;i++){const m=(lo+hi)/2; f(m)>0?lo=m:hi=m; if(hi-lo<1e-9)break;}
-  return ((lo+hi)/2*100).toFixed(2)+'%';
+// Pagos pendientes a la fecha de liquidación: interés semestral 30/360 sobre el capital que queda + amortización
+function bpFlows(k, st){
+  const T=BP_TERMS[k], out=[]; let res=100;
+  for(let y=2026; y<=+T.vto.slice(0,4); y++) for(const md of ['-04-30','-10-31']){
+    const d=y+md, a=T.am[d]||0; if(d>T.vto) continue;
+    if(d>st) out.push({d, cf:res*T.cpn/200+a, res});
+    res-=a;
+  }
+  return out;
+}
+// Precio para la TIR: el último operado, salvo que haya quedado fuera de las puntas (precio viejo) → punta más cercana
+function bpPx(d){
+  const b=d.px_bid??d.bid, a=d.px_ask??d.ask;
+  return b>0&&d.c<b ? b : a>0&&d.c>a ? a : d.c;
+}
+// TIR efectiva anual y duración modificada sobre precio sucio, liquidación T+1
+function bpCalc(k, price){
+  const st=hddSettle(), f=bpFlows(k,st); if(!f.length||!(price>0)) return null;
+  const y=hddYTM(f,price,st); let pv=0,tpv=0;
+  f.forEach(x=>{ const t=hddDays(st,x.d)/365, v=x.cf/Math.pow(1+y,t); pv+=v; tpv+=t*v; });
+  return {tir:y*100, md:tpv/pv/(1+y)};
 }
 
-const SEED_HD_BP = [
-  {symbol:'BPA7D', c:100.45,bid:100.45,ask:100.95,pct_change:-0.14,vol:64321},
-  {symbol:'BPA7C', c:97.30, bid:97.04, ask:97.73, pct_change:0.30, vol:1551},
-  {symbol:'BPB7D', c:100.60,bid:100.60,ask:100.75,pct_change:0.04, vol:476160},
-  {symbol:'BPB7C', c:97.17, bid:97.00, ask:97.30, pct_change:-0.03,vol:409171},
-  {symbol:'BPC7D', c:100.60,bid:100.65,ask:100.75,pct_change:0.09, vol:1872151},
-  {symbol:'BPC7C', c:97.17, bid:97.04, ask:97.30, pct_change:0.12, vol:176213},
-  {symbol:'BPD7D', c:100.55,bid:100.50,ask:100.75,pct_change:0.04, vol:953051},
-  {symbol:'BPD7C', c:97.12, bid:96.85, ask:97.12, pct_change:-0.04,vol:24483},
-  {symbol:'BPA8D', c:91.22, bid:90.56, ask:91.09, pct_change:0.90, vol:43586},
-  {symbol:'BPA8C', c:88.32, bid:88.30, ask:89.00, pct_change:-0.28,vol:3799},
-  {symbol:'BPB8D', c:90.32, bid:90.32, ask:90.95, pct_change:-0.35,vol:332987},
-  {symbol:'BPB8C', c:88.55, bid:88.18, ask:88.55, pct_change:1.21, vol:2229},
+const SEED_HD_BP = [ // precios del 04/12/2026 (data912)
+  {symbol:'BPA7D', c:104.2,bid:104.2,ask:104.55,pct_change:0.82,vol:48253},
+  {symbol:'BPA7C', c:96.43,bid:98.32,ask:98.78,pct_change:-1.37,vol:74},
+  {symbol:'BPB7D', c:104.4,bid:104.1,ask:104.4,pct_change:0.48,vol:517364},
+  {symbol:'BPB7C', c:98.5,bid:98.5,ask:98.63,pct_change:-0.2,vol:628567},
+  {symbol:'BPC7D', c:104.55,bid:104.45,ask:104.55,pct_change:-0.14,vol:843103},
+  {symbol:'BPC7C', c:98.65,bid:98.65,ask:98.77,pct_change:-0.46,vol:148470},
+  {symbol:'BPD7D', c:104.45,bid:104.45,ask:104.5,pct_change:-0.23,vol:1180872},
+  {symbol:'BPD7C', c:98.56,bid:98.56,ask:98.7,pct_change:-0.24,vol:262124},
+  {symbol:'BPA8D', c:83.53,bid:81.1,ask:86.0,pct_change:2.82,vol:0},
+  {symbol:'BPA8C', c:80.0,bid:76.52,ask:81.26,pct_change:2.0,vol:0},
+  {symbol:'BPB8D', c:82.2,bid:81.4,ask:82.9,pct_change:3.72,vol:62774},
+  {symbol:'BPB8C', c:76.7,bid:76.81,ask:78.33,pct_change:0.92,vol:719},
 ];
 
 // Ancla refrescada 15/09/2026: price_usd de rendimientos.co/api/soberanos (data912), ytm/duration
@@ -3704,18 +3703,18 @@ function bpRow(d) {
   const p      = d.c;
   const pchCls = (d.pct_change??0) >= 0 ? 'color:var(--gr)' : 'color:var(--rd)';
   const pch    = d.pct_change ?? 0;
-  const vol    = d.vol ?? d.volume ?? 0;
+  const vol    = d.v ?? d.vol ?? d.volume ?? 0;
   const volStr = vol > 1e6 ? `$${(vol/1e6).toFixed(1)}M` : vol > 1e3 ? `$${(vol/1e3).toFixed(0)}K` : vol > 0 ? `$${vol}` : '—';
   const serieCol = cfg.serie.startsWith('1A')? 'color:#a78bfa'
                  : cfg.serie.startsWith('1B')? 'color:var(--te)'
                  : cfg.serie.startsWith('1C')? 'color:var(--cy)'
                  : cfg.serie.startsWith('1D')? 'color:var(--am)'
+                 : cfg.serie.startsWith('4') ? 'color:var(--or)'
                  : 'color:#94adc8';
-  // Calcular TIR con flujos exactos
-  const cfType  = cfg.vto.includes('2028') ? 8 : 7;
-  const tir     = bpYTM(p, cfType);
-  const tirVal  = parseFloat(tir);
-  const md      = cfg.dur ? cfg.dur+'y' : '—';
+  const calc    = bpCalc(cfg.k, bpPx(d));
+  const tirVal  = calc ? calc.tir : NaN;
+  const tir     = calc ? tirVal.toFixed(2)+'%' : '—';
+  const md      = calc ? calc.md.toFixed(2)+'y' : '—';
   const tirCls  = tirVal > 8 ? 'color:var(--gr);font-weight:700'
                 : tirVal > 5 ? 'color:var(--am);font-weight:700'
                 : 'color:#94adc8;font-weight:600';
@@ -3725,8 +3724,8 @@ function bpRow(d) {
     <td style="${serieCol};font-size:10px">Serie ${cfg.serie}</td>
     <td class="ct"><span class="vto">${cfg.vto}</span></td>
     <td style="${pCls};font-weight:600">$${Number(p).toFixed(2)}</td>
-    <td style="color:var(--mu)">${d.bid?'$'+Number(d.bid).toFixed(2):'—'}</td>
-    <td style="color:var(--mu)">${d.ask?'$'+Number(d.ask).toFixed(2):'—'}</td>
+    <td style="color:var(--mu)">${(d.px_bid??d.bid)?'$'+Number(d.px_bid??d.bid).toFixed(2):'—'}</td>
+    <td style="color:var(--mu)">${(d.px_ask??d.ask)?'$'+Number(d.px_ask??d.ask).toFixed(2):'—'}</td>
     <td style="${tirCls}">${tir}</td>
     <td style="color:var(--pu)">${md}</td>
     <td style="color:var(--mu);font-size:10px">${cfg.cpn}</td>
@@ -3749,14 +3748,14 @@ function hdRenderAll(sobData, bpData) {
   // Si el precio cambió vs el seed, aproximamos el nuevo YTM con duración modificada:
   // ΔYTM ≈ -ΔP/P × (1/Dur)  (relación precio-yield)
   // Desde 20/11/2026: GD/AL/AE38 (reestructuración 2020) usan TIR y duración EXACTAS con los flujos del motor HDD
-  // (TIR efectiva anual, precio sucio, liquidación T+1; validado vs bonistas). El resto (AO/AN, BPD7) sigue con la aproximación.
+  // (TIR efectiva anual, precio sucio, liquidación T+1; validado vs bonistas). AO/AN y BPD7 también usan su cronograma exacto.
   const hdSettle = hddSettle();
   const enriched = sobDataFull.map(d => {
     const sym  = d.symbol;
     const pxL  = d.price_usd ?? d.c;
-    if ((HDD_BONDS.includes(sym) || AO_TERMS[sym]) && pxL > 0) {
+    if ((HDD_BONDS.includes(sym) || AO_TERMS[sym] || sym==='BPD7') && pxL > 0) {
       try {
-        const f = AO_TERMS[sym] ? aoFlows(sym, hdSettle) : hddFlows(hddKey(sym), hdSettle), y = hddYTM(f, pxL, hdSettle);
+        const f = sym==='BPD7' ? bpFlows(7, hdSettle) : AO_TERMS[sym] ? aoFlows(sym, hdSettle) : hddFlows(hddKey(sym), hdSettle), y = hddYTM(f, pxL, hdSettle);
         let pv = 0, tpv = 0;
         f.forEach(x => { const t = hddDays(hdSettle, x.d) / 365, v = x.cf / Math.pow(1 + y, t); pv += v; tpv += t * v; });
         const md = tpv / pv / (1 + y);
@@ -3791,9 +3790,9 @@ function hdRenderAll(sobData, bpData) {
   const al    = enriched.filter(d => HD_CONFIG[d.symbol]?.tipo==='AL').sort(byVto);
   // AO = Bonares AO27/AO28/AO29/AN29 (cupón 6,0–6,5%), tabla y serie aparte
   const ao    = enriched.filter(d => HD_CONFIG[d.symbol]?.tipo==='AO').sort(byVto);
-  // OT = BPD7 (BOPREAL serie 1D ley NY): ya figura en la tabla BOPREAL, solo se usa para KPIs/curva
+  // OT = BPD7 (BOPREAL serie 1D): ya figura en la tabla BOPREAL, solo se usa para KPIs/curva
   const otros = enriched.filter(d => HD_CONFIG[d.symbol]?.tipo==='OT').sort(byVto);
-  const bpOrd = d => { const c=BP_CONFIG[d.symbol]||{}; return (c.vto==='2028'?'2028':'2027')+'|'+(c.serie||'')+'|'+(d.symbol.endsWith('D')?'0':'1'); };
+  const bpOrd = d => { const c=BP_CONFIG[d.symbol]||{}; return (c.vto||'')+'|'+(c.serie||'')+'|'+(d.symbol.endsWith('D')?'0':'1'); };
   const bp    = bpData.sort((a,b)=>bpOrd(a).localeCompare(bpOrd(b)));  // por vencimiento, serie y moneda (antes por volumen)
 
   document.getElementById('hd-gd').innerHTML    = gd.map(d=>hdRow(d,HD_CONFIG[d.symbol])).join('');
@@ -3816,9 +3815,11 @@ function hdRenderAll(sobData, bpData) {
   // Best BOPREAL
   const bpD = bpData.filter(d=>d.symbol?.endsWith('D')&&BP_CONFIG[d.symbol]);
   if(bpD.length){
-    const best=bpD.reduce((a,b)=>(b.c||0)>(a.c||0)?b:a, bpD[0]);
-    document.getElementById('hd-k4').textContent='$'+(best.c||0).toFixed(2);
-    document.getElementById('hd-k4s').textContent=best.symbol;
+    const tirs=bpD.filter(d=>(d.v??d.vol??0)>0).map(d=>({s:d.symbol,...(bpCalc(BP_CONFIG[d.symbol].k,bpPx(d))||{tir:-99})})).sort((a,b)=>b.tir-a.tir), best=tirs[0];
+    if(best){
+      document.getElementById('hd-k4').textContent=best.tir.toFixed(2)+'%';
+      document.getElementById('hd-k4s').textContent=best.s+' · MD '+best.md.toFixed(2)+'y';
+    }
   }
   document.getElementById('hd-k5').textContent = allSob.length+' sob + '+bpData.filter(d=>BP_CONFIG[d.symbol]).length+' BOPREAL';
 
@@ -4227,7 +4228,7 @@ const DL_BCRA_API  = '/api/proxy?src=bcra';
 
 // Benchmarks por madurez — ley argentina, plazo similar al instrumento DL
 const DL_BENCH = {
-  BPD7: { tir: 4.75, desc: 'BPD7 Nov-27' },
+  BPD7: { tir: 4.75, desc: 'BPD7 Oct-27' },
   AO27: { tir: 4.95, desc: 'AO27 Oct-27' },
   AO28: { tir: 8.44, desc: 'AO28 Oct-28' },
 };
