@@ -581,6 +581,48 @@ function compInflChart(m){
         tooltip:{...tip(C.CEL),callbacks:{label:function(c){return c.dataset.label+': '+ciF(c.parsed.y)+(c.dataset.type==='line'?'%':' pp');}}}},
       scales:{x:{stacked:true,grid:gc,ticks:tk,border:{color:'transparent'}},y:{stacked:true,grid:gc,ticks:{color:C.DM,font:{size:10}},border:{color:'transparent'}}}}});
 }
+// ══ PREDICTOR DEL IPC (04/12/2026, pedido de Pedro; datos: data/ipc_predictor.json, lo escribe predictor_ipc/predecir.py) ══
+var IPCP=null;
+function ipcPredMes(m){return ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][+m.slice(5)-1]+' '+m.slice(0,4);}
+function ipcF(v,d){return (v<0?'−':'')+Math.abs(v).toFixed(d==null?1:d).replace('.',',');}
+function ipcPredLoad(){
+  if(!$('ipcPred'))return;
+  fetch('data/ipc_predictor.json?'+Date.now()).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(j){IPCP=j;ipcPredRender(0);}).catch(function(){var e=$('ipcPred');if(e)e.textContent='No se pudo cargar la estimación.';});
+}
+function ipcPredRender(i){
+  var J=IPCP,el=$('ipcPred');if(!J||!el)return;
+  if(!J.est.length){el.textContent='El INDEC ya publicó todos los meses cerrados: la próxima estimación aparece cuando haya datos nuevos.';return;}
+  var o=J.est[i],R=J.rango,S=J.super||[],ks=Object.keys(o.a).sort(function(a,b){return o.a[b]-o.a[a];});
+  var FU={verd:'Precios mayoristas del Mercado Central',frut:'Precios mayoristas del Mercado Central',carne:'Novillo en Cañuelas',nafta:'Precio de la súper en estaciones de servicio',ropa:'Lo que suele variar en este mes del año',recre:'Lo que suele variar en este mes del año',alim:o.super_dias?'Supermercados y tendencia':'Tendencia y expectativas',resto:'Tendencia, expectativas y dólar'};
+  var bt=J.est.map(function(x,k){return '<button onclick="ipcPredRender('+k+')" style="background:'+(k===i?'rgba(74,159,212,.18)':'transparent')+';border:1px solid '+(k===i?C.CEL:'rgba(74,159,212,.35)')+';color:'+C.WH+';font-size:11px;padding:5px 11px;margin-right:6px;cursor:pointer">'+ipcPredMes(x.mes)+(x.curso?' · en curso':'')+'</button>';}).join('');
+  var tr=ks.map(function(k){return '<tr style="border-bottom:1px solid rgba(74,159,212,.12)"><td style="padding:5px 6px">'+J.nom[k]+'</td><td style="padding:5px 6px;text-align:right;font-weight:600;color:'+(o.p[k]<0?C.G4:C.WH)+'">'+ipcF(o.p[k])+'%</td><td style="padding:5px 6px;text-align:right">'+ipcF(o.s[k])+'%</td><td style="padding:5px 6px;text-align:right">'+ipcF(o.a[k],2)+'</td><td style="padding:5px 6px;color:'+C.DM+'">'+(o.anunc.indexOf(k)>=0?'Aumentos ya anunciados':(FU[k]||'Tendencia y expectativas'))+'</td></tr>';}).join('');
+  var up=ks.filter(function(k){return k!=='resto';}).slice(0,3).map(function(k){return J.nom[k].toLowerCase();}).join(', '),dn=ks.filter(function(k){return o.a[k]<-0.02;}).reverse().map(function(k){return J.nom[k].toLowerCase();});
+  var th=function(t,a){return '<th style="padding:5px 6px;text-align:'+(a||'right')+'">'+t+'</th>';};
+  el.style.padding='0';el.style.color=C.WH;
+  el.innerHTML=shdr('Predictor del IPC','Cuánto va a dar la inflación del mes, antes de que la publique el INDEC',ipcF(o.v)+'%',ipcPredMes(o.mes)+(o.curso?' · preliminar':' · estimado'),'r')+
+    src('INDEC · Secretaría de Comercio (SEPA) · Mercado Central · Secretaría de Energía · Mercado Agroganadero · BCRA · estimación propia Amberes al '+J.fecha.split('-').reverse().join('/'))+
+    '<div style="margin:8px 0 10px">'+bt+'</div>'+
+    sr4([{l:'Estimación '+ipcPredMes(o.mes),v:ipcF(o.v)+'%',c:'r',n:'En 8 de cada 10 meses, el dato cayó a ±'+ipcF(R)+' puntos',x:'indec'},
+      {l:'REM (consultoras)',v:o.rem==null?'—':ipcF(o.rem)+'%',c:'a',n:o.rem_fin?'Encuesta del BCRA de fin de mes':'Encuesta del BCRA anterior al mes',x:'indec'},
+      {l:'Alimentos en supermercados',v:S.length?ipcF((S[S.length-1].alim/S[0].alim-1)*100)+'%':'—',c:'a',n:S.length?'Del '+S[0].f.slice(8)+'/'+S[0].f.slice(5,7)+' al '+S[S.length-1].f.slice(8)+'/'+S[S.length-1].f.slice(5,7)+' · sin carnes, frutas ni verduras':'',x:'indec'},
+      {l:'Error promedio 2025–26',v:ipcF(J.err.modelo,2),c:'g',n:'En puntos. REM de fin de mes: '+ipcF(J.err.rem_fin,2)+' · REM previo: '+ipcF(J.err.rem_antes,2),x:'indec'}])+
+    '<div style="font-size:12px;line-height:1.55;padding:4px 2px 10px">Lo que más suma: <b>'+up+'</b>.'+(dn.length?' Lo que frena: <b>'+dn.join(', ')+'</b>.':'')+(o.curso?' El mes recién empieza: la estimación cambia a medida que entran precios.':'')+'</div>'+
+    '<div class="cg1"><div class="card c-indec"><div class="ct">Cuánto suma cada rubro a la inflación del mes (puntos)</div><div class="ch" style="height:330px"><canvas id="ipcp1"></canvas></div></div></div>'+
+    '<div class="cg1"><div class="card c-indec"><div class="ct">Cómo le habría ido: estimación, REM y dato oficial (% mensual)</div><div class="ch h240"><canvas id="ipcp2"></canvas></div></div></div>'+
+    '<div class="cg1"><div class="card c-indec"><div class="ct">Detalle por rubro</div><div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:11px;color:'+C.WH+'"><thead><tr style="border-bottom:1px solid rgba(74,159,212,.25)">'+th('Rubro','left')+th('Variación')+th('Peso en el IPC')+th('Suma (puntos)')+th('De dónde sale','left')+'</tr></thead><tbody>'+tr+'</tbody></table></div></div></div>'+
+    '<div class="cg1"><div class="card c-indec"><div class="ct">Cómo se calcula</div><div style="font-size:11px;line-height:1.6;padding:2px 2px 6px">Se estima cada rubro por separado con el precio que se conoce antes, y se suman según su peso en el IPC. <b>Ropa y turismo</b> no tienen un precio diario, pero siguen un patrón: la ropa sube con el cambio de temporada (marzo y septiembre) y baja con las liquidaciones (enero y julio); turismo y recreación suben más en las vacaciones (enero y julio). Se usa lo que pasó en ese mismo mes de otros años.<br><span style="color:'+C.DM+'">Supermercados: se compara el mismo producto en la misma cadena. Se guardan desde el 28/11/2026, por eso todavía no hay historia para probar cuánto mejoran la estimación y entran con la mitad del peso en su rubro. La prueba con meses pasados usa datos ya revisados y no incluye los aumentos anunciados de cada mes.</span></div></div></div>';
+  var kill=function(id){var c=Chart.getChart($(id));if(c)c.destroy();};kill('ipcp1');kill('ipcp2');
+  new Chart($('ipcp1'),{type:'bar',data:{labels:ks.map(function(k){return J.nom[k].replace(/ \(.*/,'');}),datasets:[{label:'Suma (puntos)',data:ks.map(function(k){return o.a[k];}),backgroundColor:ks.map(function(k){return o.a[k]<0?C.G4:C.CEL;}),borderWidth:0}]},
+    options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{...tip(C.CEL),callbacks:{label:function(c){return ipcF(c.parsed.x,2)+' puntos · variación '+ipcF(o.p[ks[c.dataIndex]])+'%';}}}},
+      scales:{x:{grid:gc,ticks:{color:C.DM,font:{size:10}},border:{color:'transparent'}},y:{grid:{display:false},ticks:{color:C.WH,font:{size:11},autoSkip:false},border:{color:'transparent'}}}}});
+  var H=J.hist,L=H.map(function(x){return x.m;}).concat(J.est.map(function(x){return x.mes;})),f=function(a,b){return a.concat(b);},nul=J.est.map(function(){return null;});
+  new Chart($('ipcp2'),{type:'line',data:{labels:L.map(function(m){return ipcPredMes(m).slice(0,3)+' '+m.slice(2,4);}),datasets:[
+      {label:'Dato oficial',data:f(H.map(function(x){return x.real;}),nul),borderColor:'#f0f4f8',backgroundColor:'#f0f4f8',borderWidth:2,pointRadius:2,tension:.2},
+      {label:'Nuestra estimación',data:f(H.map(function(x){return x.mod;}),J.est.map(function(x){return x.v;})),borderColor:C.CEL,backgroundColor:C.CEL,borderWidth:2,pointRadius:2,tension:.2},
+      {label:'REM de fin de mes',data:f(H.map(function(x){return x.rem;}),J.est.map(function(x){return x.rem_fin?x.rem:null;})),borderColor:'#e8a044',backgroundColor:'#e8a044',borderWidth:1.5,borderDash:[4,3],pointRadius:0,tension:.2}]},
+    options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:true,labels:{color:C.DM,font:{size:10},boxWidth:10,padding:8}},tooltip:{...tip(C.CEL),callbacks:{label:function(c){return c.dataset.label+': '+ipcF(c.parsed.y)+'%';}}}},
+      scales:{x:{grid:gc,ticks:tk,border:{color:'transparent'}},y:{grid:gc,ticks:{color:C.DM,font:{size:10}},border:{color:'transparent'}}}}});
+}
 function showTab(i){
   document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
   var t=$('p'+i);if(t)t.classList.add('active');
@@ -1342,7 +1384,7 @@ function buildINDEC(){
     {l:'ISAC Sep 26 MoM',v:'+7.8%',c:'g',n:'Construcci\u00f3n INDEC \u00b7 YoY +5.1%'},
     {l:'UCII Sep 26',v:'60.1%',c:'r',n:'-1.3pp YoY \u00b7 Cap. instalada industria'}
   ]);
-  $('tabrow').innerHTML=tabs(['Resumen','IPC \u00b7 Precios','EMAE \u00b7 Actividad','EPH \u00b7 Laboral','ICA \u00b7 Comercio','ISAC \u00b7 IPI \u00b7 Sectorial','Componentes \u00b7 Inflaci\u00f3n']);
+  $('tabrow').innerHTML=tabs(['Resumen','IPC \u00b7 Precios','EMAE \u00b7 Actividad','EPH \u00b7 Laboral','ICA \u00b7 Comercio','ISAC \u00b7 IPI \u00b7 Sectorial','Componentes \u00b7 Inflaci\u00f3n','Predictor \u00b7 IPC']);
   var cal=makeCal(D.cal.year,D.cal.month,D.cal.events);
   $('main').innerHTML=
     panel2col('p0',
@@ -1425,11 +1467,11 @@ function buildINDEC(){
         {l:'IPP Oct 26 MoM',v:'+1.5%',c:'r',n:'YoY +29.2% (precios productor)',x:'indec'}
       ]),
       cal)+
-    compInflPanel(cal);
+    compInflPanel(cal)+panel2col('p7','<div id="ipcPred" style="color:'+C.DM+';font-size:12px;padding:20px 4px">Cargando la estimaci\u00f3n…</div>',cal);
 
   setTimeout(function(){
     var ai=C.INDEC;
-    compInflChart(24); proy27Chart();
+    compInflChart(24); proy27Chart(); ipcPredLoad();
     mini('om0',D.ipc.v,C.RD);mini('om1',D.emaeDesest.v,C.G4);mini('om2',D.eph.desempleo,C.RD);
     mini('om3',D.ica.saldo,C.G4);mini('om4',D.isac.v,C.RD);mini('om5',D.ipi.v,C.RD);
     // IPC
