@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-03",
-  "generated": "2026-12-03T12:17:01Z",
+  "date": "2026-12-04",
+  "generated": "2026-12-04T12:27:53Z",
   "sentiment": {
     "overall": "risk-off",
-    "label": "Futuros de EE.UU. en baja, UST 10Y arriba de 5% y riesgo país en 996pb; Vicuña aporta la buena noticia local",
+    "label": "Tecnológicas y petróleo en baja antes del empleo de EE.UU.; el riesgo país cede a 984pb y el real se debilita",
     "fg": null,
     "fg_label": "Sin dato verificado",
     "putcall": null,
@@ -12,35 +12,49 @@
   "drivers": [
     {
       "id": 1,
-      "tag": "Argentina · Riesgo país · Bonos",
-      "tag_class": "tr",
-      "title": "El riesgo país vuelve a 996pb pese al anuncio del BID por US$6.000M",
-      "brief": "Subió 2,8% el miércoles, según la prensa. Los Globales cayeron en Nueva York, aunque en la plaza local cerraron estables o en alza.",
-      "tldr": "El apoyo del BID ayuda, pero no es caja para pagar enero",
-      "sentiment": "rf",
-      "sentiment_label": "🔴 Risk-Off",
-      "evento": "El miércoles 2/12 el <strong>riesgo país subió 27 unidades a 996pb</strong> (Infobae, Ámbito), desde los <strong>969pb</strong> del martes (argentinadatos). El cruce de los 1.000pb del martes fue solo durante la rueda. En Nueva York los Globales cayeron <strong>hasta 1%</strong>, pero en la plaza local (data912) el cierre fue mejor: <strong>GD30 US$51,25 (+0,79%)</strong>, <strong>AL30 US$49,70 (+1,00%)</strong>, <strong>GD35 US$65,36 (+0,09%)</strong> y <strong>AL35 US$61,38 (-0,73%)</strong>. Los ADR también bajaron: <strong>GGAL -2,24%</strong> e <strong>YPF -1,07%</strong> (Finnhub).",
-      "contexto": "El BID anunció el martes un programa de <strong>US$6.000M para 2027</strong>: US$4.000M con garantía soberana y US$2.000M de meta de inversión privada. No es un desembolso inmediato ni dinero de libre uso para el Tesoro, que en enero enfrenta pagos por unos US$4.400M, según la prensa. En paralelo, la reforma que suspende las PASO 2027 obtuvo dictamen en Diputados y se votaría el 15 o 16 de diciembre.",
+      "tag": "Argentina · Riesgo país · FMI",
+      "tag_class": "ta",
+      "title": "El riesgo país baja a 984pb y los bonos suben, pero caen los ADR",
+      "brief": "Llegó a 1.054pb en la apertura del jueves y cerró 12 unidades abajo. El FMI trataría a mediados de mes un desembolso de US$900M.",
+      "tldr": "Los bonos se recuperan; las acciones todavía no",
+      "sentiment": "mx",
+      "sentiment_label": "🟡 Mixto",
+      "evento": "El <strong>riesgo país cerró el jueves 3/12 en 984pb</strong>, desde 996pb (argentinadatos), después de tocar 1.054pb en la apertura. En la plaza local subieron <strong>AL30 a US$50,19 (+0,99%)</strong>, <strong>GD30 a US$51,80 (+1,07%)</strong>, <strong>GD35 a US$66,05 (+1,06%)</strong> y <strong>AL35 a US$62,50 (+1,82%)</strong> (data912). Las acciones fueron en sentido contrario: en Nueva York, <strong>YPF cayó 4,81%</strong>, <strong>GGAL 1,20%</strong> y el ETF <strong>ARGT 1,69%</strong> (Finnhub).",
+      "contexto": "El directorio del FMI trataría a mediados de diciembre la tercera revisión del acuerdo, que habilita <strong>US$900M</strong>. El 24/12 vencen unos US$332M de capital con el organismo. El mercado sigue separando los bonos según la elección de 2027: el Bonar que vence antes rinde 3,4% y el de 2028, 20,5%, según Infobae.",
       "impacto": [
         {
           "asset": "Riesgo país",
-          "dir": "↑ 2,8% a 996pb",
-          "cls": "dn"
-        },
-        {
-          "asset": "AL30",
-          "dir": "↑ 1,00% US$49,70",
+          "dir": "↓ 12 a 984pb",
           "cls": "up"
         },
         {
           "asset": "AL35",
-          "dir": "↓ 0,73% US$61,38",
-          "cls": "dn"
+          "dir": "↑ 1,82% US$62,50",
+          "cls": "up"
         },
         {
-          "asset": "GGAL (ADR)",
-          "dir": "↓ 2,24% US$26,64",
+          "asset": "GD30",
+          "dir": "↑ 1,07% US$51,80",
+          "cls": "up"
+        },
+        {
+          "asset": "YPF (ADR)",
+          "dir": "↓ 4,81% US$32,48",
           "cls": "dn"
+        }
+      ],
+      "fuentes": [
+        {
+          "medio": "Infobae",
+          "url": "https://www.infobae.com/economia/2026/12/03/jornada-financiera-el-riesgo-pais-se-alejo-de-los-1000-puntos-y-las-acciones-argentinas-cayeron-hasta-6-en-wall-street/"
+        },
+        {
+          "medio": "La Nación",
+          "url": "https://www.lanacion.com.ar/economia/el-directorio-del-fmi-tratara-a-mediados-de-mes-la-tercera-revision-del-acuerdo-con-la-argentina-se-nid03122026/"
+        },
+        {
+          "medio": "Infobae (bonos 2027 y 2028)",
+          "url": "https://www.infobae.com/economia/2026/12/04/las-elecciones-de-2027-condicionan-el-riesgo-pais-la-fuerte-brecha-entre-dos-bonos-que-expone-el-temor-de-los-inversores/"
         }
       ]
     },
@@ -48,156 +62,200 @@
       "id": 2,
       "tag": "Argentina · Dólar · BCRA",
       "tag_class": "ta",
-      "title": "El mayorista baja a $1.615 y el BCRA vuelve a comprar, pero caen las reservas",
-      "brief": "El BCRA compró US$38M, su primera compra de diciembre. Las reservas brutas bajaron US$570M a US$48.803M.",
-      "tldr": "Menos presión sobre el oficial, sin acumulación de reservas",
+      "title": "El mayorista marca un máximo de 2026 en $1.618 y el BCRA compra US$61M",
+      "brief": "Subió $3 el jueves. Las reservas brutas crecieron US$363M, a US$49.166M, y el CCL quedó estable en torno a $1.750.",
+      "tldr": "El dólar sube de a poco, lejos del techo de la banda",
       "sentiment": "mx",
       "sentiment_label": "🟡 Mixto",
-      "evento": "El <strong>mayorista cerró el miércoles en $1.615 (-$2)</strong>, después de tocar $1.623 durante la rueda. Cotizaciones de dolarapi esta mañana: <strong>oficial BNA $1.590/$1.640</strong> (sin cambios), <strong>MEP $1.659,5</strong>, <strong>CCL $1.750,7</strong> (+0,2%) y <strong>blue $1.670</strong> (+$5). La <strong>brecha CCL/mayorista es de ~8,4%</strong>; otras fuentes ubican al CCL más arriba, en torno a $1.760. El <strong>BCRA compró US$38M</strong> y las <strong>reservas brutas cayeron US$570M, a US$48.803M</strong> (iProfesional).",
-      "contexto": "Las reservas devolvieron parte del salto de US$1.937M del martes. El ritmo de compras sigue bajo: US$19M diarios en diciembre, contra US$31M en noviembre y US$66M en octubre. Las tasas en pesos suben: la TAMAR pasó de 23,88% a 24,25% y la caución a un día promedió 24%, antes de la última licitación del Tesoro del año, con vencimientos por $14,9 billones.",
+      "evento": "El <strong>mayorista cerró el jueves en $1.618 (+$3)</strong>, máximo nominal del año. Cotizaciones de dolarapi esta mañana: <strong>oficial BNA $1.595/$1.645</strong> (+$5), <strong>MEP $1.662,3</strong>, <strong>CCL $1.750,6</strong> y <strong>blue $1.665</strong>. La <strong>brecha CCL/mayorista es de ~8,2%</strong>. El <strong>BCRA compró US$61M</strong> y suma US$99M en diciembre. Las <strong>reservas brutas subieron US$363M, a US$49.166M</strong>.",
+      "contexto": "El techo de la banda está en $1.993, 23% por encima del mayorista. Infobae señala que el Gobierno usa futuros, bonos atados al dólar y operaciones con AL30 para contener el tipo de cambio y la brecha. En precios, las consultoras estiman una inflación de noviembre de entre 1,7% y 2%, contra 2,2% en octubre.",
       "impacto": [
         {
           "asset": "Mayorista",
-          "dir": "↓ $2 a $1.615",
-          "cls": "up"
+          "dir": "↑ $3 a $1.618",
+          "cls": "dn"
         },
         {
           "asset": "CCL",
-          "dir": "↑ 0,2% $1.750,7",
-          "cls": "dn"
+          "dir": "= $1.750,6",
+          "cls": "neu"
+        },
+        {
+          "asset": "Compras BCRA",
+          "dir": "US$61M",
+          "cls": "up"
         },
         {
           "asset": "Reservas brutas",
-          "dir": "↓ US$570M a US$48.803M",
-          "cls": "dn"
+          "dir": "↑ US$363M a US$49.166M",
+          "cls": "up"
+        }
+      ],
+      "fuentes": [
+        {
+          "medio": "Infobae",
+          "url": "https://www.infobae.com/economia/2026/12/03/jornada-financiera-el-riesgo-pais-se-alejo-de-los-1000-puntos-y-las-acciones-argentinas-cayeron-hasta-6-en-wall-street/"
         },
         {
-          "asset": "TAMAR",
-          "dir": "↑ 24,25%",
-          "cls": "neu"
+          "medio": "Infobae (intervención)",
+          "url": "https://www.infobae.com/economia/2026/12/04/el-gobierno-empezo-a-usar-su-bazuca-para-contener-el-dolar-y-el-aumento-de-la-brecha-cambiaria/"
+        },
+        {
+          "medio": "Perfil",
+          "url": "https://www.perfil.com/economia/caen-los-precios-de-los-alimentos-y-la-inflacion-de-noviembre-habria-cerrado-por-debajo-del-2-a40-aoxLo3l1IfwQ"
         }
       ]
     },
     {
       "id": 3,
-      "tag": "Argentina · Minería · Inversión",
-      "tag_class": "tg",
-      "title": "BHP y Lundin aprueban US$8.700M para la primera etapa de Vicuña",
-      "brief": "Es la primera etapa del proyecto de cobre en San Juan, con Josemaría. La producción empezaría en el segundo semestre de 2030.",
-      "tldr": "Inversión de gran escala, con efecto en exportaciones desde 2030",
-      "sentiment": "ro",
-      "sentiment_label": "🟢 Risk-On",
-      "evento": "<strong>BHP y Lundin Mining aprobaron US$8.700M</strong> para la primera etapa de <strong>Vicuña</strong>, el proyecto de cobre y oro en San Juan que comparten en partes iguales. BHP pone <strong>US$4.300M</strong>. La etapa desarrolla el yacimiento <strong>Josemaría</strong>, con una producción promedio de <strong>200.000 toneladas de cobre por año</strong> en los primeros cinco años completos.",
-      "contexto": "El costo quedó cerca de 23% por encima de los US$7.100M estimados en febrero, por inflación, más ingeniería y mayores costos de construcción en Argentina. Las etapas siguientes, que incluyen Filo del Sol, requieren estudios y aprobaciones aparte. Las exportaciones llegan recién en 2030, pero la obra puede traer dólares e inversión antes.",
+      "tag": "EE.UU. · Tecnología · Empleo",
+      "tag_class": "tb",
+      "title": "El Nasdaq apunta a una baja de 1,7% por OpenAI, antes del dato de empleo",
+      "brief": "Los ingresos de OpenAI estarían casi 20% debajo de su meta interna. A las 10:30 sale el informe de empleo de noviembre.",
+      "tldr": "Dudas sobre la IA y una Fed por subir la tasa, el mismo día",
+      "sentiment": "rf",
+      "sentiment_label": "🔴 Risk-Off",
+      "evento": "Cerca de las 9:15, los <strong>futuros del Nasdaq-100 caían 1,65%</strong> y los del <strong>S&amp;P 500, 0,53%</strong>; los del Dow subían 0,19% (Yahoo Finance). El Wall Street Journal informó que los <strong>ingresos anualizados de OpenAI rondan los US$50.000M</strong>, sin cambios en dos meses y casi 20% debajo de su objetivo interno. En la rueda del jueves, <strong>QQQ subió 0,89%</strong> y <strong>SPY 0,04%</strong> (Finnhub).",
+      "contexto": "El consenso espera <strong>86.000 empleos nuevos</strong> en noviembre, tras 165.000 en octubre, y un desempleo de 4,1%. Es el último dato laboral antes de la reunión de la Fed del 9/12, donde el mercado descuenta una suba de 25pb. El <strong>UST 10Y marcó 5,07% el 2/12</strong> (FRED). Bitcoin cotiza cerca de US$51.900, tras el pedido de ocho tecnológicas de reforzar la encriptación frente a la computación cuántica.",
       "impacto": [
         {
-          "asset": "Inversión etapa 1",
-          "dir": "US$8.700M",
-          "cls": "up"
+          "asset": "Futuros Nasdaq-100",
+          "dir": "↓ 1,65% (hoy)",
+          "cls": "dn"
         },
         {
-          "asset": "Aporte de BHP",
-          "dir": "US$4.300M",
-          "cls": "up"
+          "asset": "Futuros S&P 500",
+          "dir": "↓ 0,53% (hoy)",
+          "cls": "dn"
         },
         {
-          "asset": "Inicio de producción",
-          "dir": "2° semestre 2030",
+          "asset": "UST 10Y",
+          "dir": "5,07% (2/12)",
           "cls": "neu"
+        },
+        {
+          "asset": "Bitcoin",
+          "dir": "~US$51.900 (hoy)",
+          "cls": "dn"
+        }
+      ],
+      "fuentes": [
+        {
+          "medio": "Yahoo Finance",
+          "url": "https://finance.yahoo.com/markets/stocks/articles/us-stock-futures-fall-openai-094235451.html"
+        },
+        {
+          "medio": "CNBC",
+          "url": "https://www.cnbc.com/2026/12/03/jobs-report-november-2026-expectation.html"
         }
       ]
     },
     {
       "id": 4,
-      "tag": "EE.UU. · Mercados · Fed",
-      "tag_class": "tb",
-      "title": "Los futuros de Wall Street caen ~1% con el Treasury a 10 años arriba de 5%",
-      "brief": "SPY cerró estable y QQQ bajó 0,56% el miércoles. Hoy los futuros caen ~1%, a un día del informe de empleo.",
-      "tldr": "Las tasas altas pesan sobre las acciones antes de la Fed del 9/12",
-      "sentiment": "rf",
-      "sentiment_label": "🔴 Risk-Off",
-      "evento": "El miércoles <strong>SPY cerró en US$738,86 (-0,03%)</strong>, <strong>QQQ en US$666,26 (-0,56%)</strong> y <strong>NVDA cayó 3,16%</strong> (Finnhub). Cerca de las 9:05, los <strong>futuros del S&amp;P 500, el Nasdaq-100 y el Dow bajaban alrededor de 1%</strong> (Yahoo Finance). El <strong>UST 10Y marcó 5,06% el 1/12</strong> (FRED) y 5,08% al cierre del miércoles (Yahoo). El informe <strong>ADP mostró 76.000 empleos privados nuevos en noviembre</strong>, con octubre revisado a 67.000.",
-      "contexto": "El mercado da casi por segura una suba de la Fed el 9/12. Hoy a las 12:00 (hora argentina) sale el ISM de servicios y mañana el informe oficial de empleo, el último dato laboral grande antes de la reunión. En petróleo, USO subió 1,33% el miércoles por los ataques a buques en Ormuz, pero hoy el WTI cede 1,6% a US$85,6 tras la suba de inventarios en EE.UU.",
+      "tag": "Petróleo · Trigo · Argentina",
+      "tag_class": "tq",
+      "title": "El Brent cae a US$90,6 por la mayor oferta de EE.UU.; el trigo compensa",
+      "brief": "El crudo baja 2,5% hoy pese a los ataques en Ormuz. La Bolsa de Cereales proyecta exportaciones de trigo récord en dólares.",
+      "tldr": "Menos precio para Vaca Muerta, más dólares del trigo",
+      "sentiment": "mx",
+      "sentiment_label": "🟡 Mixto",
+      "evento": "Cerca de las 9:15, el <strong>Brent bajaba 2,5% a US$90,6</strong> y el <strong>WTI 2,5% a US$82,2</strong> (Yahoo Finance). El jueves, <strong>USO ya había caído 3,63%</strong> (Finnhub). Los inventarios de crudo de EE.UU. subieron 3,3 millones de barriles, a 422,2 millones.",
+      "contexto": "La mayor oferta pesa más que los ataques a buques en Ormuz, donde el tránsito de crudo está en 53% del nivel previo a la guerra. Para Argentina, un petróleo más barato resta ingresos a las exportaciones de energía y golpea a YPF. En el agro, la Bolsa de Cereales proyecta <strong>US$4.686M de exportaciones de trigo</strong> en la campaña 2026/27, 16% más que en la anterior.",
       "impacto": [
         {
-          "asset": "QQQ",
-          "dir": "↓ 0,56% US$666,26 (2/12)",
-          "cls": "dn"
-        },
-        {
-          "asset": "Futuros S&P 500",
-          "dir": "↓ ~1% (hoy)",
-          "cls": "dn"
-        },
-        {
-          "asset": "UST 10Y",
-          "dir": "↑ 5,06% (1/12)",
+          "asset": "Brent",
+          "dir": "↓ 2,5% US$90,6 (hoy)",
           "cls": "dn"
         },
         {
           "asset": "WTI",
-          "dir": "↓ 1,6% ~US$85,6 (hoy)",
+          "dir": "↓ 2,5% US$82,2 (hoy)",
           "cls": "dn"
+        },
+        {
+          "asset": "Exportaciones de trigo",
+          "dir": "↑ 16% US$4.686M",
+          "cls": "up"
+        }
+      ],
+      "fuentes": [
+        {
+          "medio": "The National",
+          "url": "https://www.thenationalnews.com/business/energy/2026/12/04/oil-prices-edge-lower-as-rising-us-supply-offsets-hormuz-disruption/"
+        },
+        {
+          "medio": "La Nación",
+          "url": "https://www.lanacion.com.ar/economia/campo/la-nueva-cosecha-de-trigo-sera-la-de-mayor-ingreso-de-dolares-de-la-historia-nid03122026/"
         }
       ]
     },
     {
       "id": 5,
-      "tag": "Monedas · Brasil · Japón",
-      "tag_class": "tq",
-      "title": "El PIB de Brasil cae 0,4% y el yen pasa los 161 por dólar",
-      "brief": "Es la primera caída trimestral de Brasil desde 2021. El yen tocó su mínimo en cuatro meses y Japón habla con EE.UU.",
-      "tldr": "Un Brasil más débil y un dólar fuerte son mala noticia para Argentina",
+      "tag": "Brasil · Monedas",
+      "tag_class": "tr",
+      "title": "El real cae 1,8% en un día por las dudas fiscales en Brasil",
+      "brief": "El dólar cerró en R$5,6864 y el Ibovespa bajó 1,11%. En tres ruedas de diciembre, la bolsa brasileña pierde 4,3%.",
+      "tldr": "Un real más débil le quita competitividad a Argentina",
       "sentiment": "rf",
       "sentiment_label": "🔴 Risk-Off",
-      "evento": "El <strong>PIB de Brasil cayó 0,4% en el tercer trimestre</strong> frente al segundo (IBGE, 2/12), más de lo esperado, y creció 1,1% interanual. Fixing del BCE del 2/12 (Frankfurter): <strong>USD/BRL 5,5928 (+0,7%)</strong>, <strong>EUR/USD ~1,086</strong> (vs. ~1,091) y <strong>USD/JPY 161,36 (+0,9%)</strong>. El <strong>EWZ bajó 1,23%</strong> (Finnhub).",
-      "contexto": "El yen se recuperó hoy a la zona de 160,3 tras conocerse la reunión del Ministerio de Finanzas de Japón con Scott Bessent. El 31 de julio ambos países intervinieron juntos con el yen cerca de 164; una nueva intervención podría forzar el cierre de posiciones de carry trade. Para Argentina, la debilidad de Brasil resta demanda a las exportaciones industriales, sobre todo las automotrices.",
+      "evento": "El <strong>dólar subió 1,8% en Brasil el jueves, a R$5,6864</strong>, y el <strong>Ibovespa cayó 1,11%, a 170.703 puntos</strong>. En Nueva York, el <strong>EWZ bajó 2,64% a US$31,36</strong> (Finnhub). El fixing del BCE del 3/12, tomado antes del cierre brasileño, fue <strong>USD/BRL 5,6228</strong>, <strong>USD/JPY 160,35</strong> y <strong>EUR/USD ~1,083</strong> (Frankfurter).",
+      "contexto": "La prensa brasileña atribuye la baja a la falta de medidas concretas para controlar el gasto público. Llega un día después del dato de PIB, que cayó 0,4% en el tercer trimestre. El real perdió mucho más que el peso el jueves (1,8% contra 0,2%), lo que encarece a Argentina frente a su principal socio comercial.",
       "impacto": [
         {
           "asset": "USD/BRL",
-          "dir": "↑ 0,7% 5,5928",
+          "dir": "↑ 1,8% R$5,6864",
           "cls": "dn"
         },
         {
-          "asset": "USD/JPY",
-          "dir": "↑ 0,9% 161,36",
+          "asset": "Ibovespa",
+          "dir": "↓ 1,11% 170.703",
           "cls": "dn"
         },
         {
           "asset": "EWZ",
-          "dir": "↓ 1,23% US$32,21",
+          "dir": "↓ 2,64% US$31,36",
           "cls": "dn"
+        }
+      ],
+      "fuentes": [
+        {
+          "medio": "O Repórter",
+          "url": "https://oreporter.com/economia/dolar-sobe-56864-ibovespa-recua-3-dezembro-2026"
+        },
+        {
+          "medio": "ADVFN",
+          "url": "https://br.advfn.com/jornal/2026/12/mercados-brasil-fechamento-b3-ibovespa-hoje-qui"
         }
       ]
     }
   ],
   "tensiones": [
     {
-      "label": "Anuncios vs. caja",
-      "texto": "El BID promete US$6.000M para 2027, pero son proyectos y garantías. Los pagos de enero, de unos US$4.400M, necesitan dólares disponibles y las reservas cayeron US$570M en un día."
+      "label": "Bonos vs. acciones",
+      "texto": "El jueves subieron los bonos argentinos y cayeron los ADR. La baja del petróleo explica parte de la caída de YPF, pero GGAL también cerró en rojo."
     },
     {
-      "label": "Inversión real vs. riesgo país",
-      "texto": "BHP y Lundin comprometen US$8.700M en un proyecto con vida útil potencial de más de 70 años, mientras el mercado de deuda exige un riesgo país cercano a 1.000pb. La minería mira el largo plazo; los bonos, los vencimientos y la elección de 2027."
+      "label": "Dólar calmo vs. real débil",
+      "texto": "El mayorista subió 0,2% y el real perdió 1,8% el mismo día. Si Brasil sigue devaluando, contener el dólar en Argentina cuesta más competitividad."
     },
     {
-      "label": "Pesos escasos vs. dólar",
-      "texto": "Las tasas cortas suben a la zona de 24% y ayudan a frenar al mayorista, pero complican al Tesoro, que debe renovar $14,9 billones en la última licitación del año."
+      "label": "Ormuz vs. oferta de EE.UU.",
+      "texto": "Siguen los ataques a buques, pero el crudo baja por los inventarios y la mayor producción. Una interrupción más grave del tránsito cambiaría la dirección del precio."
     }
   ],
   "correlaciones": [
     {
-      "par": "UST 10Y vs. riesgo país",
-      "texto": "Con el Treasury a 10 años arriba de 5%, los bonos emergentes pierden atractivo: el riesgo país subió 2,8% el miércoles aun con la noticia del BID."
+      "par": "Petróleo vs. YPF",
+      "texto": "USO cayó 3,63% e YPF 4,81% el jueves. Con el Brent otros 2,5% abajo hoy, la acción puede abrir con presión."
     },
     {
-      "par": "Nueva York vs. plaza local",
-      "texto": "Los Globales cayeron hasta 1% en Nueva York, pero GD30 y AL30 cerraron en alza en la plaza local. La diferencia puede corregirse en la apertura de hoy."
+      "par": "Real vs. activos argentinos",
+      "texto": "EWZ cayó 2,64% y ARGT 1,69% el jueves: las acciones de los dos países bajaron juntas."
     },
     {
-      "par": "Oro vs. tasas",
-      "texto": "GLD subió 1,45% el miércoles a US$335,41 con el Treasury arriba de 5%. El oro suele bajar cuando suben las tasas, así que el alza sugiere demanda de cobertura."
+      "par": "Oro vs. dólar",
+      "texto": "GLD subió 2,21% el jueves, pero hoy el futuro del oro cae 2,6% con un dólar más fuerte, a la espera del dato de empleo."
     }
   ],
-  "bottom_line": "Los futuros de Wall Street caen <strong>alrededor de 1%</strong>, con el <strong>UST 10Y arriba de 5%</strong> y una suba de la Fed casi descontada para el <strong>9/12</strong>. Hoy sale el ISM de servicios y mañana el informe de empleo. <strong>Para Argentina</strong>, el contexto externo suma presión: el riesgo país volvió a <strong>996pb</strong> pese al anuncio del BID y Brasil, uno de los principales socios comerciales, mostró una caída del PIB de 0,4%. Del lado positivo, <strong>BHP y Lundin aprobaron US$8.700M para Vicuña</strong>, el mayorista bajó a <strong>$1.615</strong> y el BCRA volvió a comprar, aunque solo US$38M. La clave de corto plazo sigue siendo cómo se cubren los vencimientos de enero y cómo sale la última licitación del Tesoro del año. Si el dato de empleo de mañana empuja más arriba las tasas de EE.UU., los bonos argentinos más largos son los más expuestos."
+  "bottom_line": "Los futuros del <strong>Nasdaq-100 caen 1,65%</strong> por las dudas sobre los ingresos de OpenAI, y a las <strong>10:30</strong> sale el informe de empleo de EE.UU., el último antes de la reunión de la Fed del <strong>9/12</strong>. Un dato fuerte reforzaría la expectativa de suba de tasas. <strong>Para Argentina</strong>, el frente local mejoró el jueves: el riesgo país bajó a <strong>984pb</strong>, el BCRA compró <strong>US$61M</strong> y el FMI trataría a mediados de mes un desembolso de <strong>US$900M</strong>. El riesgo viene de afuera: el <strong>Brent cae a US$90,6</strong>, lo que afecta a YPF y a las exportaciones de energía, y el <strong>real perdió 1,8%</strong> en un día, lo que resta competitividad. Con el UST 10Y cerca de 5%, los bonos argentinos más largos son los más sensibles al dato de hoy."
 }
