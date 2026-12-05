@@ -9,9 +9,9 @@ const path = require('path');
 // /api/riesgo?indice=fng      → data/fng.json          (indices.html, Miedo y Codicia, update_fng.py) — 27/11/2026
 // (se reutiliza esta función porque el plan Hobby de Vercel permite máx. 12 funciones)
 module.exports = (req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=300');
   const q = req.query || {};
+  // Sólo Miedo y Codicia es público; el resto va con contraseña (middleware.js) y no se guarda en caché
+  res.setHeader('Cache-Control', q.indice === 'fng' ? 'public, max-age=300, s-maxage=300' : 'private, no-store');
   const isHistory = q.history === '1' || q.cartera === 'hist';
   const base = q.indice === 'fng' ? 'fng' : q.cartera === 'gestion' ? 'gestion' : q.cartera ? 'cartera' : 'riesgo';
   try {
